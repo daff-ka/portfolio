@@ -952,7 +952,7 @@ if (V.ocean) {
             if (e.key === 'ArrowRight') show(open + 1);
         });
     }
-    // aktywny projekt wybrany przewijaniem (skrypt w v4.html) – ekran przełącza nagranie
+    // aktywny projekt wybrany przewijaniem (skrypt w index.html) – ekran przełącza nagranie
     document.addEventListener('workactive', (e) => {
         if (workScreen) workScreen.show(e.detail);
         if (WORK_ACCENTS[e.detail] !== undefined) isle3.setAccent(WORK_ACCENTS[e.detail]);
