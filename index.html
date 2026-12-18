@@ -348,13 +348,13 @@
             const update = () => {
                 root.classList.toggle('is-scrolled', scrollY > 40);
                 fillRail();
-                // nurkowanie trwa 2 ekrany (tekst sekcji 2 pod koniec drogi); lista projektów wchodzi już przy 3,0 –
+                // nurkowanie trwa 2 ekrany (tekst sekcji 2 pod koniec drogi); lista projektów wchodzi już przy 2,7 –
                 // razem z pojawieniem się ekranu z nagraniem w kadrze
                 const y = scrollY / innerHeight;
                 const labTop = document.getElementById('probnik').offsetTop / innerHeight;
                 // każde nurkowanie trwa 2 ekrany; tekst wyłania się pod koniec drogi; sekcja 4 – pod koniec dojazdu do walca
                 const talkTop = document.getElementById('kontakt').offsetTop / innerHeight;
-                const step = y < 1.24 ? 0 : y < 3.0 ? 1 : y < labTop + 0.2 ? 2 : y < talkTop + 0.2 ? 3 : 4;
+                const step = y < 1.24 ? 0 : y < 2.7 ? 1 : y < labTop + 0.2 ? 2 : y < talkTop + 0.2 ? 3 : 4;
                 if (step === current) return;
                 current = step;
                 root.dataset.step = step;
