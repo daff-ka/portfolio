@@ -1,0 +1,270 @@
+/* Polityka prywatności (v4): ciemna strona do czytania – Geist, wąska kolumna, spis treści z boku.
+   Widoczna wersja językowa zależy od html[lang]. */
+:root {
+    --bg: #010101;
+    --paper: #f2f0ec;
+    --line-rgb: 242, 240, 236;
+    --muted: rgba(242, 240, 236, 0.55);
+    --red: #ff3a26;
+    --gutter: clamp(16px, 4vw, 40px);
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    background: #010101;
+    color: var(--paper);
+    font-family: 'Geist', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+/* treść */
+.legal {
+    position: relative;
+    z-index: 1;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 150px var(--gutter) 80px;   /* miejsce na przypięty pasek */
+}
+
+/* tło: gwiazdy (polityka.js) + winieta i ziarno jak w scenie portfolio */
+.space {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.space-veil {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(120% 95% at 55% 50%, transparent 52%, rgba(0, 0, 0, 0.72) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* pasek portfolio nad treścią (style z v4.css); lekkie przyciemnienie pod nim przy przewijaniu */
+.legal-bar {
+    z-index: 30;
+}
+
+.legal-bar::before {
+    content: '';
+    position: fixed;
+    z-index: -1;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 120px;
+    background: linear-gradient(#010101 30%, rgba(1, 1, 1, 0));
+    pointer-events: none;
+}
+
+.legal__lang { display: none; }
+html[lang="pl"] .legal__lang[lang="pl"],
+html[lang="en"] .legal__lang[lang="en"] { display: block; }
+
+.legal__head { max-width: 720px; margin-bottom: 56px; }
+
+.legal__eyebrow {
+    margin: 0 0 14px;
+    font-size: 12px;
+    letter-spacing: 0.01em;
+    color: var(--muted);
+}
+
+.legal__title {
+    margin: 0;
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 300;
+    line-height: 0.96;
+    letter-spacing: -0.035em;
+}
+
+.legal__lead {
+    margin: 20px 0 0;
+    font-size: clamp(18px, 2vw, 21px);
+    line-height: 1.35;
+    color: rgba(var(--line-rgb), 0.8);
+}
+
+.legal__legend { margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+
+mark.todo {
+    padding: 0 3px;
+    border-radius: 3px;
+    background: rgba(255, 58, 38, 0.16);
+    color: #ff8a7c;
+}
+
+.legal__body {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 680px);
+    gap: 64px;
+    align-items: start;
+}
+
+.legal__toc {
+    position: sticky;
+    top: 90px;
+    font-size: 13px;
+}
+
+.legal__toc-title {
+    margin: 0 0 12px;
+    font-size: 12px;
+    font-weight: 450;
+    color: var(--muted);
+}
+
+.legal__toc ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: toc;
+}
+
+.legal__toc li { counter-increment: toc; }
+
+.legal__toc a {
+    display: flex;
+    gap: 10px;
+    padding: 5px 0;
+    text-decoration: none;
+    color: rgba(var(--line-rgb), 0.6);
+    transition: color 200ms var(--ease-out);
+}
+
+.legal__toc a::before {
+    content: counter(toc, decimal-leading-zero);
+    color: var(--red);
+    font-size: 11px;
+    padding-top: 2px;
+}
+
+.legal__toc a:hover { color: var(--paper); }
+
+.legal__text section {
+    padding-top: 8px;
+    margin-bottom: 44px;
+    scroll-margin-top: 90px;
+}
+
+.legal__text h2 {
+    margin: 0 0 14px;
+    font-size: 22px;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+}
+
+.legal__text p,
+.legal__text li { color: rgba(var(--line-rgb), 0.75); }
+
+.legal__text p { margin: 0 0 12px; }
+
+.legal__text ul { margin: 0 0 12px; padding-left: 18px; }
+
+.legal__text li { margin-bottom: 4px; }
+
+.legal__text a {
+    text-decoration: underline;
+    text-decoration-color: rgba(var(--line-rgb), 0.3);
+    text-underline-offset: 3px;
+}
+
+.legal__card {
+    margin: 0 0 14px;
+    padding: 6px 18px;
+    border-radius: 12px;
+    background: rgba(var(--line-rgb), 0.04);
+    box-shadow: inset 0 0 0 1px rgba(var(--line-rgb), 0.1);
+}
+
+.legal__card div {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(var(--line-rgb), 0.07);
+}
+
+.legal__card div:last-child { border-bottom: 0; }
+
+.legal__card dt { font-size: 13px; color: var(--muted); }
+
+.legal__card dd { margin: 0; }
+
+.foot {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 18px var(--gutter) 32px;
+    border-top: 1px solid rgba(var(--line-rgb), 0.07);
+    font-size: 12px;
+    color: rgba(var(--line-rgb), 0.4);
+}
+
+.foot button {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+}
+
+.foot button:hover { color: var(--paper); }
+
+@media (max-width: 820px) {
+    .legal__body { grid-template-columns: 1fr; gap: 32px; }
+    .legal__toc { position: static; }
+    .legal__card div { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* powrót do portfolio – nad nagłówkiem */
+.back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 34px;
+    margin-bottom: 36px;
+    padding: 0 13px;
+    border-radius: 8px;
+    background: rgba(var(--line-rgb), 0.07);
+    box-shadow: inset 0 0 0 1px rgba(var(--line-rgb), 0.12);
+    font-size: 13px;
+    font-weight: 450;
+    text-decoration: none;
+    color: var(--paper);
+    transition: background 250ms var(--ease-out);
+}
+
+.back:hover,
+.back:focus-visible { background: rgba(var(--line-rgb), 0.13); }
+
+.back svg {
+    width: 10px;
+    height: 10px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}

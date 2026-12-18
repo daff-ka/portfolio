@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pl" class="font-geist">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polityka prywatności – Dawid Kułaga</title>
+    <meta name="description" content="Polityka prywatności portfolio Dawida Kułagi: jakie dane trafiają do mnie przez formularz kontaktowy, jak działają statystyki Microsoft Clarity i jakie masz prawa.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Geist:wght@100..900&display=swap" rel="stylesheet">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <script>
+        // animacje tylko, gdy użytkownik nie ogranicza ruchu (jak w portfolio)
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+        document.documentElement.dataset.theme = 'dark';
+    </script>
+    <!-- wspólny wygląd portfolio (pasek, CTA, formularz, kursor, dźwięk), potem układ strony do czytania -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="v4.css?v=85">
+    <link rel="stylesheet" href="polityka.css?v=2">
+</head>
+
+<body>
+    <!-- Treść w dwóch językach; widoczna wersja zależy od html[lang] (polityka.css, i18n.js).
+         <mark class="todo"> = do uzupełnienia albo potwierdzenia przed publikacją. -->
+    <!-- tło jak w portfolio: czerń z gwiazdami (polityka.js rysuje je raz), winieta i ziarno -->
+    <canvas class="space" aria-hidden="true"></canvas>
+    <div class="space-veil" aria-hidden="true"></div>
+
+    <!-- pasek jak w portfolio: logo, PL / EN, dźwięk, "Napisz do mnie" (formularz w szufladzie) -->
+    <div class="hero__bar legal-bar">
+            <a class="hero__brand" href="v4.html" aria-label="Dawid Kułaga – strona główna" data-i18n-attr="aria-label:nav.home">
+                <img class="hero__avatar" src="img/avatar.jpg?v=10" alt="" width="52" height="52" decoding="async">
+                <span class="hero__brand-name" aria-hidden="true">Dawid<br>Kułaga</span>
+            </a>
+            <div class="hero__bar-right">
+            <!-- PL / EN: cichy tekst obok CTA – nie konkuruje z przyciskiem -->
+            <div class="lang-toggle lang-quiet" role="group" aria-label="Język strony" data-i18n-attr="aria-label:lang.label">
+                <button type="button" data-lang="pl" lang="pl" aria-pressed="true">PL</button>
+                <span aria-hidden="true">/</span>
+                <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+            </div>
+            <!-- dźwięk (sound.js): kreski falują, gdy gra; płaska linia, gdy wyciszone -->
+            <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Włącz dźwięk">
+                <span class="sound-toggle__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="sound-toggle__tip" aria-hidden="true">Włącz dźwięk</span>
+            </button>
+            <a class="hero__talk" href="#kontakt">
+                <span data-i18n="cta">Napisz do mnie</span>
+                <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5" /></svg>
+            </a>
+            </div>
+    </div>
+
+    <div class="cursor" aria-hidden="true"><span class="cursor__ring"></span><span class="cursor__dot"></span></div>
+
+    <div class="drawer" aria-hidden="true">
+        <form class="drawer__panel" data-clarity-mask="true" role="dialog" aria-modal="true" aria-labelledby="drawer-title" novalidate>
+            <div class="drawer__head">
+                <h2 id="drawer-title" data-i18n="v4.form.title">Napisz do mnie</h2>
+                <button class="drawer__close" type="button" data-i18n-attr="aria-label:v4.form.close" aria-label="Zamknij formularz">×</button>
+            </div>
+            <p class="drawer__lead" data-i18n="v4.form.lead">Opowiedz krótko o projekcie – odpiszę w ciągu 1–2&nbsp;dni.</p>
+            <fieldset class="drawer__topics">
+                <legend data-i18n="v4.form.topic">Czego dotyczy</legend>
+                <label><input type="radio" name="topic" value="Nowy projekt" checked><span data-i18n="v4.form.t1">Nowy projekt</span></label>
+                <label><input type="radio" name="topic" value="Współpraca"><span data-i18n="v4.form.t2">Współpraca</span></label>
+                <label><input type="radio" name="topic" value="Coś innego"><span data-i18n="v4.form.t3">Coś innego</span></label>
+            </fieldset>
+            <label class="drawer__field"><span data-i18n="v4.form.name">Imię</span><input name="name" type="text" autocomplete="name" required></label>
+            <label class="drawer__field"><span data-i18n="v4.form.email">E-mail</span><input name="email" type="email" autocomplete="email" required></label>
+            <label class="drawer__field"><span data-i18n="v4.form.msg">Wiadomość</span><textarea name="msg" rows="5" required></textarea></label>
+            <button class="drawer__send" type="submit"><span data-i18n="v4.form.send">Wyślij wiadomość</span> <span aria-hidden="true">→</span></button>
+            <p class="drawer__note" data-i18n="v4.form.note">Wysyłka otworzy Twój program pocztowy z gotową wiadomością.</p>
+        </form>
+    </div>
+
+    <main class="legal">
+        <div class="legal__lang" lang="pl">
+            <header class="legal__head">
+                <a class="back" href="v4.html"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M8 5H2M4.5 2.5 2 5l2.5 2.5" /></svg>Wróć do portfolio</a>
+                <p class="legal__eyebrow">Obowiązuje od 18 grudnia 2026</p>
+                <h1 class="legal__title">Polityka prywatności</h1>
+                <p class="legal__lead">Wyjaśniam, jakie dane trafiają do mnie przez tę stronę, po co i jak długo je przechowuję.</p>
+                <p class="legal__legend"><mark class="todo">Na czerwono</mark> – do uzupełnienia albo potwierdzenia przed publikacją.</p>
+            </header>
+            <div class="legal__body">
+                <nav class="legal__toc" aria-labelledby="toc-pl">
+                    <h2 class="legal__toc-title" id="toc-pl">Spis treści</h2>
+                    <ol>
+                        <li><a href="#administrator">Kto jest administratorem danych</a></li>
+                        <li><a href="#dane">Jakie dane zbieram i po co</a></li>
+                        <li><a href="#dobrowolnosc">Czy musisz podać dane</a></li>
+                        <li><a href="#okres">Jak długo przechowuję dane</a></li>
+                        <li><a href="#odbiorcy">Komu przekazuję dane</a></li>
+                        <li><a href="#prawa">Twoje prawa</a></li>
+                        <li><a href="#cookies">Pliki cookies i statystyki</a></li>
+                        <li><a href="#zmiany">Zmiany polityki</a></li>
+                    </ol>
+                </nav>
+                <div class="legal__text">
+                    <section id="administrator">
+                        <h2>Kto jest administratorem danych</h2>
+                        <p>Administratorem Twoich danych osobowych jestem ja:</p>
+                        <dl class="legal__card">
+                            <div><dt>Imię i nazwisko</dt><dd>Dawid Kułaga</dd></div>
+                            <div><dt>E-mail w sprawach danych</dt><dd><a href="mailto:dawidkulaga.pl@gmail.com">dawidkulaga.pl@gmail.com</a></dd></div>
+                        </dl>
+                        <p>W sprawach dotyczących danych osobowych napisz na adres e-mail podany wyżej.</p>
+                    </section>
+
+                    <section id="dane">
+                        <h2>Jakie dane zbieram i po co</h2>
+                        <p>Formularz „Napisz do mnie” niczego nie wysyła na serwer – składa wiadomość i otwiera Twój program pocztowy. Dopiero gdy ją wyślesz, dostaję e-mail z tym, co w nim napiszesz: zwykle imię, adres e-mail, temat i treść wiadomości.</p>
+                        <p>Używam tych danych tylko po to, żeby odpowiedzieć i porozmawiać o ewentualnej współpracy. Podstawą są działania na Twoje żądanie przed zawarciem umowy (art. 6 ust. 1 lit. b RODO) oraz mój prawnie uzasadniony interes, czyli odpowiedź na Twoją wiadomość (art. 6 ust. 1 lit. f RODO).</p>
+                    </section>
+
+                    <section id="dobrowolnosc">
+                        <h2>Czy musisz podać dane</h2>
+                        <p>Podanie danych jest dobrowolne, ale bez adresu e-mail nie mogę odpowiedzieć na wiadomość.</p>
+                    </section>
+
+                    <section id="okres">
+                        <h2>Jak długo przechowuję dane</h2>
+                        <p>Korespondencję przechowuję tak długo, jak trwa rozmowa, a potem <mark class="todo">do 2 lat od ostatniej wiadomości</mark>. Jeśli zaczniemy współpracę, dane potrzebne do jej prowadzenia i rozliczeń przechowuję tak długo, jak wymagają tego przepisy podatkowe.</p>
+                    </section>
+
+                    <section id="odbiorcy">
+                        <h2>Komu przekazuję dane</h2>
+                        <p>Dane trafiają tylko do firm, które pomagają mi prowadzić stronę i skrzynkę pocztową:</p>
+                        <ul>
+                            <li><mark class="todo">dostawca hostingu strony (nazwa do uzupełnienia)</mark>,</li>
+                            <li>Google Ireland Ltd. – poczta Gmail, na którą trafiają wiadomości, oraz czcionki Google Fonts,</li>
+                            <li>jsDelivr – serwer, z którego strona pobiera bibliotekę do grafiki 3D,</li>
+                            <li>Microsoft Ireland Operations Ltd. (Clarity) – statystyki korzystania ze strony, tylko za Twoją zgodą.</li>
+                        </ul>
+                        <p>Przy wczytywaniu czcionek i biblioteki 3D Twoja przeglądarka łączy się z serwerami Google i jsDelivr, które widzą wtedy Twój adres IP. Google i Microsoft mogą przetwarzać dane także poza Europejskim Obszarem Gospodarczym, na podstawie standardowych klauzul umownych zatwierdzonych przez Komisję Europejską. Nie sprzedaję danych i nie używam ich do reklam.</p>
+                    </section>
+
+                    <section id="prawa">
+                        <h2>Twoje prawa</h2>
+                        <p>Masz prawo do:</p>
+                        <ul>
+                            <li>dostępu do swoich danych i otrzymania ich kopii,</li>
+                            <li>sprostowania, usunięcia i ograniczenia przetwarzania,</li>
+                            <li>przeniesienia danych i sprzeciwu wobec przetwarzania,</li>
+                            <li>wycofania zgody w dowolnym momencie – nie wpływa to na zgodność z prawem przetwarzania przed jej wycofaniem.</li>
+                        </ul>
+                        <p>Jeśli uważasz, że przetwarzam dane niezgodnie z prawem, możesz złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa).</p>
+                    </section>
+
+                    <section id="cookies">
+                        <h2>Pliki cookies i statystyki</h2>
+                        <p>Korzystam z Microsoft Clarity, żeby sprawdzić, jak odwiedzający korzystają ze strony: co klikają, jak daleko przewijają i gdzie mają kłopot. Clarity tworzy mapy kliknięć i nagrania sesji. Formularz kontaktowy jest maskowany – Clarity nie widzi tego, co w nim wpisujesz.</p>
+                        <p>Clarity uruchamiam tylko wtedy, gdy klikniesz „Akceptuję” w ramce o plikach cookies – podstawą jest Twoja zgoda (art. 6 ust. 1 lit. a RODO). Zgodę zmienisz albo wycofasz w każdej chwili przez „Ustawienia cookies” w stopce strony.</p>
+                        <p>Clarity zapisuje w przeglądarce pliki cookies (_clck – do roku, _clsk – do końca dnia) i zbiera informacje o urządzeniu, przeglądarce, przybliżonej lokalizacji oraz o tym, jak poruszasz się po stronie. Dostawcą jest Microsoft Ireland Operations Ltd.; więcej w <a href="https://privacy.microsoft.com/pl-pl/privacystatement" target="_blank" rel="noopener">oświadczeniu o ochronie prywatności Microsoft</a>.</p>
+                        <p>Oprócz tego w pamięci przeglądarki (localStorage) zapisuję trzy ustawienia: wybrany język, to, czy dźwięk ma być włączony, oraz Twoją decyzję o plikach cookies. Nie trafiają one do mnie. Pliki cookies i ustawienia usuniesz, czyszcząc dane strony w przeglądarce.</p>
+                    </section>
+
+                    <section id="zmiany">
+                        <h2>Zmiany polityki</h2>
+                        <p>Gdy zmienię sposób przetwarzania danych, zaktualizuję tę stronę i datę na górze.</p>
+                    </section>
+                </div>
+            </div>
+        </div>
+
+        <div class="legal__lang" lang="en">
+            <header class="legal__head">
+                <a class="back" href="v4.html"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M8 5H2M4.5 2.5 2 5l2.5 2.5" /></svg>Back to portfolio</a>
+                <p class="legal__eyebrow">Effective from 18 December 2026</p>
+                <h1 class="legal__title">Privacy policy</h1>
+                <p class="legal__lead">What data reaches me through this website, why, and how long I keep it.</p>
+                <p class="legal__legend"><mark class="todo">In red</mark> – to be filled in or confirmed before publishing.</p>
+            </header>
+            <div class="legal__body">
+                <nav class="legal__toc" aria-labelledby="toc-en">
+                    <h2 class="legal__toc-title" id="toc-en">Contents</h2>
+                    <ol>
+                        <li><a href="#controller">Who controls your data</a></li>
+                        <li><a href="#data">What I collect and why</a></li>
+                        <li><a href="#voluntary">Do you have to share it</a></li>
+                        <li><a href="#retention">How long I keep it</a></li>
+                        <li><a href="#recipients">Who I share it with</a></li>
+                        <li><a href="#rights">Your rights</a></li>
+                        <li><a href="#cookies-en">Cookies and analytics</a></li>
+                        <li><a href="#changes">Changes to this policy</a></li>
+                    </ol>
+                </nav>
+                <div class="legal__text">
+                    <section id="controller">
+                        <h2>Who controls your data</h2>
+                        <p>I am the controller of your personal data:</p>
+                        <dl class="legal__card">
+                            <div><dt>Name</dt><dd>Dawid Kułaga</dd></div>
+                            <div><dt>Data protection e-mail</dt><dd><a href="mailto:dawidkulaga.pl@gmail.com">dawidkulaga.pl@gmail.com</a></dd></div>
+                        </dl>
+                        <p>For anything about your personal data, write to the e-mail address above.</p>
+                    </section>
+
+                    <section id="data">
+                        <h2>What I collect and why</h2>
+                        <p>The “Get in touch” form doesn’t send anything to a server – it puts your message together and opens your e-mail app. Only when you send it do I receive an e-mail with what you wrote: usually your name, e-mail address, subject and message.</p>
+                        <p>I use this data only to reply and talk about a possible collaboration. The legal basis is steps taken at your request before entering into a contract (Art. 6(1)(b) GDPR) and my legitimate interest in replying to your message (Art. 6(1)(f) GDPR).</p>
+                    </section>
+
+                    <section id="voluntary">
+                        <h2>Do you have to share it</h2>
+                        <p>Sharing your data is voluntary, but without your e-mail address I can’t reply.</p>
+                    </section>
+
+                    <section id="retention">
+                        <h2>How long I keep it</h2>
+                        <p>I keep our correspondence while we’re talking and then <mark class="todo">for up to 2 years after the last message</mark>. If we start working together, I keep the data needed to run and invoice the work for as long as tax law requires.</p>
+                    </section>
+
+                    <section id="recipients">
+                        <h2>Who I share it with</h2>
+                        <p>Your data only goes to companies that help me run the website and my mailbox:</p>
+                        <ul>
+                            <li><mark class="todo">the website hosting provider (name to be added)</mark>,</li>
+                            <li>Google Ireland Ltd. – the Gmail inbox that receives messages, and Google Fonts,</li>
+                            <li>jsDelivr – the server the website loads its 3D graphics library from,</li>
+                            <li>Microsoft Ireland Operations Ltd. (Clarity) – website usage analytics, only with your consent.</li>
+                        </ul>
+                        <p>When fonts and the 3D library load, your browser connects to Google and jsDelivr servers, which see your IP address. Google and Microsoft may also process data outside the European Economic Area, under standard contractual clauses approved by the European Commission. I don’t sell your data or use it for advertising.</p>
+                    </section>
+
+                    <section id="rights">
+                        <h2>Your rights</h2>
+                        <p>You have the right to:</p>
+                        <ul>
+                            <li>access your data and get a copy of it,</li>
+                            <li>have it corrected, erased or its processing restricted,</li>
+                            <li>data portability and to object to processing,</li>
+                            <li>withdraw your consent at any time – this doesn’t affect processing carried out before you withdrew it.</li>
+                        </ul>
+                        <p>If you believe I process your data unlawfully, you can complain to the President of the Personal Data Protection Office (UODO, ul. Stawki 2, 00-193 Warsaw, Poland).</p>
+                    </section>
+
+                    <section id="cookies-en">
+                        <h2>Cookies and analytics</h2>
+                        <p>I use Microsoft Clarity to see how visitors use the website: what they click, how far they scroll and where they get stuck. Clarity creates click heatmaps and session recordings. The contact form is masked – Clarity doesn’t see what you type in it.</p>
+                        <p>Clarity only runs after you click “Accept” in the cookie box – the legal basis is your consent (Art. 6(1)(a) GDPR). You can change or withdraw it at any time via “Cookie settings” at the bottom of the page.</p>
+                        <p>Clarity stores cookies in your browser (_clck – up to a year, _clsk – until the end of the day) and collects information about your device, browser, approximate location and how you move around the site. The provider is Microsoft Ireland Operations Ltd.; see the <a href="https://privacy.microsoft.com/en-gb/privacystatement" target="_blank" rel="noopener">Microsoft privacy statement</a>.</p>
+                        <p>I also save three settings in your browser’s storage (localStorage): the language you chose, whether sound should be on, and your cookie decision. They never reach me. Clear the site data in your browser to remove cookies and settings.</p>
+                    </section>
+
+                    <section id="changes">
+                        <h2>Changes to this policy</h2>
+                        <p>If I change how I process data, I’ll update this page and the date at the top.</p>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="foot">
+        <span>© 2026 Dawid Kułaga</span>
+        <button type="button" data-consent-open data-i18n="v4.talk.cookies">Ustawienia cookies</button>
+    </footer>
+
+    <script src="i18n.js?v=41"></script>
+    <script>
+        // i18n.js ustawia tytuł portfolio – tu tytuł polityki w bieżącym języku
+        (function () {
+            var set = function () { document.title = document.documentElement.lang === 'en' ? 'Privacy policy – Dawid Kułaga' : 'Polityka prywatności – Dawid Kułaga'; };
+            set();
+            document.addEventListener('langchange', set);
+        })();
+    </script>
+    <script src="ui.js?v=1"></script>
+    <script src="sound.js?v=14" defer></script>
+    <script src="consent.js?v=2" defer></script>
+    <script src="polityka.js?v=1" defer></script>
+</body>
+
+</html>

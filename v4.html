@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dawid Kułaga – projektowanie UI/UX (v4)</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400..700&family=Geist:wght@100..900&display=swap" rel="stylesheet">
+
+    <!-- motyw ustawiany przed wyświetleniem (bez mignięcia): zapisany wybór albo ustawienie systemu -->
+    <script>
+        (function () {
+            var t = null;
+            try { t = localStorage.getItem('theme'); } catch (e) {}
+            // v4 ma tylko ciemny motyw (głębia oceanu) – zapisany wybór z innych wersji nie ma tu znaczenia
+            t = 'dark';
+            document.documentElement.dataset.theme = t;
+            document.documentElement.classList.add('font-geist');
+            document.documentElement.classList.add('is-loading'); // loader (loader.js) zdejmuje po wejściu
+            // animacje wejścia tylko z działającym JS i gdy użytkownik nie ogranicza ruchu
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+        })();
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="v4.css?v=99">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
+
+    <!-- wczesne pobieranie (musi stać PO mapie importów): wszystko, czego potrzebuje scena 3D, rusza równolegle od razu,
+         zamiast czekać w kolejce (biblioteka → loader → model → dekoder) -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js">
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/DRACOLoader.js">
+    <link rel="preload" href="models/macbook-pro-m3-16.glb" as="fetch" crossorigin>
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/draco_wasm_wrapper.js" as="fetch" crossorigin>
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/draco_decoder.wasm" as="fetch" crossorigin>
+    <link rel="preload" href="img/screens/heuristika.jpg?v=2" as="image">
+</head>
+
+<body>
+    <!-- Loader (loader.js): czerwona linia postępu jak laser, potem wybór: z dźwiękiem albo bez.
+         Kliknięcie to gest, którego przeglądarka wymaga do odtworzenia dźwięku. -->
+    <div class="loader" role="dialog" aria-modal="true" aria-labelledby="loader-name" tabindex="-1">
+        <div class="loader__inner">
+            <!-- postęp: logotyp wypełnia się światłem od dołu, czoło to czerwona linia (jak skan laserem) -->
+            <p class="loader__name" id="loader-name" aria-hidden="false">Dawid<br>Kułaga</p>
+            <div class="loader__choice">
+                <button class="loader__enter" type="button" data-sound="on">
+                    <span class="loader__orb" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                    <span class="loader__enter-label"><span data-i18n="loader.sound">Wejdź z dźwiękiem</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5"/></svg></span>
+                </button>
+                <button class="loader__mute" type="button" data-sound="off" data-i18n="loader.mute">albo bez dźwięku</button>
+            </div>
+        </div>
+    </div>
+    <header class="hero hero--v2" data-variant="ocean" data-fx="liquid" data-thread data-cta-glow="off" data-spin="off" data-state="loading">
+        <!-- Górny rząd: przełącznik wersji | logotyp na środku | kontakt + menu.
+             ZAŚLEPKA: adresy podstron -->
+        <div class="hero__bar">
+            <!-- ZAŚLEPKA: adresy podstron -->
+            <!-- stara nawigacja usunięta – jej rolę przejął spis sekcji (.toc) -->
+            <!-- Logotyp na środku: znak + nazwa w dwóch liniach -->
+            <a class="hero__brand" href="index.html" aria-label="Dawid Kułaga – strona główna" data-i18n-attr="aria-label:nav.home">
+                <img class="hero__avatar" src="img/avatar.jpg?v=10" alt="" width="52" height="52" decoding="async">
+                <span class="hero__brand-name" aria-hidden="true">Dawid<br>Kułaga</span>
+            </a>
+            <div class="hero__bar-right">
+            <!-- PL / EN: cichy tekst obok CTA – nie konkuruje z przyciskiem -->
+            <div class="lang-toggle lang-quiet" role="group" aria-label="Język strony" data-i18n-attr="aria-label:lang.label">
+                <button type="button" data-lang="pl" lang="pl" aria-pressed="true">PL</button>
+                <span aria-hidden="true">/</span>
+                <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+            </div>
+            <!-- dźwięk (sound.js): kreski falują, gdy gra; płaska linia, gdy wyciszone -->
+            <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Włącz dźwięk">
+                <span class="sound-toggle__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="sound-toggle__tip" aria-hidden="true">Włącz dźwięk</span>
+            </button>
+            <a class="hero__talk" href="#kontakt">
+                <span data-i18n="cta">Napisz do mnie</span>
+                <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5" /></svg>
+            </a>
+            <button class="hero__menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Otwórz menu">
+                <span class="hero__menu-icon" aria-hidden="true"><span></span><span></span></span>
+            </button>
+            <nav class="hero__menu" id="menu" aria-label="Główna nawigacja" data-i18n-attr="aria-label:nav.main" hidden>
+                <ul>
+                    <li><a href="#projekty"><span data-i18n="nav.projects">Projekty</span> <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5" /></svg></a></li>
+                    <li><a href="#o-mnie"><span data-i18n="nav.about">O mnie</span> <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5" /></svg></a></li>
+                    <li><a href="#probnik"><span data-i18n="nav.lab">Próbnik</span> <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5" /></svg></a></li>
+                </ul>
+                <div class="hero__menu-foot">
+                    <a class="hero__menu-cta" href="#kontakt">
+                        <span data-i18n="cta">Napisz do mnie</span>
+                        <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5" /></svg>
+                    </a>
+                </div>
+            </nav>
+            </div>
+        </div>
+
+        <!-- Sekcja 1: układ rozdziału (etykieta, tytuł, tekst) w lewym dolnym rogu.
+             PROPOZYCJA TEKSTU do akceptacji -->
+        <div class="hero__statement">
+            <p class="chapter__label hero__label"><span class="chapter__num">01</span><span class="chapter__rule" aria-hidden="true"></span><span data-i18n="v4.s1.label">Multidyscyplinarny projektant</span></p>
+            <h1 class="hero__heading" data-i18n-html="v4.s1.title">
+                <span class="line"><span class="line__in">Design, motion, interakcje i&nbsp;kod – w&nbsp;jednych&nbsp;rękach.</span></span>
+            </h1>
+        </div>
+
+        <canvas class="hero__stage" aria-hidden="true"></canvas>
+
+
+        <!-- wskaźnik przewijania: napis + pionowa kreska, po której spływa krótki odcinek -->
+        <div class="scroll-cue" aria-hidden="true"><span data-i18n="scroll">Przewiń</span><i></i></div>
+
+
+        <p class="hero__status" role="status" data-i18n="loading">Wczytywanie modelu…</p>
+
+    </header>
+
+    <!-- Sekcja 3: prace – lista projektów.
+         ZAŚLEPKI: BrandShelter – rok, link i nagranie. -->
+    <section class="chapter chapter--work" aria-labelledby="work-label">
+        <div class="chapter__inner">
+            <p class="chapter__label" id="work-label"><span class="chapter__num">03</span><span class="chapter__rule" aria-hidden="true"></span><span data-i18n="v4.work.label">Projekty</span></p>
+            <div class="work-window">
+            <ol class="work-list">
+                <li><a class="work-row is-active" href="https://daff-ka.github.io/heuristika/" target="_blank" rel="noopener" data-github="https://github.com/daff-ka/heuristika"><span class="work-row__name">Heuristika</span><span class="work-row__meta" data-i18n="v4.work.m1">Biblioteka wiedzy · UX, UI, kod · 2026</span><span class="work-row__go" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8"/></svg></span></a></li>
+                <li><a class="work-row" href="#brandshelter"><span class="work-row__name">BrandShelter</span><span class="work-row__meta" data-i18n="v4.work.m2">Platforma do zarządzania domenami · UI/UX · 2026</span><span class="work-row__go" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8"/></svg></span></a></li>
+                <li><a class="work-row" href="https://daff-ka.github.io/kortownia/" target="_blank" rel="noopener" data-github="https://github.com/daff-ka/kortownia"><span class="work-row__name">Kortownia</span><span class="work-row__meta" data-i18n="v4.work.m3">Strona szkoły tenisa · UI, kod · 2026</span><span class="work-row__go" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8"/></svg></span></a></li>
+                <li><a class="work-row" href="https://daff-ka.github.io/keygen.fm/" target="_blank" rel="noopener" data-github="https://github.com/daff-ka/keygen.fm"><span class="work-row__name">Keygen FM</span><span class="work-row__meta" data-i18n="v4.work.m4">Aplikacja webowa · UI, kod · 2026</span><span class="work-row__go" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8"/></svg></span></a></li>
+            </ol>
+            </div>
+            <p class="work-partners"><span data-i18n="v4.work.partners">Współpracowałem też z</span> <span class="work-partners__names">ABB · Codewise · Parking Crew · Voluum · Team Internet · Reseller · Admind · OnlyDomains</span></p>
+        </div>
+    </section>
+
+    <!-- tooltip nad ekranem z projektem (app.js): po najechaniu na ekran – link do strony i do kodu -->
+    <div class="work-tip" role="group" aria-label="Linki projektu">
+        <a class="work-tip__link" data-tip="site" href="#" target="_blank" rel="noopener"><span data-i18n="v4.work.visit">Odwiedź stronę</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8"/></svg></a>
+        <a class="work-tip__link" data-tip="code" href="#" target="_blank" rel="noopener"><span data-i18n="v4.work.code">Kod na GitHubie</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8"/></svg></a>
+    </div>
+
+    <!-- Sekcja 4: Próbnik – walec z obrazów (gallery.js); tekst w układzie sekcji 2 -->
+    <section class="chapter chapter--lab" aria-labelledby="lab-title">
+        <div class="chapter__inner">
+            <p class="chapter__label"><span class="chapter__num">04</span><span class="chapter__rule" aria-hidden="true"></span><span data-i18n="v4.lab.label">Próbnik</span></p>
+            <h2 class="chapter__title" id="lab-title" data-i18n="v4.lab.title">Po godzinach</h2>
+            <p class="chapter__line" data-i18n="v4.lab.line">Eksperymenty, szkice i szybkie shoty – bez briefu i&nbsp;deadline’u.</p>
+        </div>
+    </section>
+
+    <!-- Sekcja 5: Porozmawiajmy – kryształ na środku (crystal.js), na dole status, hasło, mail, LinkedIn, prawa.
+          -->
+    <section class="chapter chapter--talk" aria-labelledby="talk-claim">
+        <div class="talk">
+            <div class="talk__main">
+                <p class="chapter__label"><span class="chapter__num">05</span><span class="chapter__rule" aria-hidden="true"></span><span data-i18n="v4.talk.label">Porozmawiajmy</span></p>
+                <h2 class="talk__claim" id="talk-claim" data-i18n-html="v4.talk.claim">Zróbmy coś <span class="talk__soft">razem.</span></h2>
+            </div>
+            <div class="talk__links">
+                <a class="talk__social" href="https://www.linkedin.com/in/dawidkulaga/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+            </div>
+            <p class="talk__copy"><span>© 2026 Dawid Kułaga · <span data-i18n="v4.talk.rights">Wszelkie prawa zastrzeżone</span></span><span class="talk__legal"><a href="polityka-prywatnosci.html" data-i18n="v4.talk.privacy">Polityka prywatności</a><button type="button" data-consent-open data-i18n="v4.talk.cookies">Ustawienia cookies</button></span></p>
+        </div>
+    </section>
+
+    <!-- podgląd obrazu z Próbnika na pełnym ekranie -->
+    <div class="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+        <img class="lightbox__img" alt="">
+        <video class="lightbox__img" muted loop playsinline hidden></video>
+        <button class="lightbox__close" type="button" data-i18n-attr="aria-label:v4.lab.close" aria-label="Zamknij podgląd">×</button>
+        <button class="lightbox__nav lightbox__nav--prev" type="button" data-i18n-attr="aria-label:v4.lab.prev" aria-label="Poprzedni obraz">←</button>
+        <button class="lightbox__nav lightbox__nav--next" type="button" data-i18n-attr="aria-label:v4.lab.next" aria-label="Następny obraz">→</button>
+        <span class="lightbox__count"></span>
+    </div>
+
+    <!-- Tor przewijania: scena i teksty stoją w miejscu, przewijanie tylko przełącza sekcje.
+         Każdy krok to jeden ekran; kotwice dla spisu sekcji. -->
+    <div class="scroll-track" aria-hidden="true">
+        <!-- sekcja 1 + dwa ekrany nurkowania; kotwica sekcji 2 na końcu drogi -->
+        <div class="scroll-step scroll-step--dive" id="intro"></div>
+        <div class="scroll-step scroll-step--dive" id="o-mnie"></div>
+        <div class="scroll-step" id="prace"></div>
+        <!-- sekcja 4: 1,5 ekranu dojazdu do walca + obracanie walca -->
+        <div class="scroll-step scroll-step--lab" id="probnik"></div>
+        <!-- sekcja 5: dojazd do kryształu + obracanie kryształu i lasera -->
+        <div class="scroll-step scroll-step--talk" id="kontakt"></div>
+    </div>
+
+
+    <!-- Nawigacja sekcji (skaluje się do wielu sekcji):
+         1) licznik "01 / 02" u góry na środku – kliknięcie rozwija spis sekcji z tytułami,
+         2) szyna przy prawej krawędzi – kreska na sekcję, czerwone wypełnienie rośnie z przewijaniem,
+            tytuł sekcji pojawia się po najechaniu na kreskę. Szyna budowana skryptem ze spisu. -->
+    <!-- kursor rysowany przez stronę (skrypt niżej) -->
+    <div class="cursor" aria-hidden="true"><span class="cursor__ring"></span><span class="cursor__dot"></span></div>
+
+    <!-- Formularz kontaktowy: szuflada wysuwa się z prawego górnego rogu (spod przycisku "Napisz do mnie").
+         Bez serwera: wysyłka składa wiadomość i otwiera program pocztowy (mailto). -->
+    <div class="drawer" aria-hidden="true">
+        <form class="drawer__panel" data-clarity-mask="true" role="dialog" aria-modal="true" aria-labelledby="drawer-title" novalidate>
+            <div class="drawer__head">
+                <h2 id="drawer-title" data-i18n="v4.form.title">Napisz do mnie</h2>
+                <button class="drawer__close" type="button" data-i18n-attr="aria-label:v4.form.close" aria-label="Zamknij formularz">×</button>
+            </div>
+            <p class="drawer__lead" data-i18n="v4.form.lead">Opowiedz krótko o projekcie – odpiszę w ciągu 1–2&nbsp;dni.</p>
+            <fieldset class="drawer__topics">
+                <legend data-i18n="v4.form.topic">Czego dotyczy</legend>
+                <label><input type="radio" name="topic" value="Nowy projekt" checked><span data-i18n="v4.form.t1">Nowy projekt</span></label>
+                <label><input type="radio" name="topic" value="Współpraca"><span data-i18n="v4.form.t2">Współpraca</span></label>
+                <label><input type="radio" name="topic" value="Coś innego"><span data-i18n="v4.form.t3">Coś innego</span></label>
+            </fieldset>
+            <label class="drawer__field"><span data-i18n="v4.form.name">Imię</span><input name="name" type="text" autocomplete="name" required></label>
+            <label class="drawer__field"><span data-i18n="v4.form.email">E-mail</span><input name="email" type="email" autocomplete="email" required></label>
+            <label class="drawer__field"><span data-i18n="v4.form.msg">Wiadomość</span><textarea name="msg" rows="5" required></textarea></label>
+            <button class="drawer__send" type="submit"><span data-i18n="v4.form.send">Wyślij wiadomość</span> <span aria-hidden="true">→</span></button>
+            <p class="drawer__note" data-i18n="v4.form.note">Wysyłka otworzy Twój program pocztowy z gotową wiadomością.</p>
+        </form>
+    </div>
+
+    <div class="sec-nav">
+        <button class="sec-counter" type="button" aria-expanded="false" aria-controls="toc" data-i18n-attr="aria-label:v4.toc" aria-label="Sekcje">
+            <span class="sec-counter__cur">01</span><span class="sec-counter__sep">/</span><span class="sec-counter__total">02</span>
+        </button>
+        <nav class="toc" id="toc" aria-label="Sekcje" data-i18n-attr="aria-label:v4.toc">
+            <ol>
+                <li><a href="#intro" class="is-on"><small>01</small><span data-i18n="v4.toc.1">Wstęp</span></a></li>
+                <li><a href="#o-mnie"><small>02</small><span data-i18n="v4.ch.label">O mnie</span></a></li>
+                <li><a href="#prace"><small>03</small><span data-i18n="v4.work.label">Projekty</span></a></li>
+                <li><a href="#probnik"><small>04</small><span data-i18n="v4.lab.label">Próbnik</span></a></li>
+                <li><a href="#kontakt"><small>05</small><span data-i18n="v4.talk.label">Porozmawiajmy</span></a></li>
+            </ol>
+        </nav>
+    </div>
+    <nav class="rail" aria-hidden="true"></nav>
+
+    <!-- Sekcja 2: rozdział – duży krótki tytuł i dwa zdania, wchodzą przy przewijaniu -->
+    <section class="chapter chapter--about" aria-labelledby="ch-title">
+        <div class="chapter__inner">
+            <p class="chapter__label"><span class="chapter__num">02</span><span class="chapter__rule" aria-hidden="true"></span><span data-i18n="v4.ch.label">O mnie</span></p>
+            <h2 class="chapter__title" id="ch-title" data-i18n="v4.ch.title">Projektuję i buduję</h2>
+            <p class="chapter__line" data-i18n="v4.ch.line">Tworzę interfejsy, ruch i interakcje, a potem sam je wdrażam. Jedna wizja od pierwszej kreski po działający&nbsp;produkt.</p>
+            <!-- kompetencje: warsztat projektanta w pracy z narzędziami AI -->
+            <p class="chapter__note" data-i18n="v4.skills.line">AI to dla mnie narzędzie, nie autopilot – korzystam z niego tam, gdzie przyspiesza pracę, a decyzje projektowe zostają po mojej stronie. O jakości decyduje warsztat.</p>
+            <ul class="skills-list">
+                <li class="skill"><span class="skill__name" data-i18n="v4.skills.n1">Typografia i układ</span><span class="skill__desc" data-i18n="v4.skills.d1">Skala, rytm i czytelność – zaplecze z projektowania graficznego materiałów użytkowych.</span></li>
+                <li class="skill"><span class="skill__name" data-i18n="v4.skills.n6">Motion i 3D</span><span class="skill__desc" data-i18n="v4.skills.d6">Animacje i motion design, interakcje w interfejsie, prezentacje produktów i 3D.</span></li>
+                <li class="skill"><span class="skill__name" data-i18n="v4.skills.n2">Dostępność (WCAG)</span><span class="skill__desc" data-i18n="v4.skills.d2">Audyty kontrastu, obsługi klawiaturą i czytników ekranu, poprawki prosto w kodzie.</span></li>
+                <li class="skill"><span class="skill__name" data-i18n="v4.skills.n3">Audyt UX/UI</span><span class="skill__desc" data-i18n="v4.skills.d3">Heurystyki i ścieżki użytkownika – konkretne rekomendacje zamiast ogólników.</span></li>
+                <li class="skill"><span class="skill__name" data-i18n="v4.skills.n4">Branding i komunikacja</span><span class="skill__desc" data-i18n="v4.skills.d4">Spójny system wizualny i język – od logo po interfejs.</span></li>
+                <li class="skill"><span class="skill__name" data-i18n="v4.skills.n5">Projekt i wdrożenie</span><span class="skill__desc" data-i18n="v4.skills.d5">Od szkicu po działający kod, bez gubienia detali po drodze.</span></li>
+            </ul>
+        </div>
+    </section>
+
+
+    <!-- Ustawienia (język, motyw): pionowa szklana pigułka przypięta do prawej krawędzi.
+         Na telefonie pokazuje się dopiero w otwartym menu (klasa menu-open na <html>). -->
+    <!-- filtr "prawdziwego szkła": lekko wygina tło pod pigułką jak soczewka (Chromium;
+         Safari/Firefox pokażą zwykłe szkło) -->
+    <svg class="glass-defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <filter id="glass-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="7" result="noise" />
+            <feGaussianBlur in="noise" stdDeviation="2" result="soft" />
+            <feDisplacementMap in="SourceGraphic" in2="soft" scale="38" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+    </svg>
+    <div class="prefs">
+            <div class="lang-toggle" role="group" aria-label="Język strony" data-i18n-attr="aria-label:lang.label">
+                <button type="button" data-lang="pl" lang="pl" aria-pressed="true">PL</button>
+                <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+            </div>
+        <span class="prefs__divider" aria-hidden="true"></span>
+            <button class="theme-toggle" type="button" aria-label="Przełącz na jasny motyw">
+                <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z" /></svg>
+            </button>
+    </div>
+
+    <!-- roboczy przełącznik wersji – prawie niewidoczny, w prawym dolnym rogu; do usunięcia przed publikacją -->
+    <!-- przełącznik wersji (v1–v4, DS) – na razie ukryty; zostaje tylko v4 -->
+    <nav class="dev-switcher" hidden aria-label="Wersje hero" data-i18n-attr="aria-label:versions">
+        <a href="index.html">v1</a>
+        <a href="v2.html">v2</a>
+        <a href="v3.html">v3</a>
+        <a href="v4.html" aria-current="page">v4</a>
+        <a href="design-system/motion.html" class="dev-switcher__ds">DS</a>
+    </nav>
+
+    <script>
+        // Sekcje przełączane przewijaniem: krok = numer ekranu.
+        // Bieżąca sekcja dostaje .is-visible (tekst wyłania się z rozmycia), poprzednia znika;
+        // spis sekcji podświetla bieżącą; wskaźnik przewijania znika po pierwszym ruchu.
+        {
+            const root = document.documentElement;
+            const sections = [document.querySelector('.hero__statement'), document.querySelector('.chapter--about'), document.querySelector('.chapter--work'), document.querySelector('.chapter--lab'), document.querySelector('.chapter--talk')];
+            const links = [...document.querySelectorAll('.toc a')];
+            const counter = document.querySelector('.sec-counter');
+            const cur = counter.querySelector('.sec-counter__cur');
+            counter.querySelector('.sec-counter__total').textContent = String(links.length).padStart(2, '0');
+            // licznik rozwija i zwija spis; klik w pozycję albo poza spisem go zamyka
+            const nav = document.querySelector('.sec-nav');
+            const setOpen = (on) => { nav.classList.toggle('is-open', on); counter.setAttribute('aria-expanded', String(on)); };
+            counter.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!nav.classList.contains('is-open')); });
+            document.addEventListener('click', (e) => { if (!nav.contains(e.target)) setOpen(false); });
+            addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+            links.forEach((a) => a.addEventListener('click', () => setOpen(false)));
+            // szyna: kreska na każdą sekcję w miejscu jej kotwicy na torze przewijania
+            const rail = document.querySelector('.rail');
+            const ticks = links.map((a) => {
+                const t = document.createElement('a');
+                t.href = a.getAttribute('href');
+                t.tabIndex = -1;
+                t.innerHTML = '<small>' + String(links.indexOf(a) + 1).padStart(2, '0') + '</small><i></i><span></span>';
+                rail.appendChild(t);
+                return t;
+            });
+            // granice sekcji na torze przewijania (px): sekcja i trwa od starts[i] do starts[i+1]
+            let starts = [];
+            const layoutRail = () => {
+                starts = links.map((a, i) => (i === 0 ? 0 : document.querySelector(a.getAttribute('href')).offsetTop));
+                ticks.forEach((t, i) => { t.querySelector('span').textContent = links[i].querySelector('span').textContent; });
+            };
+            const fillRail = () => {
+                const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+                ticks.forEach((t, i) => {
+                    const a = starts[i], b = i + 1 < starts.length ? starts[i + 1] : max;
+                    const p = b > a ? (scrollY - a) / (b - a) : (scrollY >= a ? 1 : 0);
+                    t.style.setProperty('--p', Math.min(1, Math.max(0, p)).toFixed(3));
+                });
+            };
+            document.addEventListener('langchange', layoutRail);
+            let current = -1;
+            const update = () => {
+                root.classList.toggle('is-scrolled', scrollY > 40);
+                fillRail();
+                // nurkowanie trwa 2 ekrany (tekst sekcji 2 pod koniec drogi), potem 1 ekran do sekcji 3
+                const y = scrollY / innerHeight;
+                const labTop = document.getElementById('probnik').offsetTop / innerHeight;
+                // każde nurkowanie trwa 2 ekrany; tekst wyłania się pod koniec drogi; sekcja 4 – pod koniec dojazdu do walca
+                const talkTop = document.getElementById('kontakt').offsetTop / innerHeight;
+                const step = y < 1.24 ? 0 : y < 3.6 ? 1 : y < labTop + 0.2 ? 2 : y < talkTop + 0.2 ? 3 : 4;
+                if (step === current) return;
+                current = step;
+                root.dataset.step = step;
+                sections.forEach((el, i) => el.classList.toggle('is-visible', i === step));
+                links.forEach((a, i) => a.classList.toggle('is-on', i === step));
+                ticks.forEach((t, i) => t.classList.toggle('is-on', i === step));
+                cur.textContent = String(step + 1).padStart(2, '0');
+            };
+            // sekcja 3: lista nie jest podpięta pod przewijanie. Komputer: aktywny projekt wybiera najechanie
+            // (albo fokus z klawiatury). Telefon: lista jest poziomym paskiem kart – przesunięcie palcem
+            // wybiera projekt. Ekran w scenie przełącza nagranie (zdarzenie workactive).
+            const workList = document.querySelector('.work-list');
+            const rows = [...workList.querySelectorAll('.work-row')];
+            let activeRow = 0;
+            const setActive = (idx) => {
+                if (idx === activeRow || !rows[idx]) return;
+                activeRow = idx;
+                rows.forEach((r, i) => r.classList.toggle('is-active', i === idx));
+                document.dispatchEvent(new CustomEvent('workactive', { detail: idx }));
+            };
+            const isStrip = () => workList.scrollWidth > workList.clientWidth + 2; // telefon: poziomy pasek kart
+            rows.forEach((r, i) => {
+                // tylko prawdziwa mysz i klawiatura – stuknięcie palcem udaje najechanie i fokus, co aktywowało kartę
+                // jeszcze przed kliknięciem, więc karta przy krawędzi od razu otwierała link zamiast przyjechać
+                r.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') setActive(i); });
+                r.addEventListener('focus', () => { if (r.matches(':focus-visible')) setActive(i); });
+                // pasek kart: stuknięcie w kartę, która nie jest wybrana, przewija ją na miejsce; wybrana otwiera projekt
+                r.addEventListener('click', (e) => {
+                    if (!isStrip() || i === activeRow) return;
+                    e.preventDefault();
+                    const li = r.parentElement;
+                    const pad = parseFloat(getComputedStyle(workList).paddingLeft) || 0;
+                    workList.scrollTo({ left: li.offsetLeft - pad, behavior: 'smooth' });
+                    setActive(i);
+                });
+            });
+            let swipeRaf = 0;
+            workList.addEventListener('scroll', () => {
+                if (swipeRaf) return;
+                swipeRaf = requestAnimationFrame(() => {
+                    swipeRaf = 0;
+                    const mid = workList.scrollLeft + workList.clientWidth / 2;
+                    let best = 0, bestD = Infinity;
+                    rows.forEach((r, i) => {
+                        const li = r.parentElement;
+                        const d = Math.abs(li.offsetLeft + li.offsetWidth / 2 - mid);
+                        if (d < bestD) { bestD = d; best = i; }
+                    });
+                    // ostatnia karta nie dojeżdża do środka – przy końcu paska wybierz ostatnią
+                    if (workList.scrollLeft + workList.clientWidth >= workList.scrollWidth - 4) best = rows.length - 1;
+                    setActive(best);
+                });
+            }, { passive: true });
+            addEventListener('resize', () => { layoutRail(); fillRail(); });
+            layoutRail();
+            addEventListener('scroll', update, { passive: true });
+            addEventListener('resize', update);
+            update();
+        }
+    </script>
+    <script src="ui.js?v=1"></script>
+    <script src="i18n.js?v=41"></script>
+    <script src="sound.js?v=16" defer></script>
+    <script src="loader.js?v=5" defer></script>
+    <script src="consent.js?v=2" defer></script>
+    <script type="module" src="app.js?v=v4-156"></script>
+</body>
+
+</html>

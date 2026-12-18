@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dawid Kułaga – projektowanie UI/UX</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+
+    <!-- motyw ustawiany przed wyświetleniem (bez mignięcia): zapisany wybór albo ustawienie systemu -->
+    <script>
+        (function () {
+            var t = null;
+            try { t = localStorage.getItem('theme'); } catch (e) {}
+            if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            document.documentElement.dataset.theme = t;
+            // animacje wejścia tylko z działającym JS i gdy użytkownik nie ogranicza ruchu
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+        })();
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
+
+    <!-- wczesne pobieranie (musi stać PO mapie importów): wszystko, czego potrzebuje scena 3D, rusza równolegle od razu,
+         zamiast czekać w kolejce (biblioteka → loader → model → dekoder) -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js">
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/DRACOLoader.js">
+    <link rel="preload" href="models/macbook-pro-m3-16.glb" as="fetch" crossorigin>
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/draco_wasm_wrapper.js" as="fetch" crossorigin>
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/draco_decoder.wasm" as="fetch" crossorigin>
+    <link rel="preload" href="img/screens/heuristika.jpg?v=2" as="image">
+    <link rel="preload" href="img/concrete/color.webp" as="image">
+    <link rel="preload" href="img/concrete/normal.webp" as="image">
+    <link rel="preload" href="img/concrete/roughness.webp" as="image">
+</head>
+
+<body>
+    <header class="hero hero--bigname" data-variant="plinth" data-state="loading">
+        <!-- Nazwa na całą szerokość ze znakiem pośrodku; stoi ZA laptopem -->
+        <a class="hero__title" href="index.html" aria-label="Dawid Kułaga – strona główna" data-i18n-attr="aria-label:nav.home">
+            <span>Dawid</span>
+            <svg class="hero__title-mark" viewBox="200 200 1600 1600" aria-hidden="true"><path d="M1000 200A800 800 0 1 0 1000 1800A800 800 0 1 0 1000 200ZM975.528 514.644C979.377 486.125 1020.62 486.125 1024.47 514.644L1062.18 794.101C1064.72 812.867 1086.56 821.915 1101.62 810.437L1325.9 639.5C1348.78 622.055 1377.95 651.218 1360.5 674.105L1189.56 898.379C1178.09 913.44 1187.13 935.284 1205.9 937.817L1485.36 975.533C1513.88 979.382 1513.88 1020.62 1485.36 1024.47L1205.9 1062.18C1187.13 1064.71 1178.09 1086.57 1189.56 1101.62L1360.5 1325.89C1377.95 1348.79 1348.78 1377.94 1325.9 1360.51L1101.62 1189.57C1086.56 1178.09 1064.72 1187.13 1062.18 1205.9L1024.47 1485.36C1020.62 1513.88 979.377 1513.88 975.528 1485.36L937.812 1205.9C935.28 1187.13 913.436 1178.09 898.376 1189.57L674.101 1360.51C651.213 1377.94 622.052 1348.79 639.496 1325.89L810.433 1101.62C821.911 1086.57 812.864 1064.71 794.098 1062.18L514.64 1024.47C486.122 1020.62 486.122 979.382 514.64 975.533L794.098 937.817C812.864 935.284 821.911 913.44 810.433 898.379L639.496 674.105C622.052 651.218 651.213 622.056 674.101 639.5L898.376 810.437C913.436 821.915 935.28 812.867 937.812 794.101L975.528 514.644Z" /></svg>
+            <span>Kułaga</span>
+        </a>
+
+        <!-- Górny rząd: przełącznik wersji | logotyp na środku | kontakt + menu.
+             ZAŚLEPKA: adresy podstron -->
+        <div class="hero__bar">
+            <!-- ZAŚLEPKA: adresy podstron -->
+            <ul class="hero__bar-left hero__links">
+                <li><a href="#projekty" data-i18n="nav.projects">Projekty</a></li>
+                <li><a href="#o-mnie" data-i18n="nav.about">O mnie</a></li>
+                <li><a href="#probnik" data-i18n="nav.lab">Próbnik</a></li>
+            </ul>
+            <div class="hero__bar-right">
+            <a class="hero__talk" href="#kontakt">
+                <span data-i18n="cta">Napisz do mnie</span>
+                <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5" /></svg>
+            </a>
+            <button class="hero__menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Otwórz menu">
+                <span class="hero__menu-icon" aria-hidden="true"><span></span><span></span></span>
+            </button>
+            <nav class="hero__menu" id="menu" aria-label="Główna nawigacja" data-i18n-attr="aria-label:nav.main" hidden>
+                <ul>
+                    <li><a href="#projekty"><span data-i18n="nav.projects">Projekty</span> <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5" /></svg></a></li>
+                    <li><a href="#o-mnie"><span data-i18n="nav.about">O mnie</span> <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5" /></svg></a></li>
+                    <li><a href="#probnik"><span data-i18n="nav.lab">Próbnik</span> <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5" /></svg></a></li>
+                </ul>
+                <div class="hero__menu-foot">
+                    <a class="hero__menu-cta" href="#kontakt">
+                        <span data-i18n="cta">Napisz do mnie</span>
+                        <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5" /></svg>
+                    </a>
+                </div>
+            </nav>
+            </div>
+        </div>
+
+        <!-- Zdanie w lewej kolumnie, na środku wysokości – laptop stoi obok, nie na nim.
+             PROPOZYCJA TEKSTU do akceptacji -->
+        <div class="hero__statement">
+            <h1 class="hero__heading" data-i18n-html="heading">
+                <span class="line"><span class="line__in"><span class="t-sans">Interfejsy,</span> <em>które da się</em></span></span>
+                <span class="line"><span class="line__in"><span class="t-sans">zrozumieć</span> <span class="t-mark">bez instrukcji</span></span></span>
+            </h1>
+            <p class="hero__lead" data-i18n="lead">
+                Projektuję produkty cyfrowe – od pierwszych szkiców po dopracowany interfejs.
+                Zobacz, nad czym pracuję i&nbsp;jak to robię.
+            </p>
+        </div>
+
+        <canvas class="hero__stage" aria-hidden="true"></canvas>
+
+
+        <!-- Pasek klientów – etykieta nad rzędem
+             8 logotypów rozłożonych na całą szerokość.
+             ZAŚLEPKA ROBOCZA: logotypy przykładowe, do podmiany na własnych klientów.
+             Przed publikacją podmień je na własnych klientów albo usuń pasek. -->
+        <div class="hero__clients">
+            <p class="hero__clients-label" data-i18n="trusted">Zaufali mi:</p>
+            <ul class="hero__logos">
+                <li class="hero__client"><img src="img/clients/vancity.svg" alt="Vancity"></li>
+                <li class="hero__client"><img src="img/clients/webflow.svg" alt="Webflow"></li>
+                <li class="hero__client"><img src="img/clients/barco.svg" alt="Barco"></li>
+                <li class="hero__client"><img src="img/clients/spotify.svg" alt="Spotify"></li>
+                <li class="hero__client"><img src="img/clients/meridian.svg" alt="Meridian"></li>
+                <li class="hero__client"><img src="img/clients/tdk.svg" alt="TDK"></li>
+                <li class="hero__client"><img src="img/clients/axelar.svg" alt="Axelar"></li>
+                <li class="hero__client"><img src="img/clients/quadreal.svg" alt="QuadReal"></li>
+                <li class="hero__client" aria-hidden="true"><img src="img/clients/vancity.svg" alt=""></li>
+                <li class="hero__client" aria-hidden="true"><img src="img/clients/webflow.svg" alt=""></li>
+                <li class="hero__client" aria-hidden="true"><img src="img/clients/barco.svg" alt=""></li>
+                <li class="hero__client" aria-hidden="true"><img src="img/clients/spotify.svg" alt=""></li>
+                <li class="hero__client" aria-hidden="true"><img src="img/clients/meridian.svg" alt=""></li>
+                <li class="hero__client" aria-hidden="true"><img src="img/clients/tdk.svg" alt=""></li>
+                <li class="hero__client" aria-hidden="true"><img src="img/clients/axelar.svg" alt=""></li>
+                <li class="hero__client" aria-hidden="true"><img src="img/clients/quadreal.svg" alt=""></li>
+            </ul>
+        </div>
+
+        <p class="hero__status" role="status" data-i18n="loading">Wczytywanie modelu…</p>
+    </header>
+
+    <!-- Ustawienia (język, motyw): pionowa szklana pigułka przypięta do prawej krawędzi.
+         Na telefonie pokazuje się dopiero w otwartym menu (klasa menu-open na <html>). -->
+    <!-- filtr "prawdziwego szkła": lekko wygina tło pod pigułką jak soczewka (Chromium;
+         Safari/Firefox pokażą zwykłe szkło) -->
+    <svg class="glass-defs" width="0" height="0" aria-hidden="true" focusable="false">
+        <filter id="glass-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="7" result="noise" />
+            <feGaussianBlur in="noise" stdDeviation="2" result="soft" />
+            <feDisplacementMap in="SourceGraphic" in2="soft" scale="38" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+    </svg>
+    <div class="prefs">
+            <div class="lang-toggle" role="group" aria-label="Język strony" data-i18n-attr="aria-label:lang.label">
+                <button type="button" data-lang="pl" lang="pl" aria-pressed="true">PL</button>
+                <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+            </div>
+        <span class="prefs__divider" aria-hidden="true"></span>
+            <button class="theme-toggle" type="button" aria-label="Przełącz na jasny motyw">
+                <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z" /></svg>
+            </button>
+    </div>
+
+    <!-- roboczy przełącznik wersji – prawie niewidoczny, w prawym dolnym rogu; do usunięcia przed publikacją -->
+    <nav class="dev-switcher" aria-label="Wersje hero" data-i18n-attr="aria-label:versions">
+        <a href="index.html" aria-current="page">v1</a>
+        <a href="v2.html">v2</a>
+        <a href="v3.html">v3</a>
+        <a href="v4.html">v4</a>
+        <a href="design-system/motion.html" class="dev-switcher__ds">DS</a>
+    </nav>
+
+    <script src="i18n.js"></script>
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>

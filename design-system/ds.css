@@ -1,0 +1,681 @@
+/* Design system — wspólne style podstron (Motion, później kolory, typografia…).
+   Tokeny (kolory, kroje, ruch) pochodzą z ../style.css — tu tylko układ dokumentacji. */
+
+body {
+    min-height: 100vh;
+}
+
+.ds {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: calc(var(--top-gap) + 8px) var(--gutter) 120px;
+    color: var(--paper);
+}
+
+/* ---------- pasek ---------- */
+
+.ds-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.ds-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 19px;
+    text-decoration: none;
+    color: var(--paper);
+}
+
+.ds-back svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    transition: transform var(--dur-2) var(--ease-out);
+}
+
+.ds-back:hover svg {
+    transform: translateX(-3px);
+}
+
+.ds-bar .theme-toggle {
+    margin: 0;
+}
+
+/* ---------- nagłówek strony ---------- */
+
+.ds-overline,
+.ds-label {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.ds-head {
+    margin-top: clamp(56px, 10vh, 120px);
+    max-width: 760px;
+}
+
+.ds-title {
+    margin-top: 14px;
+    font-family: 'Instrument Sans', var(--font-display);
+    font-weight: 500;
+    font-size: clamp(56px, 9vw, 120px);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+}
+
+.ds-title em {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+}
+
+.ds-intro {
+    margin-top: 28px;
+    max-width: 52ch;
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: clamp(19px, 1.6vw, 24px);
+    line-height: 1.4;
+    color: var(--soft);
+}
+
+/* ---------- sekcje ---------- */
+
+.ds-section {
+    margin-top: clamp(80px, 12vh, 140px);
+    padding-top: 28px;
+    border-top: 1px solid rgba(var(--line-rgb), 0.14);
+}
+
+.ds-section > header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 24px 48px;
+    align-items: start;
+}
+
+.ds-h2 {
+    font-family: 'Instrument Sans', var(--font-display);
+    font-weight: 500;
+    font-size: clamp(30px, 3.2vw, 44px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+}
+
+.ds-lead {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 20px;
+    line-height: 1.45;
+    color: var(--soft);
+}
+
+.ds-body {
+    margin-top: 40px;
+}
+
+/* ---------- zasady ---------- */
+
+.ds-principles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    border-top: 1px solid rgba(var(--line-rgb), 0.12);
+    border-left: 1px solid rgba(var(--line-rgb), 0.12);
+    list-style: none;
+}
+
+.ds-principles li {
+    padding: 28px 24px 30px;
+    border-right: 1px solid rgba(var(--line-rgb), 0.12);
+    border-bottom: 1px solid rgba(var(--line-rgb), 0.12);
+}
+
+.ds-principles h3 {
+    font-family: 'Instrument Sans', var(--font-display);
+    font-weight: 500;
+    font-size: 20px;
+    letter-spacing: -0.015em;
+}
+
+.ds-principles p {
+    margin-top: 10px;
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.4;
+    color: var(--soft);
+}
+
+/* ---------- karty z przykładami ---------- */
+
+.ds-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.ds-card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 24px;
+    border: 1px solid rgba(var(--line-rgb), 0.14);
+    border-radius: 16px;
+    background: rgba(var(--line-rgb), 0.03);
+}
+
+.ds-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.ds-token {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--paper);
+}
+
+.ds-value {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted);
+    word-break: break-all;
+}
+
+.ds-desc {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.4;
+    color: var(--soft);
+}
+
+/* wykres krzywej */
+.ds-curve {
+    width: 100%;
+    aspect-ratio: 1.6;
+}
+
+.ds-curve .grid {
+    stroke: rgba(var(--line-rgb), 0.12);
+    stroke-width: 1;
+    fill: none;
+}
+
+.ds-curve .path {
+    stroke: var(--signal);
+    stroke-width: 2.5;
+    fill: none;
+    stroke-linecap: round;
+}
+
+.ds-curve .handle {
+    stroke: rgba(var(--line-rgb), 0.35);
+    stroke-width: 1;
+    stroke-dasharray: 3 3;
+}
+
+.ds-curve .knob {
+    fill: var(--paper);
+}
+
+/* tor z kropką */
+.ds-track {
+    position: relative;
+    height: 28px;
+    border-radius: 999px;
+    background: rgba(var(--line-rgb), 0.07);
+}
+
+.ds-track__dot {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--signal);
+}
+
+.ds-track.is-run .ds-track__dot {
+    transform: translateX(calc(var(--w) - 28px));
+}
+
+/* paski czasów */
+.ds-durations {
+    display: grid;
+    gap: 14px;
+}
+
+.ds-duration {
+    display: grid;
+    grid-template-columns: 110px 1fr 70px;
+    gap: 16px;
+    align-items: center;
+}
+
+.ds-duration .ds-track {
+    height: 12px;
+}
+
+.ds-duration .ds-bar-fill {
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    background: var(--signal);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+.ds-durations.is-run .ds-bar-fill {
+    transform: scaleX(1);
+}
+
+/* przyciski odtwarzania i przełączniki */
+.ds-play {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    height: 40px;
+    padding: 0 18px;
+    border: 1px solid rgba(var(--line-rgb), 0.3);
+    border-radius: 999px;
+    background: transparent;
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 18px;
+    color: var(--paper);
+    cursor: pointer;
+    transition: background var(--dur-1) var(--ease-std), border-color var(--dur-1) var(--ease-std);
+}
+
+.ds-play:hover {
+    border-color: var(--signal);
+    background: rgba(var(--line-rgb), 0.06);
+}
+
+.ds-play svg {
+    width: 11px;
+    height: 11px;
+    fill: currentColor;
+}
+
+.ds-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.ds-seg {
+    display: inline-flex;
+    padding: 3px;
+    border: 1px solid rgba(var(--line-rgb), 0.25);
+    border-radius: 999px;
+}
+
+.ds-seg button {
+    height: 32px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    font-family: 'Instrument Sans', var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(var(--line-rgb), 0.6);
+    cursor: pointer;
+}
+
+.ds-seg button[aria-pressed="true"] {
+    background: var(--paper);
+    color: var(--stone);
+}
+
+/* rytm (stagger) */
+.ds-stagger {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25em;
+    font-family: 'Instrument Sans', var(--font-display);
+    font-weight: 500;
+    font-size: clamp(30px, 4vw, 52px);
+    letter-spacing: -0.03em;
+}
+
+.ds-stagger .w {
+    display: inline-block;
+    overflow: hidden;
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+}
+
+.ds-stagger .w > span {
+    display: inline-block;
+    transform: translateY(105%);
+}
+
+.ds-stagger.is-run .w > span {
+    transform: none;
+    transition: transform var(--dur-4) var(--ease-out) calc(var(--i) * var(--demo-stagger, var(--stagger)));
+}
+
+/* choreografia: miniatura hero */
+.ds-stage {
+    position: relative;
+    padding: clamp(28px, 4vw, 48px);
+    border: 1px solid rgba(var(--line-rgb), 0.14);
+    border-radius: 16px;
+    background:
+        radial-gradient(70% 90% at 100% 0%, rgba(255, 79, 26, 0.08), transparent 60%),
+        rgba(var(--line-rgb), 0.03);
+    overflow: hidden;
+}
+
+.ds-stage__bar {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 16px;
+    color: var(--soft);
+}
+
+.ds-stage__bar b {
+    white-space: nowrap;
+    font-family: var(--font-display);
+    font-weight: 900;
+    font-stretch: 125%;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+    color: var(--paper);
+}
+
+.ds-stage .ds-stage__h {
+    margin-top: clamp(40px, 7vw, 90px);
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: clamp(32px, 4.4vw, 56px);
+    line-height: 1.1;
+    color: var(--paper);
+}
+
+.ds-stage .ds-stage__lead {
+    max-width: 40ch;
+    margin-top: 0.7em;
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: clamp(17px, 1.5vw, 21px);
+    line-height: 1.4;
+    color: var(--soft);
+}
+
+/* sekwencja w miniaturze — te same tokeny i opóźnienia co w hero */
+.ds-stage .seq {
+    opacity: 0;
+    transform: translateY(var(--rise, 14px));
+}
+
+.ds-stage .ds-stage__bar.seq {
+    --rise: -10px;
+}
+
+.ds-stage .line__in {
+    display: inline-block;
+    transform: translateY(105%);
+}
+
+.ds-stage .line {
+    display: block;
+    overflow: hidden;
+    padding: 0 0.12em 0.18em 0;
+    margin-bottom: -0.18em;
+}
+
+.ds-stage .ds-mark {
+    position: relative;
+    white-space: nowrap;
+}
+
+.ds-stage .ds-mark::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.06em;
+    height: 2px;
+    background: var(--signal);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+.ds-stage.is-run .seq {
+    opacity: 1;
+    transform: none;
+    transition:
+        opacity var(--dur-3) var(--ease-std) var(--d, 0ms),
+        transform var(--dur-3) var(--ease-out) var(--d, 0ms);
+}
+
+.ds-stage.is-run .line__in {
+    transform: none;
+    transition: transform var(--dur-4) var(--ease-out) var(--d, 0ms);
+}
+
+.ds-stage.is-run .ds-mark::after {
+    transform: scaleX(1);
+    transition: transform 800ms var(--ease-std) calc(var(--stagger) * 8);
+}
+
+/* stan końcowy bez animacji (podgląd "ogranicz ruch") */
+.ds-stage.is-static .seq,
+.ds-stage.is-static .line__in,
+.ds-stage.is-static .ds-mark::after {
+    opacity: 1;
+    transform: none;
+    transition: none;
+}
+
+/* oś czasu */
+.ds-timeline {
+    width: 100%;
+    margin-top: 28px;
+    border-collapse: collapse;
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 17px;
+}
+
+.ds-timeline th,
+.ds-timeline td {
+    padding: 12px 12px 12px 0;
+    border-bottom: 1px solid rgba(var(--line-rgb), 0.12);
+    text-align: left;
+    vertical-align: middle;
+}
+
+.ds-timeline th {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.ds-timeline td:first-child {
+    color: var(--paper);
+}
+
+.ds-timeline td {
+    color: var(--soft);
+}
+
+.ds-tl-bar {
+    position: relative;
+    width: 100%;
+    min-width: 140px;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(var(--line-rgb), 0.07);
+}
+
+.ds-tl-bar span {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-radius: 999px;
+    background: var(--signal);
+}
+
+/* rób / nie rób */
+.ds-dodont {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.ds-dodont ul {
+    list-style: none;
+    display: grid;
+    gap: 14px;
+    padding: 24px;
+    border: 1px solid rgba(var(--line-rgb), 0.14);
+    border-radius: 16px;
+}
+
+.ds-dodont li {
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    gap: 10px;
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.4;
+    color: var(--soft);
+}
+
+.ds-dodont li::before {
+    content: '';
+    width: 14px;
+    height: 14px;
+    margin-top: 5px;
+    border-radius: 50%;
+}
+
+.ds-do li::before {
+    background: var(--paper);
+}
+
+.ds-dont li::before {
+    border: 1.5px solid var(--signal);
+}
+
+.ds-dodont li.ds-dodont__h {
+    display: block;
+}
+
+.ds-dodont li.ds-dodont__h::before {
+    content: none;
+}
+
+.ds-dodont h3 {
+    font-family: 'Instrument Sans', var(--font-display);
+    font-weight: 500;
+    font-size: 20px;
+    letter-spacing: -0.015em;
+    color: var(--paper);
+}
+
+/* stopka */
+.ds-foot {
+    margin-top: 120px;
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 16px;
+    color: var(--muted);
+}
+
+/* wejście strony — ta sama choreografia, co w hero */
+.motion .ds-head > * {
+    opacity: 0;
+    transform: translateY(14px);
+}
+
+.motion.is-in .ds-head > * {
+    opacity: 1;
+    transform: none;
+    transition:
+        opacity var(--dur-3) var(--ease-std) calc(var(--i, 0) * var(--stagger)),
+        transform var(--dur-3) var(--ease-out) calc(var(--i, 0) * var(--stagger));
+}
+
+@media (max-width: 720px) {
+    .ds-section > header {
+        grid-template-columns: 1fr;
+    }
+
+    .ds-duration {
+        grid-template-columns: 84px 1fr 56px;
+        gap: 10px;
+    }
+
+    .ds-timeline th:nth-child(3),
+    .ds-timeline td:nth-child(3) {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ds-track__dot,
+    .ds-bar-fill,
+    .ds-stagger .w > span {
+        transition: none !important;
+    }
+}
+
+/* miniatura nie korzysta z globalnej animacji kreski z hero */
+.ds-stage .ds-mark::after {
+    animation: none !important;
+}
+
+.ds-stage .t-sans {
+    font-family: 'Instrument Sans', var(--font-display);
+    font-weight: 500;
+    font-size: 0.86em;
+    letter-spacing: -0.035em;
+}
+
+/* link powrotu: ta sama kreska co w nawigacji portfolio (rysuje się od lewej, uchodzi w prawo) */
+.ds-back__label {
+    position: relative;
+}
+
+.ds-back__label::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 2px;
+    background: var(--signal);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 460ms cubic-bezier(0.65, 0, 0.2, 1);
+}
+
+.ds-back:hover .ds-back__label::after,
+.ds-back:focus-visible .ds-back__label::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ds-back__label::after,
+    .ds-back svg {
+        transition: none;
+    }
+}

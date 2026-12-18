@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruch – Design System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+
+    <script>
+        (function () {
+            var t = null;
+            try { t = localStorage.getItem('theme'); } catch (e) {}
+            if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+            document.documentElement.dataset.theme = t;
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+        })();
+    </script>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="ds.css">
+    <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+</head>
+
+<body>
+    <main class="ds">
+        <div class="ds-bar">
+            <a class="ds-back" href="../v2.html">
+                <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M13 7H1.5M6.5 2 1.5 7l5 5" /></svg>
+                <span class="ds-back__label">Portfolio</span>
+            </a>
+            <button class="theme-toggle" type="button" aria-label="Przełącz motyw">
+                <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z" /></svg>
+            </button>
+        </div>
+
+        <header class="ds-head">
+            <p class="ds-overline" style="--i:0">Design System · Ruch</p>
+            <h1 class="ds-title" style="--i:1">Editorial <em>Reveal</em></h1>
+            <p class="ds-intro" style="--i:2">
+                Ruch w portfolio działa jak składanie strony w redakcji: treść pojawia się w kolejności czytania,
+                spokojnie i bez efektów, które odciągają uwagę. Animacja ma pomóc zrozumieć układ, a nie go ozdobić.
+                Wszystkie wartości poniżej są odczytywane na żywo z arkusza stylów strony.
+            </p>
+        </header>
+
+        <!-- ZASADY -->
+        <section class="ds-section" aria-labelledby="h-zasady">
+            <header>
+                <h2 class="ds-h2" id="h-zasady">Zasady</h2>
+                <p class="ds-lead">Siedem reguł, którymi sprawdzam każdą nową animację, zanim trafi na stronę.</p>
+            </header>
+            <div class="ds-body">
+                <ul class="ds-principles">
+                    <li><h3>Kolejność czytania</h3><p>Elementy wchodzą tak, jak się je czyta: nawigacja, nagłówek, opis, a na końcu dodatki.</p></li>
+                    <li><h3>Szybki start, długie wyhamowanie</h3><p>Ruch zaczyna się zdecydowanie i łagodnie się kończy. Nic nie przyspiesza przy dojściu do celu.</p></li>
+                    <li><h3>Krótkie dystanse</h3><p>Elementy przesuwają się o kilkanaście pikseli. Duże skoki wyglądają jak błąd układu.</p></li>
+                    <li><h3>Maska zamiast zanikania</h3><p>Linie nagłówka wysuwają się spod krawędzi, jak tekst wsuwany w kolumnę. Mniejsze elementy tylko się wyłaniają.</p></li>
+                    <li><h3>Jeden akcent</h3><p>Pomarańczowa kreska rysuje się raz, po wejściu nagłówka. Nie powtarza się i nie pulsuje.</p></li>
+                    <li><h3>Całość poniżej dwóch sekund</h3><p>Ostatni element jest na miejscu przed upływem 1,7 s. Nikt nie czeka, aż strona skończy się pokazywać.</p></li>
+                    <li><h3>Bez ruchu, gdy ktoś o to prosi</h3><p>Przy włączonym ograniczeniu ruchu strona od razu pokazuje stan końcowy.</p></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- KRZYWE -->
+        <section class="ds-section" aria-labelledby="h-krzywe">
+            <header>
+                <h2 class="ds-h2" id="h-krzywe">Krzywe</h2>
+                <p class="ds-lead">Dwie krzywe wystarczają na całą stronę. Pierwsza do przesunięć, druga do przezroczystości i zmian koloru.</p>
+            </header>
+            <div class="ds-body ds-cards">
+                <article class="ds-card" data-curve="--ease-out">
+                    <div class="ds-card__top"><span class="ds-token">--ease-out</span><span class="ds-value" data-token="--ease-out"></span></div>
+                    <svg class="ds-curve" viewBox="0 0 320 200" aria-hidden="true"></svg>
+                    <div class="ds-track"><span class="ds-track__dot"></span></div>
+                    <p class="ds-desc">Przesunięcia i maski. Element jest prawie na miejscu po jednej trzeciej czasu, reszta to wyhamowanie.</p>
+                    <button class="ds-play" type="button"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" /></svg>Odtwórz</button>
+                </article>
+                <article class="ds-card" data-curve="--ease-std">
+                    <div class="ds-card__top"><span class="ds-token">--ease-std</span><span class="ds-value" data-token="--ease-std"></span></div>
+                    <svg class="ds-curve" viewBox="0 0 320 200" aria-hidden="true"></svg>
+                    <div class="ds-track"><span class="ds-track__dot"></span></div>
+                    <p class="ds-desc">Przezroczystość, kolor, kreska akcentu. Równiejsza, przez co wyłanianie nie wygląda na skok.</p>
+                    <button class="ds-play" type="button"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" /></svg>Odtwórz</button>
+                </article>
+            </div>
+        </section>
+
+        <!-- CZASY -->
+        <section class="ds-section" aria-labelledby="h-czasy">
+            <header>
+                <h2 class="ds-h2" id="h-czasy">Czasy</h2>
+                <p class="ds-lead">Cztery długości, od reakcji na najechanie po wejście nagłówka. Na telefonie dwa najdłuższe są krótsze, bo dystanse na ekranie są mniejsze.</p>
+            </header>
+            <div class="ds-body">
+                <div class="ds-durations">
+                    <div class="ds-duration"><span class="ds-token">--dur-1</span><div class="ds-track"><span class="ds-bar-fill" data-dur="--dur-1"></span></div><span class="ds-value" data-token="--dur-1"></span></div>
+                    <div class="ds-duration"><span class="ds-token">--dur-2</span><div class="ds-track"><span class="ds-bar-fill" data-dur="--dur-2"></span></div><span class="ds-value" data-token="--dur-2"></span></div>
+                    <div class="ds-duration"><span class="ds-token">--dur-3</span><div class="ds-track"><span class="ds-bar-fill" data-dur="--dur-3"></span></div><span class="ds-value" data-token="--dur-3"></span></div>
+                    <div class="ds-duration"><span class="ds-token">--dur-4</span><div class="ds-track"><span class="ds-bar-fill" data-dur="--dur-4"></span></div><span class="ds-value" data-token="--dur-4"></span></div>
+                </div>
+                <table class="ds-timeline" style="margin-top:32px">
+                    <thead><tr><th>Token</th><th>Do czego</th><th>Przykład</th></tr></thead>
+                    <tbody>
+                        <tr><td><code class="ds-token">--dur-1</code></td><td>Reakcja na najechanie i kliknięcie</td><td>Tło przycisku, przełącznik motywu</td></tr>
+                        <tr><td><code class="ds-token">--dur-2</code></td><td>Małe przesunięcia w interfejsie</td><td>Wskaźnik PL / EN, strzałka w linku</td></tr>
+                        <tr><td><code class="ds-token">--dur-3</code></td><td>Wyłanianie elementów przy wejściu</td><td>Nawigacja, opis, logotypy</td></tr>
+                        <tr><td><code class="ds-token">--dur-4</code></td><td>Największe elementy</td><td>Linie nagłówka, nazwa na całą szerokość</td></tr>
+                    </tbody>
+                </table>
+                <div class="ds-controls" style="margin-top:28px">
+                    <button class="ds-play" type="button" data-play="durations"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" /></svg>Odtwórz wszystkie</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- RYTM -->
+        <section class="ds-section" aria-labelledby="h-rytm">
+            <header>
+                <h2 class="ds-h2" id="h-rytm">Rytm</h2>
+                <p class="ds-lead">Kolejne elementy startują co <span class="ds-token" data-token="--stagger"></span>. Wszystkie opóźnienia na stronie są wielokrotnością tego kroku, dlatego sekwencja ma równe tempo.</p>
+            </header>
+            <div class="ds-body">
+                <p class="ds-stagger" aria-label="Interfejsy, które da się zrozumieć bez instrukcji">
+                    <span class="w"><span style="--i:0">Interfejsy,</span></span>
+                    <span class="w"><span style="--i:1">które</span></span>
+                    <span class="w"><span style="--i:2">da</span></span>
+                    <span class="w"><span style="--i:3">się</span></span>
+                    <span class="w"><span style="--i:4">zrozumieć</span></span>
+                    <span class="w"><span style="--i:5">bez</span></span>
+                    <span class="w"><span style="--i:6">instrukcji</span></span>
+                </p>
+                <div class="ds-controls" style="margin-top:28px">
+                    <button class="ds-play" type="button" data-play="stagger"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" /></svg>Odtwórz</button>
+                    <div class="ds-seg" role="group" aria-label="Krok rytmu">
+                        <button type="button" data-stagger="90ms" aria-pressed="true">Desktop · 90 ms</button>
+                        <button type="button" data-stagger="70ms" aria-pressed="false">Telefon · 70 ms</button>
+                    </div>
+                </div>
+                <p class="ds-desc" style="margin-top:20px">Na stronie słowa nie wchodzą pojedynczo, tylko całymi liniami. Ten przykład rozbija zdanie na słowa, żeby krok był lepiej widoczny.</p>
+            </div>
+        </section>
+
+        <!-- CHOREOGRAFIA -->
+        <section class="ds-section" aria-labelledby="h-choreo">
+            <header>
+                <h2 class="ds-h2" id="h-choreo">Choreografia wejścia</h2>
+                <p class="ds-lead">Pierwszy ekran portfolio w miniaturze. Używa tych samych tokenów i opóźnień co strona. Sekwencja startuje dopiero po wczytaniu fontów, żeby tekst nie zmieniał kroju w trakcie ruchu.</p>
+            </header>
+            <div class="ds-body">
+                <div class="ds-stage" id="stage">
+                    <div class="ds-stage__bar seq" style="--d:calc(var(--stagger) * 1)">
+                        <span>Projekty&ensp;O mnie&ensp;Próbnik</span>
+                        <b>DAWID KUŁAGA</b>
+                    </div>
+                    <p class="ds-stage__h">
+                        <span class="line"><span class="line__in" style="--d:calc(var(--stagger) * 2)"><span class="t-sans">Interfejsy,</span> które da&nbsp;się</span></span>
+                        <span class="line"><span class="line__in" style="--d:calc(var(--stagger) * 3)"><span class="ds-mark">zrozumieć</span> <em>bez instrukcji</em></span></span>
+                    </p>
+                    <p class="ds-stage__lead seq" style="--d:calc(var(--stagger) * 5)">Projektuję produkty cyfrowe – od pierwszych szkiców po dopracowany interfejs.</p>
+                </div>
+                <div class="ds-controls" style="margin-top:20px">
+                    <button class="ds-play" type="button" data-play="stage"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l9 5-9 5z" /></svg>Odtwórz</button>
+                    <div class="ds-seg" role="group" aria-label="Podgląd">
+                        <button type="button" data-static="false" aria-pressed="true">Z ruchem</button>
+                        <button type="button" data-static="true" aria-pressed="false">Ogranicz ruch</button>
+                    </div>
+                </div>
+
+                <table class="ds-timeline" id="timeline">
+                    <thead><tr><th>Element</th><th>Start</th><th>Czas</th><th style="width:44%">Przebieg</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ROB / NIE ROB -->
+        <section class="ds-section" aria-labelledby="h-dodont">
+            <header>
+                <h2 class="ds-h2" id="h-dodont">Rób / nie rób</h2>
+                <p class="ds-lead">Wnioski z wcześniejszych prób na tej stronie. Część z tych efektów była już wdrożona i została usunięta.</p>
+            </header>
+            <div class="ds-body ds-dodont">
+                <ul class="ds-do">
+                    <li class="ds-dodont__h"><h3>Rób</h3></li>
+                    <li><span>Animuj tylko przesunięcie, przezroczystość i maskę. Przeglądarka rysuje je płynnie.</span></li>
+                    <li><span>Licz opóźnienia jako wielokrotność <code class="ds-token">--stagger</code>.</span></li>
+                    <li><span>Reaguj na najechanie w czasie <code class="ds-token">--dur-1</code>, żeby interfejs odpowiadał od razu.</span></li>
+                    <li><span>Wyłączaj szybciej, niż włączasz: poświata przy przycisku gaśnie wolniej, niż się zapala.</span></li>
+                </ul>
+                <ul class="ds-dont">
+                    <li class="ds-dodont__h"><h3>Nie rób</h3></li>
+                    <li><span>Nie przewijaj liter w linkach i nie dokładaj gwiazdek ani strzałek przy najechaniu. Podkreślenie wystarcza.</span></li>
+                    <li><span>Nie dodawaj efektów do tła z prętami. Ruch sceny rozbija spokój kompozycji.</span></li>
+                    <li><span>Nie mrugaj kursorem i nie przyciągaj go do liter.</span></li>
+                    <li><span>Nie animuj szerokości, wysokości ani marginesów. Przesuwa to cały układ.</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- DOSTEPNOSC -->
+        <section class="ds-section" aria-labelledby="h-a11y">
+            <header>
+                <h2 class="ds-h2" id="h-a11y">Dostępność</h2>
+                <p class="ds-lead">Stan początkowy animacji jest ustawiany tylko wtedy, gdy działa JavaScript i system nie prosi o ograniczenie ruchu. W każdym innym przypadku treść jest widoczna od razu.</p>
+            </header>
+            <div class="ds-body ds-cards">
+                <article class="ds-card">
+                    <span class="ds-token">html.motion</span>
+                    <p class="ds-desc">Dodawana w nagłówku strony, zanim cokolwiek się wyświetli. Bez niej elementy nie są ukrywane, więc nic nie może utknąć w stanie niewidocznym.</p>
+                </article>
+                <article class="ds-card">
+                    <span class="ds-token">html.is-in</span>
+                    <p class="ds-desc">Dodawana po wczytaniu fontów, najpóźniej po 1,5 s. Uruchamia całą sekwencję jednym przełączeniem klasy.</p>
+                </article>
+                <article class="ds-card">
+                    <span class="ds-token">prefers-reduced-motion</span>
+                    <p class="ds-desc">Wyłącza wejścia, kreskę akcentu i obrót znaku przy przewijaniu. Zostają tylko zmiany koloru przy najechaniu.</p>
+                </article>
+            </div>
+        </section>
+
+        <p class="ds-foot">Design System portfolio · Ruch · wartości z <code class="ds-token">style.css</code></p>
+    </main>
+
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var css = function (name) { return getComputedStyle(root).getPropertyValue(name).trim(); };
+            var ms = function (v) { v = String(v).trim(); return v.endsWith('ms') ? parseFloat(v) : parseFloat(v) * 1000; };
+
+            // wartości tokenów wprost z arkusza
+            function fillTokens() {
+                document.querySelectorAll('[data-token]').forEach(function (el) { el.textContent = css(el.dataset.token); });
+            }
+
+            // wykresy krzywych
+            function drawCurves() {
+                document.querySelectorAll('[data-curve]').forEach(function (card) {
+                    var m = css(card.dataset.curve).match(/cubic-bezier\(([^)]+)\)/);
+                    if (!m) return;
+                    var p = m[1].split(',').map(parseFloat);
+                    var W = 320, H = 200, pad = 18, w = W - pad * 2, h = H - pad * 2;
+                    var X = function (x) { return pad + x * w; }, Y = function (y) { return pad + (1 - y) * h; };
+                    var grid = '';
+                    for (var i = 0; i <= 4; i++) {
+                        grid += 'M' + X(i / 4) + ' ' + Y(0) + 'V' + Y(1) + 'M' + X(0) + ' ' + Y(i / 4) + 'H' + X(1);
+                    }
+                    card.querySelector('.ds-curve').innerHTML =
+                        '<path class="grid" d="' + grid + '"/>' +
+                        '<line class="handle" x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(p[0]) + '" y2="' + Y(p[1]) + '"/>' +
+                        '<line class="handle" x1="' + X(1) + '" y1="' + Y(1) + '" x2="' + X(p[2]) + '" y2="' + Y(p[3]) + '"/>' +
+                        '<path class="path" d="M' + X(0) + ' ' + Y(0) + 'C' + X(p[0]) + ' ' + Y(p[1]) + ' ' + X(p[2]) + ' ' + Y(p[3]) + ' ' + X(1) + ' ' + Y(1) + '"/>' +
+                        '<circle class="knob" r="4" cx="' + X(p[0]) + '" cy="' + Y(p[1]) + '"/>' +
+                        '<circle class="knob" r="4" cx="' + X(p[2]) + '" cy="' + Y(p[3]) + '"/>';
+                });
+            }
+
+            // ponowne odtworzenie: zdjęcie klasy, wymuszenie przeliczenia stylów, ponowne dodanie
+            function replay(el, before) {
+                el.classList.remove('is-run');
+                void el.offsetWidth;
+                if (before) before();
+                requestAnimationFrame(function () { el.classList.add('is-run'); });
+            }
+
+            // kropka na torze w rytmie krzywej
+            document.querySelectorAll('[data-curve]').forEach(function (card) {
+                var track = card.querySelector('.ds-track');
+                var dot = card.querySelector('.ds-track__dot');
+                card.querySelector('.ds-play').addEventListener('click', function () {
+                    track.style.setProperty('--w', track.clientWidth + 'px');
+                    dot.style.transition = 'none';
+                    replay(track, function () {
+                        dot.style.transition = reduced ? 'none' : 'transform 1400ms var(' + card.dataset.curve + ')';
+                    });
+                });
+            });
+
+            // paski czasów
+            var durations = document.querySelector('.ds-durations');
+            durations.querySelectorAll('.ds-bar-fill').forEach(function (bar) {
+                bar.style.transition = 'transform var(' + bar.dataset.dur + ') var(--ease-out)';
+            });
+            document.querySelector('[data-play="durations"]').addEventListener('click', function () {
+                var bars = durations.querySelectorAll('.ds-bar-fill');
+                bars.forEach(function (b) { b.style.transitionProperty = 'none'; });
+                replay(durations, function () { bars.forEach(function (b) { b.style.transitionProperty = reduced ? 'none' : 'transform'; }); });
+            });
+
+            // rytm
+            var stagger = document.querySelector('.ds-stagger');
+            document.querySelector('[data-play="stagger"]').addEventListener('click', function () { replay(stagger); });
+            document.querySelectorAll('[data-stagger]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    document.querySelectorAll('[data-stagger]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+                    stagger.style.setProperty('--demo-stagger', btn.dataset.stagger);
+                    replay(stagger);
+                });
+            });
+
+            // choreografia
+            var stage = document.getElementById('stage');
+            document.querySelector('[data-play="stage"]').addEventListener('click', function () {
+                if (!stage.classList.contains('is-static')) replay(stage);
+            });
+            document.querySelectorAll('[data-static]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var on = btn.dataset.static === 'true';
+                    document.querySelectorAll('[data-static]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+                    stage.classList.toggle('is-static', on);
+                    if (!on) replay(stage);
+                });
+            });
+            if (reduced) {
+                stage.classList.add('is-static');
+                document.querySelectorAll('[data-static]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.static === 'true')); });
+            }
+
+            // oś czasu liczona z tokenów
+            function buildTimeline() {
+                var s = ms(css('--stagger')), d3 = ms(css('--dur-3')), d4 = ms(css('--dur-4'));
+                var rows = [
+                    ['Nazwa na całą szerokość (v1, v3)', 0, d4],
+                    ['Nawigacja', 1, d3],
+                    ['Nagłówek, linia 1', 2, d4],
+                    ['Nagłówek, linia 2', 3, d4],
+                    ['Opis', 5, d3],
+                    ['Kreska akcentu', 8, 800],
+                    ['Logotypy klientów', 10, d3],
+                    ['Ustawienia (język, motyw)', 11, d3]
+                ];
+                var end = Math.max.apply(null, rows.map(function (r) { return r[1] * s + r[2]; }));
+                document.querySelector('#timeline tbody').innerHTML = rows.map(function (r) {
+                    var start = r[1] * s;
+                    return '<tr><td>' + r[0] + '</td><td>' + Math.round(start) + ' ms' + (r[1] ? ' <span class="ds-value">(' + r[1] + '×)</span>' : '') + '</td>' +
+                        '<td>' + Math.round(r[2]) + ' ms</td>' +
+                        '<td><div class="ds-tl-bar"><span style="left:' + (start / end * 100) + '%;width:' + (r[2] / end * 100) + '%"></span></div></td></tr>';
+                }).join('') +
+                    '<tr><td>Koniec sekwencji</td><td colspan="3">' + Math.round(end) + ' ms</td></tr>';
+            }
+
+            // motyw
+            var toggle = document.querySelector('.theme-toggle');
+            function label() {
+                toggle.setAttribute('aria-label', root.dataset.theme === 'light' ? 'Przełącz na ciemny motyw' : 'Przełącz na jasny motyw');
+            }
+            toggle.addEventListener('click', function () {
+                root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+                try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+                label();
+            });
+            label();
+
+            function syncStaggerSeg() {
+                var cur = css('--stagger');
+                stagger.style.removeProperty('--demo-stagger');
+                document.querySelectorAll('[data-stagger]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.stagger === cur)); });
+            }
+            function refresh() { fillTokens(); drawCurves(); buildTimeline(); syncStaggerSeg(); }
+            refresh();
+            // tokeny ruchu zmieniają się na telefonie
+            matchMedia('(max-width: 720px)').addEventListener('change', refresh);
+
+            // wejście strony i pierwsze odtworzenie przykładów po wczytaniu fontów
+            var started = false;
+            function start() {
+                if (started) return;
+                started = true;
+                root.classList.add('is-in');
+                if (!reduced) setTimeout(function () { replay(stage); replay(stagger); document.querySelector('[data-play="durations"]').click(); }, 400);
+                else { stagger.classList.add('is-run'); durations.classList.add('is-run'); }
+            }
+            document.fonts.ready.then(start);
+            setTimeout(start, 1500);
+        })();
+    </script>
+</body>
+
+</html>

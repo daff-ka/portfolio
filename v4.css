@@ -1,0 +1,2659 @@
+/* v4: jedna rodzina — Geist — w tekstach.
+   Hierarchię robią stopień i kolor, nie zmiana kroju, pochylenie ani podkreślenie.
+   Grubości: 300 (nagłówek), 400 (tekst), 450 (nawigacja, przyciski).
+   Rozstrzelenie: -0.03em nagłówek, -0.01em tekst, +0.06em małe wersaliki.
+   Logotyp "DAWID KUŁAGA" zostaje jak w v1–v3 (Archivo, 21 px, szeroki, wersaliki). */
+
+:root.font-geist {
+    --font-text: 'Geist', system-ui, sans-serif;
+}
+
+.font-geist .hero__statement,
+.font-geist .hero__heading,
+.font-geist .hero__heading em,
+.font-geist .t-sans,
+.font-geist .hero__links a,
+.font-geist .hero__talk,
+.font-geist .lang-toggle button,
+.font-geist .hero__menu a,
+.font-geist .hero__menu .hero__menu-cta,
+.font-geist .hero__menu-note,
+.font-geist .hero__menu-label,
+.font-geist .hero__clients-label {
+    font-family: var(--font-text);
+    font-style: normal;
+    font-stretch: normal;
+}
+
+/* nagłówek sekcji 1 — jedno zdanie:
+   26–52 px, odmiana 300, interlinia 1.08, rozstrzelenie -0.03em, do 19 znaków w linii */
+.font-geist .hero__heading {
+    max-width: 19ch;
+    margin-top: 14px;
+    font-size: clamp(26px, 3.3vw, 52px);
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+}
+
+/* bez wyróżnień — całe zdanie jedną odmianą, bez pomarańczowego podkreślenia */
+.font-geist .hero__heading em,
+.font-geist .t-sans {
+    font-size: 1em;
+    font-weight: inherit;
+    letter-spacing: inherit;
+}
+
+.font-geist .t-mark::after {
+    content: none;
+}
+
+/* tekst pod tytułem — jak .ch-line (18–23 px, interlinia 1.3) */
+.font-geist .hero__lead {
+    max-width: 34ch;
+    margin-top: 16px;
+    font-size: clamp(18px, 1.55vw, 23px);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+    color: var(--paper);
+}
+
+/* nawigacja */
+.font-geist .hero__links a {
+    font-size: 14px;
+    font-weight: 450;
+    letter-spacing: -0.01em;
+}
+
+.font-geist .hero__menu a {
+    font-weight: 450;
+    letter-spacing: -0.04em;
+}
+
+.font-geist .hero__menu-label,
+.font-geist .hero__clients-label {
+    font-size: 10px;
+    font-weight: 450;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.font-geist .lang-toggle button {
+    font-weight: 500;
+}
+
+/* CTA jak "Book a call": mała szklana pigułka, neutralna, cienki pierścień, rozmycie tła */
+.font-geist .hero__talk {
+    min-width: 0;
+    height: 34px;
+    gap: 8px;
+    padding: 0 13px;
+    border: 0;
+    border-radius: 8px;
+    background: rgba(var(--line-rgb), 0.07);
+    box-shadow: inset 0 0 0 1px rgba(var(--line-rgb), 0.12);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    font-size: 13px;
+    font-weight: 450;
+    letter-spacing: -0.005em;
+    color: var(--paper);
+    transition: background 250ms var(--ease-out), box-shadow 250ms var(--ease-out), transform 250ms var(--ease-out);
+}
+
+.font-geist .hero__talk svg {
+    width: 9px;
+    height: 9px;
+    stroke-width: 1.6;
+    color: inherit;
+}
+
+.font-geist .hero__talk:hover,
+.font-geist .hero__talk:focus-visible {
+    background: rgba(var(--line-rgb), 0.13);
+    box-shadow: inset 0 0 0 1px rgba(var(--line-rgb), 0.2);
+    transform: none;
+}
+
+.font-geist .hero__talk:active {
+    transform: scale(0.96);
+}
+
+.font-geist .hero__menu .hero__menu-cta {
+    height: 46px;
+    border: 0;
+    border-radius: 10px;
+    background: rgba(var(--line-rgb), 0.08);
+    box-shadow: inset 0 0 0 1px rgba(var(--line-rgb), 0.14);
+    font-size: 15px;
+    font-weight: 450;
+    color: var(--paper);
+}
+
+.font-geist .hero__menu .hero__menu-cta svg {
+    width: 10px;
+    height: 10px;
+    color: inherit;
+}
+
+
+/* Ustawienia (PL/EN, motyw) w tym samym języku co CTA: neutralne szkło, cienki pierścień,
+   małe zaokrąglenia zamiast pigułki. Zaznaczenie to delikatne rozjaśnienie, nie pełne odwrócenie.
+   Promienie koncentryczne: pole 7 px = ramka 10 px − odstęp 3 px. */
+.font-geist .prefs {
+    padding: 3px;
+    border-radius: 10px;
+    background: rgba(var(--line-rgb), 0.07);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: inset 0 0 0 1px rgba(var(--line-rgb), 0.12);
+}
+
+.font-geist .prefs__divider {
+    width: 14px;
+    margin: 3px 0;
+    background: rgba(var(--line-rgb), 0.14);
+}
+
+.font-geist .prefs .lang-toggle button,
+.font-geist .prefs .theme-toggle {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+}
+
+.font-geist .prefs .lang-toggle button {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-indent: 0.02em;
+    color: rgba(var(--line-rgb), 0.5);
+}
+
+.font-geist .prefs .lang-toggle button[aria-pressed="true"] {
+    color: var(--paper);
+}
+
+.font-geist .prefs .lang-toggle::before {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    background: rgba(var(--line-rgb), 0.14);
+    box-shadow: inset 0 0 0 1px rgba(var(--line-rgb), 0.1);
+}
+
+.font-geist .prefs .lang-toggle:has([data-lang="en"][aria-pressed="true"])::before {
+    transform: translateY(30px);
+}
+
+.font-geist .prefs .theme-toggle svg {
+    width: 14px;
+    height: 14px;
+}
+
+.font-geist .prefs .lang-toggle button:hover:not([aria-pressed="true"]),
+.font-geist .prefs .theme-toggle:hover,
+.font-geist .prefs .theme-toggle:focus-visible {
+    background: rgba(var(--line-rgb), 0.08);
+    color: var(--paper);
+}
+
+@media (max-width: 720px) {
+    .font-geist.menu-open .prefs .lang-toggle:has([data-lang="en"][aria-pressed="true"])::before {
+        transform: translateX(30px);
+    }
+
+    .font-geist.menu-open .prefs__divider {
+        width: 1px;
+        height: 14px;
+        margin: 0 3px;
+    }
+}
+
+/* ---------- Jeden akcent: pomarańcz zostaje tylko w laserze ----------
+   Kontrolki, nawigacja, fokus, zaznaczenie i kursor tekstowy są neutralne. */
+
+/* przycisk menu (telefon): ten sam kwadrat ze szkła co CTA i ustawienia */
+.font-geist .hero__bar .hero__menu-btn {
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 8px;
+    background: rgba(var(--line-rgb), 0.07);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: inset 0 0 0 1px rgba(var(--line-rgb), 0.12);
+}
+
+.font-geist .hero__bar .hero__menu-btn:hover {
+    filter: none;
+    background: rgba(var(--line-rgb), 0.13);
+}
+
+.font-geist .hero__menu-icon {
+    width: 15px;
+    height: 6px;
+}
+
+.font-geist .hero__menu-icon span {
+    height: 1.2px;
+}
+
+.font-geist .hero__menu-icon span:last-child {
+    top: calc(100% - 1.2px);
+}
+
+/* menu: bez pomarańczu — aktywny wiersz jaśnieje, reszta przygaszona */
+.font-geist .hero__menu ul a {
+    color: var(--paper);
+}
+
+.font-geist .hero__menu ul:hover a:not(:hover) {
+    color: rgba(var(--line-rgb), 0.45);
+}
+
+.font-geist .hero__menu ul a:hover,
+.font-geist .hero__menu ul a:focus-visible,
+.font-geist .hero__menu ul a:active {
+    color: var(--paper);
+}
+
+.font-geist .hero__menu a svg {
+    stroke: currentColor;
+    opacity: 0.5;
+}
+
+/* nawigacja na komputerze: cienka neutralna kreska zamiast pomarańczowej */
+.font-geist .hero__links a::after {
+    height: 1px;
+    bottom: -4px;
+    background: currentColor;
+}
+
+/* fokus z klawiatury: cienki jasny obrys, zaokrąglenie idzie za elementem */
+.font-geist :focus-visible {
+    outline: 1.5px solid rgba(var(--line-rgb), 0.6);
+    outline-offset: 3px;
+}
+
+/* zaznaczenie tekstu i kursor nad nagłówkiem */
+.font-geist ::selection {
+    background: rgba(var(--line-rgb), 0.22);
+}
+
+.font-geist .text-caret {
+    background: var(--paper);
+}
+
+/* bez pomarańczowej poświaty w rogu po najechaniu na CTA (światło w scenie też wyłączone, app.js) */
+.font-geist .hero:not([data-variant="ocean"])::after {
+    content: none;
+}
+
+/* ---------- Wskaźnik przewijania: na środku, nad rzędem logotypów ----------
+   Napis 12 px, pod nim kreska 1×38 px; po kreszcie co 1,8 s spływa jasny odcinek 14 px.
+   Znika po pierwszym przewinięciu (klasa .is-scrolled na <html>, skrypt w v4.html). */
+.scroll-cue {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    bottom: calc(var(--gutter) * 1.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transform: translateX(-50%);
+    font-family: var(--font-text);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    color: var(--soft);
+    pointer-events: none;
+    transition: opacity 600ms var(--ease-out);
+}
+
+.scroll-cue i {
+    position: relative;
+    width: 1px;
+    height: 38px;
+    overflow: hidden;
+    background: rgba(var(--line-rgb), 0.18);
+}
+
+.scroll-cue i::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 1px;
+    height: 14px;
+    background: var(--paper);
+    animation: scroll-cue 1.8s var(--ease-out) infinite;
+}
+
+@keyframes scroll-cue {
+    from { top: -14px; }
+    to { top: 38px; }
+}
+
+.is-scrolled .scroll-cue {
+    opacity: 0;
+}
+
+/* wejście razem z logotypami */
+.motion .scroll-cue {
+    opacity: 0;
+}
+
+.motion.is-in:not(.is-scrolled) .scroll-cue {
+    opacity: 1;
+    transition: opacity var(--dur-3) var(--ease-std) calc(var(--stagger) * 12);
+}
+
+@media (max-width: 720px) {
+    .scroll-cue {
+        bottom: var(--gutter);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-cue i::after {
+        animation: none;
+        top: 12px;
+    }
+}
+
+/* ---------- Ocean: woda jako tło CSS pod przezroczystą sceną ----------
+   Dno w scenie zanika w przezroczystość, więc przechodzi płynnie w ten gradient.
+   Ciemny: głęboka woda, jaśniejsza u góry (światło z powierzchni). Jasny: płytka, turkusowa. */
+.hero[data-variant="ocean"] {
+    /* czerń jak w kosmosie, jedna poświata za obiektem; jej kolor (--deep-glow) ustawia app.js:
+       czerwień w sekcji 1, zieleń w sekcji 2 */
+    --deep-glow: 120, 12, 8;
+    background:
+        radial-gradient(80% 55% at 60% -15%, rgba(var(--deep-glow), 0.08), transparent 60%),
+        #010101;
+}
+
+/* ciemne rogi kadru i drobne ziarno (jak "vignette" i "grain" w ich obróbce obrazu) */
+.font-geist .hero[data-variant="ocean"]::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 1;
+    background:
+        radial-gradient(120% 95% at 55% 50%, transparent 52%, rgba(0, 0, 0, 0.72) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    transition: none;
+}
+
+:root[data-theme="light"] .font-geist .hero[data-variant="ocean"]::after,
+:root[data-theme="light"].font-geist .hero[data-variant="ocean"]::after {
+    background: radial-gradient(120% 95% at 55% 50%, transparent 60%, rgba(0, 40, 45, 0.18) 100%);
+}
+
+:root[data-theme="light"] .hero[data-variant="ocean"] {
+    background:
+        radial-gradient(120% 70% at 62% -10%, rgba(255, 255, 255, 0.55), transparent 60%),
+        linear-gradient(180deg, #d6eef0 0%, #b3dade 40%, #8fc2c7 70%, #77afb5 100%);
+}
+
+/* ---------- Sekcja 1: układ rozdziału — etykieta, tytuł, tekst; w lewym dolnym rogu ---------- */
+.font-geist .hero__statement {
+    top: auto;
+    bottom: var(--gutter); /* blisko krawędzi */
+    width: auto;
+    right: var(--gutter);
+    transform: none;
+}
+
+.motion .hero__label {
+    opacity: 0;
+    filter: none; /* etykieta sekcji 1 wchodzi z resztą hero, nie z rozmycia rozdziału */
+    transform: translateY(14px);
+    transition: none;
+}
+
+.motion.is-in .hero__label {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: opacity var(--dur-3) var(--ease-std) var(--stagger), transform var(--dur-3) var(--ease-out) var(--stagger);
+}
+
+@media (max-width: 720px) {
+    /* telefon: tekst pod paskiem, laptop pod tekstem */
+    .font-geist .hero__statement {
+        top: calc(var(--top-gap) + 46px + 32px);
+        bottom: auto;
+        width: auto;
+    }
+
+    .font-geist .hero__heading {
+        font-size: 28px;
+    }
+}
+
+/* ---------- Sekcja 2: rozdział ----------
+   Tytuł jak .ch-title (34–80 px, 300, interlinia 0.96), tekst jak .ch-line (18–23 px, 1.3).
+   Tło przedłuża głęboką wodę z pierwszego ekranu. */
+.chapter {
+    position: fixed;
+    z-index: 4;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 0 var(--gutter) var(--gutter);
+    color: var(--paper);
+    font-family: var(--font-text);
+    pointer-events: none;
+}
+
+.chapter__inner {
+    max-width: 760px;
+}
+
+.chapter__label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    letter-spacing: 0.01em;
+    color: var(--muted);
+}
+
+.chapter__num {
+    color: var(--paper);
+}
+
+.chapter__rule {
+    width: 56px;
+    height: 1px;
+    background: rgba(var(--line-rgb), 0.3);
+}
+
+.chapter__title {
+    /*: 34–80 px, 300, interlinia 0.96 */
+    margin-top: 18px;
+    font-size: clamp(34px, 5vw, 80px);
+    font-weight: 300;
+    line-height: 0.96;
+    letter-spacing: -0.04em;
+}
+
+.chapter__line {
+    max-width: 34ch;
+    margin-top: 16px;
+    font-size: clamp(18px, 1.55vw, 23px);
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+}
+
+/* wejście: wyłanianie z rozmycia i lekkie uniesienie */
+.motion .chapter__label,
+.motion .chapter__title,
+.motion .chapter__line {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 1s var(--ease-out), transform 1s var(--ease-out);
+}
+
+.motion .chapter__title { transition-delay: 90ms; }
+.motion .chapter__line { transition-delay: 250ms; }
+
+.motion .chapter.is-visible .chapter__label,
+.motion .chapter.is-visible .chapter__title,
+.motion .chapter.is-visible .chapter__line {
+    opacity: 1;
+    filter: none;
+    transform: none;
+}
+
+/* ---------- Nawigacja sekcji: licznik u góry na środku + rozwijany spis ---------- */
+.sec-nav {
+    position: fixed;
+    z-index: 31;
+    top: calc(var(--top-gap) + 17px);
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-text);
+}
+
+.sec-counter {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    font: inherit;
+    font-size: 13px;
+    letter-spacing: 0.01em;
+    font-variant-numeric: tabular-nums;
+    color: var(--paper);
+    cursor: pointer;
+}
+
+.sec-counter:hover {
+    background: rgba(var(--line-rgb), 0.07);
+}
+
+.sec-counter__sep,
+.sec-counter__total {
+    color: rgba(var(--line-rgb), 0.4);
+}
+
+/* spis: chowa się pod licznikiem, rozwija po kliknięciu */
+.toc {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    min-width: 200px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(10, 8, 8, 0.72);
+    box-shadow: inset 0 0 0 1px rgba(var(--line-rgb), 0.1);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -6px);
+    transition: opacity 300ms var(--ease-out), transform 300ms var(--ease-out);
+}
+
+.sec-nav.is-open .toc {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+}
+
+.toc ol {
+    display: grid;
+    gap: 4px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.toc a {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 4px 2px;
+    font-family: var(--font-text);
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    color: var(--paper);
+    opacity: 0.45;
+    transition: opacity 300ms var(--ease-out);
+}
+
+.toc a:hover,
+.toc a.is-on {
+    opacity: 1;
+}
+
+.toc small {
+    min-width: 14px;
+    font-size: 9.5px;
+    letter-spacing: 0.01em;
+    color: #ff3a26;
+}
+
+/* ---------- Szyna przy prawej krawędzi: pionowa wersja etykiety "03 —— Prace" ----------
+   Na sekcję: numer, pod nim cienka pionowa kreska wypełniana czerwienią w miarę przewijania
+   (zmienna --p, skrypt), a przy bieżącej sekcji – tytuł pisany pionowo. */
+.rail {
+    position: fixed;
+    z-index: 20;
+    right: calc(var(--gutter) + 2px);
+    top: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    transform: translateY(-50%);
+    font-family: var(--font-text);
+}
+
+.rail a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.rail a small {
+    font-size: 12px;
+    letter-spacing: 0.01em;
+    font-variant-numeric: tabular-nums;
+    color: rgba(var(--line-rgb), 0.4);
+    transition: color 300ms var(--ease-out);
+}
+
+.rail a i {
+    position: relative;
+    width: 1px;
+    height: 40px;
+    background: rgba(var(--line-rgb), 0.2);
+}
+
+.rail a i::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #ff3a26;
+    box-shadow: 0 0 6px rgba(255, 58, 38, 0.7);
+    transform-origin: top;
+    transform: scaleY(var(--p, 0));
+}
+
+.rail a span {
+    writing-mode: vertical-rl;
+    font-size: 12px;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    color: rgba(var(--line-rgb), 0.6);
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 500ms var(--ease-out), opacity 300ms var(--ease-out);
+}
+
+.rail a.is-on small,
+.rail a:hover small {
+    color: var(--paper);
+}
+
+.rail a.is-on span,
+.rail a:hover span {
+    max-height: 120px;
+    opacity: 1;
+}
+
+.rail a.is-on span {
+    color: rgba(var(--line-rgb), 0.75);
+}
+
+.motion .sec-nav,
+.motion .rail {
+    opacity: 0;
+}
+
+.motion.is-in .sec-nav,
+.motion.is-in .rail {
+    opacity: 1;
+    transition: opacity var(--dur-3) var(--ease-std) calc(var(--stagger) * 6);
+}
+
+@media (max-width: 720px) {
+    /* pusty element po starej nawigacji nie może zajmować kolumny paska na telefonie */
+    .font-geist .hero__bar > .hero__bar-left {
+        display: none;
+    }
+}
+
+/* ---------- Elementy interfejsu przypięte do ekranu ----------
+   Pasek (logo, CTA, menu), spis sekcji i ustawienia zostają na miejscu przy przewijaniu;
+   przewija się tylko typografia sekcji. */
+.font-geist .hero__bar {
+    position: fixed;
+    z-index: 30;
+    grid-template-columns: auto 1fr; /* logo po lewej, CTA i menu po prawej */
+}
+
+.font-geist .hero__bar > .hero__bar-left {
+    display: none;
+}
+
+.font-geist .hero__brand {
+    justify-self: start;
+}
+
+.font-geist .scroll-cue {
+    position: fixed;
+}
+
+/* ---------- Sekcje przypięte, przełączane przewijaniem ----------
+   Scena (hero) stoi na miejscu przez cały tor; teksty sekcji leżą w tym samym miejscu
+   w lewym dolnym rogu. Wychodzący tekst rozmywa się i unosi, wchodzący wyłania się z rozmycia. */
+.font-geist .hero[data-variant="ocean"] {
+    position: fixed;
+    inset: 0;
+    height: 100svh;
+}
+
+.scroll-track {
+    position: relative;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.scroll-step {
+    height: 100svh;
+}
+
+.scroll-step--talk {
+    height: 250svh; /* dojazd do kryształu (1,5 ekranu) + obracanie */
+}
+
+.scroll-step--lab {
+    height: 300svh; /* dojazd do walca (1,5 ekranu) + obracanie */
+}
+
+#prace {
+    height: 175svh; /* dojazd do wyspy z ekranem kończy się na początku tego kroku; reszta to postój */
+}
+
+.scroll-step--dive {
+    height: 200svh; /* dwa ekrany drogi w głąb między sekcją 1 a 2 */
+}
+
+/* sekcja 1: cały blok znika przy przejściu do sekcji 2 */
+.font-geist .hero__statement {
+    transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
+}
+
+.font-geist .hero__statement:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(-14px);
+    pointer-events: none;
+}
+
+/* sekcja 2: elementy wchodzą po kolei (reguły .motion .chapter.is-visible wyżej);
+   bez animacji — po prostu pokazuje się tylko bieżąca sekcja */
+.chapter:not(.is-visible) {
+    visibility: hidden;
+    transition: visibility 0s linear 600ms;
+}
+
+.motion .chapter:not(.is-visible) .chapter__label,
+.motion .chapter:not(.is-visible) .chapter__title,
+.motion .chapter:not(.is-visible) .chapter__line {
+    transform: translateY(-14px); /* wychodzi w górę, jak sekcja 1 */
+    transition-duration: 600ms;
+    transition-delay: 0ms;
+}
+
+@media (max-width: 720px) {
+    /* telefon: obie sekcje pod paskiem, w tym samym miejscu */
+    .chapter {
+        top: calc(var(--top-gap) + 46px + 32px);
+        bottom: auto;
+    }
+
+    .chapter__title {
+        font-size: 40px;
+    }
+
+    .chapter__line {
+        font-size: 17px;
+    }
+}
+
+/* awatar zamiast znaku: zdjęcie w kole, cienki pierścień jak przy przyciskach */
+.font-geist .hero__avatar {
+    display: block;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 0 0 1px rgba(var(--line-rgb), 0.16);
+    background: rgba(var(--line-rgb), 0.08);
+}
+
+@media (max-width: 720px) {
+    .font-geist .hero__avatar {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+/* v4: tylko ciemny motyw – bez przełącznika motywu (i kreski oddzielającej go od języka) */
+.font-geist .prefs .theme-toggle,
+.font-geist .prefs .prefs__divider {
+    display: none;
+}
+
+/* ---------- Język w pasku: PL / EN w ramce, w tym samym stylu co CTA ----------
+   Wysokość 34 px jak przycisk, szkło i cienki pierścień; zaznaczony język na jaśniejszym polu,
+   które przesuwa się między polami. Pigułka ustawień na komputerze znika. */
+.font-geist .lang-text {
+    position: relative;
+    height: 34px;
+    margin-right: 8px;
+    padding: 3px;
+    gap: 0;
+    border: 0;
+    border-radius: 8px;
+    background: rgba(var(--line-rgb), 0.07);
+    box-shadow: inset 0 0 0 1px rgba(var(--line-rgb), 0.12);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+
+.font-geist .lang-text > span {
+    display: none; /* ukośnik tylko w wersji tekstowej */
+}
+
+.font-geist .lang-text::before {
+    content: '';
+    top: 3px;
+    left: 3px;
+    width: 32px;
+    height: 28px;
+    border-radius: 5px; /* 8 px ramki − 3 px odstępu: koncentrycznie */
+    background: rgba(var(--line-rgb), 0.14);
+    box-shadow: inset 0 0 0 1px rgba(var(--line-rgb), 0.1);
+}
+
+.font-geist .lang-text:has([data-lang="en"][aria-pressed="true"])::before {
+    transform: translateX(32px);
+}
+
+.font-geist .lang-text button {
+    width: 32px;
+    height: 28px;
+    padding: 0;
+    border-radius: 5px;
+    font-family: var(--font-text);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-indent: 0.02em;
+    color: rgba(var(--line-rgb), 0.5);
+    background: none;
+}
+
+.font-geist .lang-text button:hover:not([aria-pressed="true"]) {
+    color: var(--paper);
+    background: rgba(var(--line-rgb), 0.06);
+}
+
+.font-geist .lang-text button[aria-pressed="true"] {
+    color: var(--paper);
+}
+
+@media (min-width: 721px) {
+    .font-geist .prefs {
+        display: none;
+    }
+}
+
+/* ---------- Telefon: bez hamburgera ----------
+   W pasku: awatar z nazwą, język i CTA; pod nim po prawej spis sekcji;
+   teksty sekcji na dole ekranu (scena przesunięta wyżej – app.js, offsetYPhone). */
+@media (max-width: 720px) {
+    .font-geist .hero__bar .hero__menu-btn,
+    .font-geist .hero__menu {
+        display: none;
+    }
+
+    .font-geist .lang-text {
+        height: 30px;
+        margin-right: 6px;
+    }
+
+    .font-geist .lang-text::before,
+    .font-geist .lang-text button {
+        height: 24px;
+    }
+
+    .font-geist .hero__bar .hero__talk {
+        display: inline-flex;
+        height: 30px;
+        padding: 0 10px;
+        font-size: 12px;
+    }
+
+    .font-geist .hero__brand-name {
+        font-size: 15px;
+    }
+
+    .sec-nav {
+        top: calc(var(--top-gap) + 56px);
+        left: auto;
+        right: var(--gutter);
+        transform: none;
+    }
+
+    .sec-nav .toc {
+        left: auto;
+        right: 0;
+        transform: translateY(-6px);
+    }
+
+    .sec-nav.is-open .toc {
+        transform: none;
+    }
+
+    .rail {
+        display: none;
+    }
+
+    .font-geist .hero__statement,
+    .chapter {
+        top: auto;
+        bottom: calc(var(--gutter) + 40px);
+    }
+
+    .font-geist .hero__statement {
+        bottom: calc(var(--gutter) + 40px);
+    }
+
+    .chapter {
+        padding-bottom: 0;
+    }
+
+    .font-geist .scroll-cue {
+        display: none;
+    }
+}
+
+/* ---------- Hierarchia w pasku ----------
+   CTA zostaje szklany (jak wcześniej); PL / EN bez wypełnienia, tylko z obrysem
+   i z większym odstępem od CTA – dwa osobne elementy, nie jeden blok. */
+.font-geist .lang-text {
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: inset 0 0 0 1px rgba(var(--line-rgb), 0.16);
+    margin-right: 20px;
+}
+
+.font-geist .lang-text::before {
+    background: rgba(var(--line-rgb), 0.12);
+    box-shadow: none;
+}
+
+/* PL / EN przypięty w prawym dolnym rogu – przeciwwaga dla tekstu sekcji w lewym dolnym */
+.font-geist .lang-corner {
+    position: fixed;
+    z-index: 20;
+    right: var(--gutter);
+    bottom: var(--gutter);
+    margin: 0;
+    display: flex;
+}
+
+.motion .lang-corner {
+    opacity: 0;
+}
+
+.motion.is-in .lang-corner {
+    opacity: 1;
+    transition: opacity var(--dur-3) var(--ease-std) calc(var(--stagger) * 7);
+}
+
+@media (max-width: 720px) {
+    /* telefon: na dole jest tekst sekcji – przełącznik idzie do góry, obok CTA */
+    .font-geist .lang-corner {
+        top: calc(var(--top-gap) + 8px);
+        bottom: auto;
+        right: calc(var(--gutter) + 130px);
+    }
+}
+
+/* ---------- Sekcja 3: lista prac ----------
+   Duże nazwy w odmianie 300, pod spodem rola i rok, strzałka po prawej; wiersz rozjaśnia się
+   po najechaniu, pozostałe przygasają. */
+.chapter--work {
+    pointer-events: auto;
+}
+
+.chapter--work:not(.is-visible) {
+    pointer-events: none;
+}
+
+.work-list {
+    list-style: none;
+    margin: 18px 0 0;
+    padding: 0;
+    border-top: 1px solid rgba(var(--line-rgb), 0.12);
+    width: min(760px, 52vw);
+}
+
+.work-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "name go" "meta go";
+    align-items: end;
+    gap: 8px 24px;                 /* więcej oddechu między nazwą a opisem */
+    padding: 14px 0 12px;
+    border-bottom: 1px solid rgba(var(--line-rgb), 0.12);
+    text-decoration: none;
+    color: var(--paper);
+    transition: opacity 300ms var(--ease-out);
+}
+
+.work-row__name {
+    grid-area: name;
+    font-size: clamp(28px, 3.2vw, 48px);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.03em;
+}
+
+.work-row__meta {
+    grid-area: meta;
+    font-size: 12px;
+    letter-spacing: 0.01em;
+    color: rgba(var(--line-rgb), 0.5);
+}
+
+.work-row__go {
+    grid-area: go;
+    align-self: center;
+    font-size: 18px;
+    color: rgba(var(--line-rgb), 0.5);
+    transition: transform 400ms var(--ease-out), color 300ms var(--ease-out);
+}
+
+.work-list:hover .work-row:not(:hover) {
+    opacity: 0.35;
+}
+
+.work-row:hover .work-row__go {
+    color: #ff3a26;
+    transform: translate(3px, -3px);
+}
+
+/* wejście: wiersze po kolei, z rozmycia */
+.motion .chapter--work .work-row {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 900ms var(--ease-out), transform 900ms var(--ease-out);
+}
+
+.motion .chapter--work.is-visible .work-row {
+    opacity: 1;
+    filter: none;
+    transform: none;
+}
+
+.motion .chapter--work.is-visible li:nth-child(1) .work-row { transition-delay: 150ms; }
+.motion .chapter--work.is-visible li:nth-child(2) .work-row { transition-delay: 240ms; }
+.motion .chapter--work.is-visible li:nth-child(3) .work-row { transition-delay: 330ms; }
+.motion .chapter--work.is-visible li:nth-child(4) .work-row { transition-delay: 420ms; }
+
+.motion .chapter--work.is-visible .work-list:hover .work-row:not(:hover) {
+    opacity: 0.35;
+}
+
+@media (max-width: 720px) {
+    .work-list {
+        width: auto;
+    }
+
+    .work-row__name {
+        font-size: 28px;
+    }
+}
+
+/* ---------- Komputer: belka sekcji u góry na środku ----------
+   Ten sam styl co rozwijany spis (ciemne szkło, cienki obrys, czerwone numery), ale stale widoczna
+   i w jednym rzędzie: bieżąca sekcja jasna, pozostałe przygaszone. Licznik zostaje tylko na telefonie. */
+@media (min-width: 721px) {
+    .sec-nav {
+        top: calc(var(--top-gap) + 8px);
+    }
+
+    .sec-counter {
+        display: none;
+    }
+
+    .sec-nav .toc {
+        position: static;
+        min-width: 0;
+        padding: 4px;              /* równy odstęp ze wszystkich stron – aktywna pastylka siedzi w środku */
+        opacity: 1;
+        pointer-events: auto;
+        transform: none;
+    }
+
+    .sec-nav .toc ol {
+        display: flex;
+        gap: 2px;
+    }
+
+    .sec-nav .toc a {
+        padding: 7px 12px;
+        border-radius: 7px;
+        gap: 10px;
+        white-space: nowrap;
+        transition: opacity 300ms var(--ease-out), background 300ms var(--ease-out);
+    }
+
+    .sec-nav .toc a:hover {
+        background: rgba(var(--line-rgb), 0.06);
+    }
+
+    .sec-nav .toc a.is-on {
+        background: rgba(var(--line-rgb), 0.08);
+    }
+}
+
+/* ---------- Lista projektów: 5 wierszy widocznych w całości ----------
+   Przewijanie strony nie steruje listą. Aktywny wiersz (najechany albo wybrany na telefonie) jest jasny,
+   pozostałe przygaszone; ekran w scenie pokazuje aktywny projekt. */
+.work-window {
+    margin-top: 4px;
+    padding: 0 14px 0 0;         /* zapas: strzałka przesuwa się w prawo */
+}
+
+.work-window .work-list {
+    margin-top: 0;
+    width: min(600px, 42vw);     /* węższa niż wcześniej – lista w całości nie wchodzi pod ekran w scenie */
+}
+
+.chapter--work .work-row:not(.is-active) {
+    opacity: 0.35;
+}
+
+.chapter--work .work-row.is-active .work-row__go {
+    color: #ff3a26;
+    transform: translate(3px, -3px);
+}
+
+.motion .chapter--work.is-visible .work-row:not(.is-active) {
+    opacity: 0.35;
+}
+
+.motion .chapter--work.is-visible li:nth-child(5) .work-row { transition-delay: 510ms; }
+
+/* partnerzy: jedna cicha linijka pod listą */
+.work-partners {
+    margin: 16px 0 0;
+    font-size: 12px;
+    letter-spacing: 0.01em;
+    color: rgba(var(--line-rgb), 0.5);
+}
+
+.work-partners__names {
+    color: rgba(var(--line-rgb), 0.75);
+}
+
+.motion .chapter--work .work-partners {
+    opacity: 0;
+    transition: opacity 900ms var(--ease-out);
+}
+
+.motion .chapter--work.is-visible .work-partners {
+    opacity: 1;
+    transition-delay: 600ms;
+}
+
+.motion .chapter--work:not(.is-visible) .work-partners {
+    transition-duration: 250ms;
+    transition-delay: 0ms;
+}
+
+/* telefon: poziomy pasek kart z przyciąganiem – ruch w bok nie konkuruje z przewijaniem strony */
+@media (max-width: 720px) {
+    .work-window {
+        padding: 0;
+        margin: 4px calc(-1 * var(--gutter)) 0;
+    }
+
+    .chapter--work .work-list {
+        display: flex;
+        gap: 10px;
+        width: auto;
+        margin: 14px 0 0;
+        padding: 0 var(--gutter) 2px;
+        border-top: 0;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        scroll-padding-inline: var(--gutter);
+        scrollbar-width: none;
+        position: relative;      /* karty liczą położenie względem paska (przewijanie po stuknięciu) */
+    }
+
+    .chapter--work .work-list::-webkit-scrollbar {
+        display: none;
+    }
+
+    .chapter--work .work-list li {
+        flex: 0 0 72%;
+        scroll-snap-align: start;
+    }
+
+    .chapter--work .work-row {
+        height: 100%;
+        box-sizing: border-box;
+        padding: 16px 14px 14px 16px;
+        gap: 10px 12px;
+        border: 1px solid rgba(var(--line-rgb), 0.12);
+        border-radius: 14px;
+        background: rgba(10, 8, 8, 0.55);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+    }
+
+    .chapter--work .work-row.is-active {
+        border-color: rgba(var(--line-rgb), 0.3);
+    }
+
+    /* karty nie są przygaszane (wyglądały na wyłączone) – wybraną wyróżnia jaśniejsza ramka i czerwona strzałka;
+       na dotyku nie działa też przygaszanie od "zawieszonego" najechania */
+    .chapter--work.is-visible .work-list .work-row,
+    .chapter--work.is-visible .work-list:hover .work-row:not(:hover) {
+        opacity: 1 !important;
+    }
+
+    .chapter--work .work-row:not(.is-active) .work-row__meta {
+        color: rgba(var(--line-rgb), 0.45);
+    }
+
+    .chapter--work .work-row__name {
+        font-size: 26px;
+    }
+
+    .chapter--work .work-row__go {
+        align-self: start;
+    }
+
+    .work-partners {
+        margin-top: 14px;
+    }
+}
+
+/* ---------- Kursor rysowany przez stronę ----------
+   Spoczynek: kropka + cienka obwódka. Nad elementami klikalnymi obwódka płynnie się powiększa
+   i dostaje lekko prześwitujące tło; kropka znika. Systemowy kursor ukryty tylko przy myszy. */
+@media (hover: hover) and (pointer: fine) {
+    .font-geist.has-cursor,
+    .font-geist.has-cursor * {
+        cursor: none !important;
+    }
+}
+
+.cursor {
+    position: fixed;
+    z-index: 300; /* nad loaderem (200) i wszystkimi warstwami – kursor zawsze widoczny */
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 300ms var(--ease-out);
+}
+
+.has-cursor .cursor.is-live {
+    opacity: 1;
+}
+
+.cursor__dot,
+.cursor__ring {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+}
+
+.cursor__dot {
+    width: 6px;
+    height: 6px;
+    margin: -3px 0 0 -3px;
+    background: #f2f0ec;
+    transition: transform 250ms var(--ease-out), opacity 250ms var(--ease-out);
+}
+
+.cursor__ring {
+    width: 28px;
+    height: 28px;
+    margin: -14px 0 0 -14px;
+    border: 1px solid rgba(242, 240, 236, 0.55);
+    background: rgba(242, 240, 236, 0);
+    transition: width 350ms var(--ease-out), height 350ms var(--ease-out), margin 350ms var(--ease-out),
+        background 350ms var(--ease-out), border-color 350ms var(--ease-out);
+}
+
+.cursor.is-hover .cursor__ring {
+    width: 56px;
+    height: 56px;
+    margin: -28px 0 0 -28px;
+    border-color: rgba(242, 240, 236, 0.8);
+    background: rgba(242, 240, 236, 0.1);
+}
+
+
+.cursor.is-down .cursor__ring {
+    width: 22px;
+    height: 22px;
+    margin: -11px 0 0 -11px;
+}
+
+/* ---------- Przełączanie tekstów sekcji bez nachodzenia ----------
+   Wychodzący tekst gaśnie szybko (250 ms), wchodzący zaczyna dopiero po nim (opóźnienie 300 ms). */
+.font-geist .hero__statement:not(.is-visible),
+.motion .chapter:not(.is-visible) .chapter__label,
+.motion .chapter:not(.is-visible) .chapter__title,
+.motion .chapter:not(.is-visible) .chapter__line,
+.motion .chapter--work:not(.is-visible) .work-row {
+    transition-duration: 250ms !important;
+    transition-delay: 0ms !important;
+}
+
+.font-geist .hero__statement.is-visible {
+    transition-delay: 300ms;
+}
+
+.motion .chapter.is-visible .chapter__label { transition-delay: 300ms; }
+.motion .chapter.is-visible .chapter__title { transition-delay: 390ms; }
+.motion .chapter.is-visible .chapter__line { transition-delay: 550ms; }
+
+.chapter:not(.is-visible) {
+    transition: visibility 0s linear 260ms;
+}
+
+/* ---------- Próbnik: podgląd obrazu na pełnym ekranie ----------
+   Obraz wylatuje z walca: wchodzi z lekkiego pomniejszenia i rozmycia krawędzi, tło przyciemnia scenę. */
+.lightbox {
+    position: fixed;
+    z-index: 60;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(4, 2, 2, 0.82);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 450ms var(--ease-out);
+}
+
+.lightbox.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.lightbox__img {
+    max-width: min(86vw, 1100px);
+    max-height: 80vh;
+    border-radius: 10px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(var(--line-rgb), 0.1);
+    transform: scale(0.86) translateY(20px);
+    transition: transform 600ms var(--ease-out), opacity 300ms var(--ease-out);
+}
+
+.lightbox__img[hidden] {
+    display: none;
+}
+
+.lightbox.is-open .lightbox__img {
+    transform: none;
+}
+
+.lightbox__close,
+.lightbox__nav {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 10px;
+    background: rgba(var(--line-rgb), 0.07);
+    box-shadow: inset 0 0 0 1px rgba(var(--line-rgb), 0.14);
+    font: 400 18px/1 var(--font-text);
+    color: var(--paper);
+}
+
+.lightbox__close { top: var(--gutter); right: var(--gutter); font-size: 24px; }
+.lightbox__nav--prev { left: var(--gutter); top: 50%; transform: translateY(-50%); }
+.lightbox__nav--next { right: var(--gutter); top: 50%; transform: translateY(-50%); }
+
+.lightbox__close:hover,
+.lightbox__nav:hover {
+    background: rgba(var(--line-rgb), 0.14);
+}
+
+.lightbox__count {
+    position: absolute;
+    bottom: var(--gutter);
+    left: 50%;
+    transform: translateX(-50%);
+    font: 400 12px/1 var(--font-text);
+    letter-spacing: 0.01em;
+    color: rgba(var(--line-rgb), 0.6);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Sekcja 5: Porozmawiajmy ----------
+   Na dole przez całą szerokość: czerwona linia, status, duże hasło (druga część przygaszona),
+   mail ze strzałką i LinkedIn, pod spodem prawa autorskie. Kryształ stoi nad tym na środku. */
+.chapter--talk {
+    pointer-events: none;
+}
+
+.chapter--talk.is-visible {
+    pointer-events: auto;
+}
+
+/* układ: po lewej etykieta, status i hasło; po prawej linki (do dołu hasła);
+   pod spodem cienka linia i prawa autorskie. Prawy margines zostawia miejsce na PL / EN. */
+.talk {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 0 48px;
+}
+
+.talk__main {
+    min-width: 0;
+}
+
+.talk__copy {
+    grid-column: 1 / -1;  /* linia przez całą szerokość, do prawego marginesu */
+}
+
+.talk__status {
+    margin-top: 16px;
+    font-size: 12px;
+    letter-spacing: 0.01em;
+    color: rgba(var(--line-rgb), 0.5);
+}
+
+.talk__claim {
+    margin-top: 10px;
+    font-size: clamp(34px, 5vw, 80px);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.04em;
+}
+
+.talk__soft {
+    color: rgba(var(--line-rgb), 0.45);
+}
+
+.talk__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 10px 32px;              /* mail i LinkedIn w jednej linii */
+    padding-bottom: 10px;
+}
+
+.talk__mail,
+.talk__social {
+    display: inline-flex;
+    gap: 12px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid rgba(var(--line-rgb), 0.25);
+    font-size: clamp(17px, 1.4vw, 22px);
+    letter-spacing: -0.01em;
+    color: var(--paper);
+    text-decoration: none;
+    transition: border-color 300ms var(--ease-out);
+}
+
+.talk__mail span,
+.talk__social span {
+    transition: transform 400ms var(--ease-out);
+}
+
+.talk__mail:hover,
+.talk__social:hover {
+    border-color: #ff3a26;
+}
+
+.talk__mail:hover span { transform: translateX(4px); }
+.talk__social:hover span { transform: translate(3px, -3px); }
+
+.talk__copy {
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(var(--line-rgb), 0.07);
+    font-size: 12px;
+    color: rgba(var(--line-rgb), 0.4);
+}
+
+/* stopka: prawa po lewej, polityka i ustawienia cookies po prawej */
+.talk__copy {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+}
+
+.talk__legal {
+    display: flex;
+    gap: 18px;
+}
+
+.talk__legal a,
+.talk__legal button {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 250ms var(--ease-out);
+}
+
+.talk__legal a:hover,
+.talk__legal button:hover,
+.talk__legal a:focus-visible,
+.talk__legal button:focus-visible {
+    color: var(--paper);
+}
+
+.motion .chapter--talk .talk > * {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 900ms var(--ease-out), transform 900ms var(--ease-out);
+}
+
+.motion .chapter--talk.is-visible .talk > * {
+    opacity: 1;
+    transform: none;
+}
+
+.motion .chapter--talk.is-visible .talk__main { transition-delay: 300ms; }
+.motion .chapter--talk.is-visible .talk__links { transition-delay: 520ms; }
+.motion .chapter--talk.is-visible .talk__copy { transition-delay: 620ms; }
+
+@media (max-width: 720px) {
+    .talk {
+        grid-template-columns: 1fr;
+        padding-right: 0;
+    }
+
+    /* telefon: link do LinkedIn pod hasłem, wyrównany do lewej jak reszta tekstu (nie do prawej krawędzi) */
+    .talk__links {
+        align-items: flex-start;
+        justify-content: flex-start;
+        margin-top: 22px;
+        padding-bottom: 0;
+    }
+
+    .talk__social {
+        font-size: 17px;
+    }
+}
+
+/* ---------- Szyna po prawej: prostsza ----------
+   Tylko numery sekcji jeden pod drugim; bieżący jasny z małą czerwoną kropką,
+   bez pionowych kresek i tytułów. */
+.rail { gap: 14px; }
+.rail a i,
+.rail a span { display: none; }
+.rail a { position: relative; }
+.rail a small { font-size: 11px; color: rgba(var(--line-rgb), 0.3); }
+.rail a.is-on small,
+.rail a:hover small { color: var(--paper); }
+.rail a::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: -10px;
+    width: 4px;
+    height: 4px;
+    margin-top: -2px;
+    border-radius: 50%;
+    background: #ff3a26;
+    opacity: 0;
+    transition: opacity 300ms var(--ease-out);
+}
+.rail a.is-on::after { opacity: 1; }
+
+/* ---------- PL / EN obok CTA: tekst, bez ramki ----------
+   Mały, przygaszony; aktywny język jaśniejszy. Odstęp od CTA, żeby nie tworzyły jednego bloku. */
+.font-geist .hero__bar .lang-quiet {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: auto;
+    margin: 0 22px 0 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    font-size: 12px;
+    color: rgba(var(--line-rgb), 0.3);
+}
+
+.font-geist .hero__bar .lang-quiet::before { content: none; }
+
+.font-geist .hero__bar .lang-quiet > span { display: inline; }
+
+.font-geist .hero__bar .lang-quiet button {
+    width: auto;
+    height: auto;
+    padding: 4px 2px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    font-family: var(--font-text);
+    font-size: 12px;
+    font-weight: 450;
+    letter-spacing: 0.02em;
+    text-indent: 0;
+    color: rgba(var(--line-rgb), 0.4);
+    transition: color 250ms var(--ease-out);
+}
+
+.font-geist .hero__bar .lang-quiet button:hover:not([aria-pressed="true"]) {
+    color: rgba(var(--line-rgb), 0.8);
+    background: none;
+}
+
+.font-geist .hero__bar .lang-quiet button[aria-pressed="true"] {
+    color: var(--paper);
+}
+
+@media (max-width: 720px) {
+    .font-geist .hero__bar .lang-quiet { margin-right: 12px; }
+}
+
+/* ---------- Szuflada z formularzem ----------
+   Panel wysuwa się z prawego górnego rogu (spod CTA): skaluje się od tego rogu i zjeżdża w dół.
+   Ciemne szkło jak belka sekcji; tło przyciemnione. */
+.drawer {
+    position: fixed;
+    z-index: 70;
+    inset: 0;
+    background: rgba(2, 1, 1, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 400ms var(--ease-out);
+}
+
+.drawer.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.drawer__panel {
+    position: absolute;
+    top: calc(var(--top-gap) + 52px);
+    right: var(--gutter);
+    width: min(420px, calc(100vw - var(--gutter) * 2));
+    max-height: calc(100svh - var(--top-gap) - 52px - var(--gutter));
+    overflow-y: auto;
+    display: grid;
+    gap: 14px;
+    padding: 22px;
+    border-radius: 14px;
+    background: rgba(12, 10, 10, 0.86);
+    box-shadow: inset 0 0 0 1px rgba(var(--line-rgb), 0.1), 0 30px 80px rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    font-family: var(--font-text);
+    color: var(--paper);
+    transform-origin: top right;
+    transform: translate(12px, -16px) scale(0.92);
+    opacity: 0;
+    transition: transform 500ms var(--ease-out), opacity 300ms var(--ease-out);
+}
+
+.drawer.is-open .drawer__panel {
+    transform: none;
+    opacity: 1;
+}
+
+.drawer__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.drawer__head h2 {
+    font-size: 24px;
+    font-weight: 300;
+    letter-spacing: -0.03em;
+}
+
+.drawer__close {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 8px;
+    background: rgba(var(--line-rgb), 0.06);
+    color: var(--paper);
+    font-size: 20px;
+    line-height: 1;
+}
+
+.drawer__close:hover { background: rgba(var(--line-rgb), 0.12); }
+
+.drawer__lead,
+.drawer__note {
+    font-size: 13px;
+    line-height: 1.45;
+    color: rgba(var(--line-rgb), 0.55);
+}
+
+.drawer__note { font-size: 11px; color: rgba(var(--line-rgb), 0.35); }
+
+.drawer__topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 4px 0 0;
+    padding: 0;
+    border: 0;
+}
+
+.drawer__topics legend {
+    width: 100%;
+    margin-bottom: 8px;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    color: rgba(var(--line-rgb), 0.45);
+}
+
+.drawer__topics input { position: absolute; opacity: 0; pointer-events: none; }
+
+.drawer__topics span {
+    display: inline-block;
+    padding: 7px 11px;
+    border-radius: 7px;
+    font-size: 12px;
+    color: rgba(var(--line-rgb), 0.6);
+    box-shadow: inset 0 0 0 1px rgba(var(--line-rgb), 0.14);
+    transition: background 200ms var(--ease-out), color 200ms var(--ease-out);
+}
+
+.drawer__topics input:checked + span {
+    background: rgba(var(--line-rgb), 0.12);
+    color: var(--paper);
+}
+
+.drawer__topics input:focus-visible + span { outline: 1.5px solid rgba(var(--line-rgb), 0.6); outline-offset: 2px; }
+
+.drawer__field {
+    display: grid;
+    gap: 6px;
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    color: rgba(var(--line-rgb), 0.45);
+}
+
+.drawer__field input,
+.drawer__field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: rgba(var(--line-rgb), 0.05);
+    box-shadow: inset 0 0 0 1px rgba(var(--line-rgb), 0.1);
+    font: 400 14px/1.4 var(--font-text);
+    color: var(--paper);
+    resize: vertical;
+    transition: box-shadow 200ms var(--ease-out);
+}
+
+.drawer__field input:focus,
+.drawer__field textarea:focus {
+    outline: none;
+    box-shadow: inset 0 0 0 1px rgba(var(--line-rgb), 0.4);
+}
+
+.drawer__field.is-invalid input,
+.drawer__field.is-invalid textarea {
+    box-shadow: inset 0 0 0 1px #ff3a26;
+}
+
+.drawer__send {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 44px;
+    margin-top: 4px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--paper);
+    color: var(--stone);
+    font: 450 14px/1 var(--font-text);
+    transition: background 250ms var(--ease-out);
+}
+
+.drawer__send:hover { background: rgba(var(--line-rgb), 0.82); }
+
+@media (max-width: 720px) {
+    .drawer__panel {
+        top: calc(var(--top-gap) + 48px);
+        right: var(--gutter);
+        left: var(--gutter);
+        width: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .drawer, .drawer__panel { transition: none; }
+}
+
+/* strzałka przy projekcie jako SVG z zapasem – znak tekstowy był przycinany przy przesunięciu */
+.work-row__go {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    overflow: visible;
+}
+
+.work-row__go svg {
+    width: 13px;
+    height: 13px;
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ---------- Przełącznik dźwięku (sound.js) ----------
+   Kwadrat w tym samym szkle co CTA. Pięć cienkich kresek: przy dźwięku falują jak mały korektor
+   (każda w swoim tempie), wyciszone spłaszczają się w jedną linię. */
+.font-geist .sound-toggle {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    margin-right: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: rgba(var(--line-rgb), 0.07);
+    box-shadow: inset 0 0 0 1px rgba(var(--line-rgb), 0.12);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    color: var(--paper);
+    cursor: pointer;
+    transition: background 250ms var(--ease-out), box-shadow 250ms var(--ease-out), transform 250ms var(--ease-out);
+}
+
+.font-geist .sound-toggle:hover,
+.font-geist .sound-toggle:focus-visible {
+    background: rgba(var(--line-rgb), 0.13);
+    box-shadow: inset 0 0 0 1px rgba(var(--line-rgb), 0.2);
+}
+
+.font-geist .sound-toggle:active {
+    transform: scale(0.94);
+}
+
+.sound-toggle__bars {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 14px;
+}
+
+.sound-toggle__bars {
+    position: relative;
+}
+
+/* wyciszone: kreski niskie i przygaszone, przez nie ukośna kreska (jak przekreślony głośnik) */
+.sound-toggle__bars i {
+    display: block;
+    width: 1.5px;
+    height: 14px;
+    border-radius: 1px;
+    background: currentColor;
+    opacity: 0.4;
+    transform: scaleY(calc(var(--h, 0.6) * 0.55));
+    transition: transform 500ms var(--ease-out), opacity 300ms var(--ease-out);
+}
+
+.sound-toggle__bars::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 1.5px;
+    height: 20px;
+    margin: -10px 0 0 -0.75px;
+    border-radius: 1px;
+    background: currentColor;
+    box-shadow: 0 0 0 1.5px rgba(14, 12, 12, 0.9);   /* przerwa między kreską a słupkami */
+    transform: rotate(-45deg) scaleY(1);
+    transition: transform 400ms var(--ease-out), opacity 300ms var(--ease-out);
+}
+
+.sound-toggle[aria-pressed="true"] .sound-toggle__bars::after {
+    opacity: 0;
+    transform: rotate(-45deg) scaleY(0);
+}
+
+/* tooltip: pod przyciskiem, z opóźnieniem po najechaniu, od razu przy fokusie z klawiatury; nie na dotyku */
+.sound-toggle {
+    position: relative;
+}
+
+.sound-toggle__tip {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: rgba(14, 12, 12, 0.92);
+    box-shadow: inset 0 0 0 1px rgba(var(--line-rgb), 0.12);
+    font-size: 11.5px;
+    font-weight: 450;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    color: var(--paper);
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -3px);
+    transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+
+@media (hover: hover) {
+    .sound-toggle:hover .sound-toggle__tip {
+        opacity: 1;
+        transform: translate(-50%, 0);
+        transition-delay: 350ms;
+    }
+}
+
+.sound-toggle:focus-visible .sound-toggle__tip {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.sound-toggle[aria-pressed="true"] .sound-toggle__bars i {
+    opacity: 1;
+    transform: scaleY(var(--h, 0.6));
+}
+
+.sound-toggle__bars i:nth-child(1) { --h: 0.45; --d: 1.1s; }
+.sound-toggle__bars i:nth-child(2) { --h: 0.85; --d: 0.8s; }
+.sound-toggle__bars i:nth-child(3) { --h: 0.6;  --d: 1.3s; }
+.sound-toggle__bars i:nth-child(4) { --h: 1;    --d: 0.9s; }
+.sound-toggle__bars i:nth-child(5) { --h: 0.5;  --d: 1.2s; }
+
+.motion .sound-toggle.is-playing .sound-toggle__bars i {
+    animation: sound-bar var(--d) ease-in-out infinite alternate;
+}
+
+.motion .sound-toggle.is-playing .sound-toggle__bars i:nth-child(even) {
+    animation-delay: -0.4s;
+}
+
+@keyframes sound-bar {
+    from { transform: scaleY(calc(var(--h) * 0.3)); }
+    to   { transform: scaleY(var(--h)); }
+}
+
+@media (max-width: 720px) {
+    /* telefon: ciasny pasek – CTA w jednej linii, mniejsze odstępy */
+    .font-geist .sound-toggle { margin-right: 6px; }
+    .font-geist .hero__talk { white-space: nowrap; padding: 0 11px; }
+    .font-geist .hero__bar .lang-quiet { margin-right: 10px; }
+}
+
+/* ---------- Ramka cookies (consent.js) ----------
+   Mała karta w prawym dolnym rogu, ciemne szkło jak belka sekcji; wjeżdża z dołu po wczytaniu sceny.
+   Telefon: na całą szerokość, nad dolnym marginesem. */
+.consent {
+    position: fixed;
+    z-index: 60;
+    right: var(--gutter);
+    bottom: var(--gutter);
+    width: min(360px, calc(100vw - 2 * var(--gutter)));
+    padding: 16px 16px 14px;
+    border-radius: 12px;
+    background: rgba(12, 10, 10, 0.82);
+    box-shadow: inset 0 0 0 1px rgba(var(--line-rgb), 0.12), 0 20px 60px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    color: var(--paper);
+    font-family: var(--font-text);
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 400ms var(--ease-out), transform 400ms var(--ease-out);
+}
+
+.consent.is-open {
+    opacity: 1;
+    transform: none;
+}
+
+.consent__title {
+    margin: 0 0 6px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+}
+
+.consent__text {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: rgba(var(--line-rgb), 0.62);
+}
+
+.consent__text a {
+    color: var(--paper);
+    text-decoration: underline;
+    text-decoration-color: rgba(var(--line-rgb), 0.3);
+    text-underline-offset: 2px;
+}
+
+.consent__actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.consent__btn {
+    flex: 1;
+    height: 34px;
+    padding: 0 12px;
+    border: 0;
+    border-radius: 8px;
+    background: rgba(var(--line-rgb), 0.07);
+    box-shadow: inset 0 0 0 1px rgba(var(--line-rgb), 0.12);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 450;
+    color: var(--paper);
+    cursor: pointer;
+    transition: background 250ms var(--ease-out), box-shadow 250ms var(--ease-out);
+}
+
+.consent__btn:hover,
+.consent__btn:focus-visible {
+    background: rgba(var(--line-rgb), 0.13);
+    box-shadow: inset 0 0 0 1px rgba(var(--line-rgb), 0.2);
+}
+
+.consent__btn--main {
+    background: #f2f0ec;
+    box-shadow: none;
+    color: #0c0a0a;
+}
+
+.consent__btn--main:hover,
+.consent__btn--main:focus-visible {
+    background: #fff;
+    box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .consent { transition: opacity 200ms linear; transform: none; }
+}
+
+/* ---------- Loader (loader.js) ----------
+   Czerń. Postęp to sam logotyp: wypełnia się światłem od dołu, a czoło wypełnienia to czerwona linia
+   (jak skan laserem). Po wczytaniu pod logotypem pojawia się okrągły przycisk z kreskami dźwięku
+   ("Wejdź z dźwiękiem") i cichy link tekstowy "albo bez dźwięku". */
+html.is-loading,
+html.is-loading body {
+    overflow: hidden;
+}
+
+html.is-loading .hero__status {
+    display: none;
+}
+
+.loader {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: grid;
+    place-items: center;
+    /* czysta czerń: #010101 Chrome przeliczał na profil ekranu kafelkami – część wychodziła o włos
+       jaśniej i na ciemnym ekranie było widać poziome pasy */
+    background: #000;
+    color: var(--paper, #f2f0ec);
+    font-family: var(--font-text);
+    transition: opacity 800ms var(--ease-out), visibility 0s linear 800ms;
+}
+
+.loader:focus {
+    outline: none;
+}
+
+.loader.is-leaving {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.loader__inner {
+    display: grid;
+    justify-items: center;
+    gap: 40px;
+    transition: transform 900ms var(--ease-out);
+}
+
+.loader.is-leaving .loader__inner {
+    transform: scale(1.04);
+}
+
+.loader__name {
+    --p: 0%;
+    margin: 0;
+    font-family: 'Archivo', sans-serif;
+    font-size: clamp(40px, 7vw, 76px);
+    font-weight: 900;
+    font-stretch: 125%;
+    line-height: 0.92;
+    letter-spacing: 0.01em;
+    text-align: center;
+    text-transform: uppercase;
+    /* wypełnienie od dołu: jasne poniżej czoła, cienka czerwona linia na czole, ciemne powyżej */
+    background: linear-gradient(to top,
+        #f2f0ec 0, #f2f0ec calc(var(--p) - 1.5%),
+        #ff3a26 calc(var(--p) - 1.5%), #ff3a26 var(--p),
+        rgba(242, 240, 236, 0.09) var(--p));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 18px rgba(255, 42, 26, 0.12));
+}
+
+/* wybór: przycisk-kula z kreskami dźwięku + podpis, pod spodem link bez dźwięku */
+.loader__choice {
+    display: grid;
+    justify-items: center;
+    gap: 16px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out), visibility 0s linear 600ms;
+}
+
+.loader.is-ready .loader__choice {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+}
+
+.loader__enter {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 450;
+    color: var(--paper, #f2f0ec);
+    cursor: pointer;
+}
+
+.loader__orb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px rgba(var(--line-rgb), 0.22), 0 0 0 0 rgba(255, 58, 38, 0);
+    transition: box-shadow 400ms var(--ease-out), background 400ms var(--ease-out), transform 300ms var(--ease-out);
+}
+
+.loader__orb i {
+    display: block;
+    width: 2px;
+    height: 20px;
+    border-radius: 1px;
+    background: currentColor;
+    transform: scaleY(var(--h));
+}
+
+.loader__orb i:nth-child(1) { --h: 0.35; --d: 1.1s; }
+.loader__orb i:nth-child(2) { --h: 0.75; --d: 0.8s; }
+.loader__orb i:nth-child(3) { --h: 0.5;  --d: 1.3s; }
+.loader__orb i:nth-child(4) { --h: 1;    --d: 0.9s; }
+.loader__orb i:nth-child(5) { --h: 0.4;  --d: 1.2s; }
+
+.motion .loader.is-ready .loader__orb i {
+    animation: sound-bar var(--d) ease-in-out infinite alternate;
+}
+
+/* hover: kula wypełnia się czerwienią i rośnie, obwódka świeci, kreski przyspieszają;
+   podpis jaśnieje, strzałka wysuwa się w prawo */
+.loader__enter-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(var(--line-rgb), 0.82);
+    transition: color 300ms var(--ease-out);
+}
+
+.loader__enter-label svg {
+    width: 12px;
+    height: 12px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity 300ms var(--ease-out), transform 300ms var(--ease-out);
+}
+
+.loader__enter:hover .loader__orb,
+.loader__enter:focus-visible .loader__orb {
+    background: rgba(255, 58, 38, 0.22);
+    box-shadow: inset 0 0 0 1.5px #ff3a26, 0 0 34px 4px rgba(255, 42, 26, 0.45);
+    transform: scale(1.08);
+}
+
+.loader__enter:hover .loader__orb i,
+.loader__enter:focus-visible .loader__orb i {
+    animation-duration: calc(var(--d) * 0.55);
+}
+
+.loader__enter:hover .loader__enter-label,
+.loader__enter:focus-visible .loader__enter-label {
+    color: var(--paper, #f2f0ec);
+}
+
+.loader__enter:hover .loader__enter-label svg,
+.loader__enter:focus-visible .loader__enter-label svg {
+    opacity: 1;
+    transform: none;
+}
+
+.loader__enter:active .loader__orb {
+    transform: scale(0.95);
+}
+
+.loader__enter:focus-visible {
+    outline: none;
+}
+
+.loader__mute {
+    padding: 4px 2px;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: 12.5px;
+    color: rgba(var(--line-rgb), 0.45);
+    text-decoration: underline;
+    text-decoration-color: rgba(var(--line-rgb), 0.2);
+    text-underline-offset: 3px;
+    cursor: pointer;
+    transition: color 250ms var(--ease-out);
+}
+
+.loader__mute:hover,
+.loader__mute:focus-visible {
+    color: var(--paper, #f2f0ec);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .loader__inner, .loader.is-leaving .loader__inner { transform: none; transition: none; }
+}
+
+
+/* ---------- Wskaźnik przewijania ----------
+   Napis i cienka kreska ze spływającym światłem, bez ramki; ciasny cień przy krawędziach,
+   żeby był czytelny także na gęstych włóknach. */
+.font-geist .scroll-cue {
+    gap: 10px;
+    color: var(--paper);
+    /* cień tylko tuż przy krawędziach napisu i kreski – bez plamy pod spodem */
+    filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.9)) drop-shadow(0 1px 4px rgba(0, 0, 0, 0.6));
+}
+
+
+.font-geist .scroll-cue i {
+    height: 40px;
+    background: rgba(var(--line-rgb), 0.3);
+}
+
+.font-geist .scroll-cue i::after {
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+}
+
+/* ---------- Tooltip pod ekranem z projektem (app.js) ----------
+   Ciemne szkło jak belka sekcji: dwa linki ("Odwiedź stronę", "Kod na GitHubie") ze strzałką;
+   przyklejony do dolnej krawędzi ekranu w scenie, pojawia się po najechaniu na ekran. */
+.work-tip {
+    position: fixed;
+    z-index: 30;
+    left: 0;
+    top: 0;
+    display: flex;
+    gap: 2px;
+    padding: 4px;
+    border-radius: 10px;
+    background: rgba(12, 10, 10, 0.72);
+    box-shadow: inset 0 0 0 1px rgba(var(--line-rgb), 0.12), 0 14px 40px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    font-family: var(--font-text);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate(-50%, -30%) translateY(8px);
+    transition: opacity 250ms var(--ease-out), transform 250ms var(--ease-out), visibility 0s linear 250ms;
+}
+
+.work-tip.is-on {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(-50%, -30%);
+    transition-delay: 0s;
+}
+
+.work-tip__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 450;
+    color: var(--paper);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 200ms var(--ease-out);
+}
+
+.work-tip__link[hidden] {
+    display: none;
+}
+
+.work-tip__link:first-child {
+    background: rgba(var(--line-rgb), 0.08);
+}
+
+.work-tip__link:hover,
+.work-tip__link:focus-visible {
+    background: rgba(var(--line-rgb), 0.14);
+}
+
+.work-tip__link svg {
+    width: 10px;
+    height: 10px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 250ms var(--ease-out), color 250ms var(--ease-out);
+}
+
+.work-tip__link:hover svg {
+    color: #ff3a26;
+    transform: translate(2px, -2px);
+}
+
+@media (hover: none) {
+    .work-tip { display: none; }
+}
+
+/* ---------- Sekcja 2: O mnie z kompetencjami ----------
+   Pod opisem krótkie zdanie o pracy z narzędziami AI, potem lista kompetencji: nazwa i jedno zdanie
+   opisu, rzędy oddzielone cienką linią jak lista projektów. */
+.chapter__note {
+    max-width: 560px;
+    margin: 22px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: rgba(var(--line-rgb), 0.55);
+}
+
+.motion .chapter--about .chapter__note {
+    opacity: 0;
+    transition: opacity 800ms var(--ease-out);
+}
+
+.motion .chapter--about.is-visible .chapter__note {
+    opacity: 1;
+    transition-delay: 260ms;
+}
+
+.skills-list {
+    list-style: none;
+    width: min(620px, 44vw);
+    margin: 12px 0 0;
+    padding: 0;
+    border-top: 1px solid rgba(var(--line-rgb), 0.12);
+}
+
+.skill {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+    gap: 6px 28px;
+    align-items: baseline;
+    padding: 13px 0 12px;
+    border-bottom: 1px solid rgba(var(--line-rgb), 0.12);
+}
+
+.skill__name {
+    font-size: 19px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--paper);
+}
+
+.skill__desc {
+    font-size: 14px;
+    line-height: 1.4;
+    color: rgba(var(--line-rgb), 0.66);
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.9);   /* czytelność na włóknach i kamieniach */
+}
+
+/* wejście: rzędy po kolei */
+.motion .chapter--about .skill {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 800ms var(--ease-out), transform 800ms var(--ease-out);
+}
+
+.motion .chapter--about.is-visible .skill {
+    opacity: 1;
+    transform: none;
+}
+
+.motion .chapter--about.is-visible .skill:nth-child(1) { transition-delay: 300ms; }
+.motion .chapter--about.is-visible .skill:nth-child(2) { transition-delay: 380ms; }
+.motion .chapter--about.is-visible .skill:nth-child(3) { transition-delay: 460ms; }
+.motion .chapter--about.is-visible .skill:nth-child(4) { transition-delay: 540ms; }
+.motion .chapter--about.is-visible .skill:nth-child(5) { transition-delay: 620ms; }
+.motion .chapter--about.is-visible .skill:nth-child(6) { transition-delay: 700ms; }
+
+.motion .chapter--about:not(.is-visible) .skill {
+    transition-duration: 250ms;
+    transition-delay: 0ms;
+}
+
+@media (max-width: 720px) {
+    .skills-list {
+        width: auto;
+        margin-top: 18px;
+    }
+
+    /* telefon: same nazwy kompetencji jako zwarte pigułki – pełna lista z opisami zasłaniała całą scenę */
+    .skills-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 14px;
+        border-top: 0;
+    }
+
+    .skill {
+        display: inline-flex;
+        align-items: center;
+        padding: 7px 12px 9px;          /* odrobinę więcej od dołu – optycznie wyśrodkowany tekst */
+        line-height: 1.2;
+        border: 0;
+        border-radius: 999px;
+        background: rgba(12, 10, 10, 0.55);
+        box-shadow: inset 0 0 0 1px rgba(var(--line-rgb), 0.16);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+    }
+
+    .skill__name { font-size: 13px; }
+    .skill__desc { display: none; }
+
+    .chapter--about .chapter__note {
+        margin-top: 14px;
+        font-size: 12.5px;
+    }
+}
+
+/* O mnie z sześcioma kompetencjami: zagęszczenie, żeby sekcja nie wchodziła pod pasek */
+@media (min-width: 721px) {
+    .chapter--about .chapter__title {
+        font-size: clamp(34px, 4.4vw, 62px);
+    }
+
+    .chapter--about .chapter__line {
+        font-size: clamp(16px, 1.35vw, 19px);
+    }
+
+    .chapter--about .chapter__note {
+        margin-top: 16px;
+    }
+
+    .chapter--about .skill {
+        padding: 9px 0 8px;
+    }
+
+    .chapter--about .skill__name {
+        font-size: 17px;
+    }
+
+    .chapter--about .skill__desc {
+        font-size: 13px;
+    }
+}
+
+/* niskie okna: same nazwy kompetencji w jednym rzędzie-akapicie (opisy ukryte) */
+@media (min-width: 721px) and (max-height: 820px) {
+    .chapter--about .skill {
+        grid-template-columns: 1fr;
+        padding: 7px 0 6px;
+    }
+
+    .chapter--about .skill__desc {
+        display: none;
+    }
+}
+
+/* ---------- Czytelność tekstu sekcji na jasnych fragmentach sceny ----------
+   Pod tekstem miękkie przyciemnienie: najciemniejsze przy lewej krawędzi (tam, gdzie tekst), wygasa
+   w stronę sceny i ku górze – bez krawędzi. Na ciemnym kosmosie prawie niewidoczne; ratuje czytelność,
+   gdy kamera przelatuje przez wyspę albo czerwone światło. Telefon: przyciemnienie od dołu ekranu. */
+.font-geist .chapter,
+.font-geist .hero__statement {
+    isolation: isolate;
+}
+
+.font-geist .chapter::before,
+.font-geist .hero__statement::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--gutter) * -1);
+    top: -160px;
+    pointer-events: none;
+    background: linear-gradient(to right, rgba(1, 1, 1, 0.74) 0%, rgba(1, 1, 1, 0.55) 34%, rgba(1, 1, 1, 0.2) 52%, rgba(1, 1, 1, 0) 66%);
+    -webkit-mask-image: linear-gradient(to top, #000 62%, transparent 100%);
+    mask-image: linear-gradient(to top, #000 62%, transparent 100%);
+    opacity: 0;
+    transition: opacity 600ms var(--ease-out);
+}
+
+.font-geist .hero__statement::before {
+    left: calc(var(--gutter) * -1);
+    right: calc(var(--gutter) * -1);
+}
+
+.font-geist .chapter.is-visible::before,
+.font-geist .hero__statement.is-visible::before {
+    opacity: 1;
+}
+
+/* drobny tekst dodatkowo z cieniem przy literach */
+.font-geist .chapter__label,
+.font-geist .chapter__note,
+.font-geist .work-row__meta,
+.font-geist .talk__status,
+.font-geist .talk__copy {
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
+}
+
+@media (max-width: 720px) {
+    .font-geist .chapter::before,
+    .font-geist .hero__statement::before {
+        top: 20px;                      /* zaczyna się dopiero przy tekście – scena nad nim zostaje odsłonięta */
+        bottom: -220px;                 /* do samego dołu ekranu – bez widocznej krawędzi */
+        left: calc(var(--gutter) * -1);
+        right: calc(var(--gutter) * -1);
+        background: linear-gradient(to top, rgba(1, 1, 1, 0.66) 0%, rgba(1, 1, 1, 0.5) 60%, rgba(1, 1, 1, 0) 100%);
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+}
+
+/* przełącznik wersji ukryty (atrybut hidden) – zabezpieczenie, gdyby styl ustawiał display */
+.dev-switcher[hidden] { display: none !important; }
+
+/* telefon: pasek bez nachodzenia – mniejszy awatar i nazwa, ciaśniejsze odstępy (PL "Napisz do mnie" jest najdłuższe) */
+@media (max-width: 720px) {
+    .font-geist .hero__avatar {
+        width: 40px;
+        height: 40px;
+    }
+
+    .font-geist .hero__brand {
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .font-geist .hero__brand-name {
+        font-size: 13px;
+    }
+
+    .font-geist .hero__bar .lang-quiet {
+        margin-right: 8px;
+        font-size: 11.5px;
+    }
+
+    .font-geist .sound-toggle {
+        width: 32px;
+        height: 32px;
+        margin-right: 6px;
+    }
+
+    .font-geist .hero__talk {
+        height: 32px;
+        padding: 0 10px;
+        gap: 6px;
+        font-size: 12.5px;
+    }
+}
+
+/* bardzo wąskie ekrany: sama ikona awatara, bez nazwy */
+@media (max-width: 370px) {
+    .font-geist .hero__brand-name {
+        display: none;
+    }
+}
