@@ -839,6 +839,7 @@ if (V.ocean) {
         let hoverScreen = false;
         // tooltip pod ekranem: "Odwiedź stronę" i "Kod na GitHubie" bieżącego projektu; trzyma się dolnej
         // krawędzi ekranu (rzut punktu ze sceny), znika chwilę po zjechaniu z ekranu i z tooltipa
+        const SHOW_CODE = false;   // linki "Kod na GitHubie" na razie ukryte (adresy zostają w data-github przy projektach)
         const tip = document.querySelector('.work-tip');
         const tipSite = tip && tip.querySelector('[data-tip=site]'), tipCode = tip && tip.querySelector('[data-tip=code]');
         const tipP = new THREE.Vector3();
@@ -857,7 +858,7 @@ if (V.ocean) {
                 const site = row && row.getAttribute('href'), code = row && row.dataset.github;
                 if (!site || site.startsWith('#')) return;                 // projekt bez adresu – bez tooltipa
                 tipSite.href = site;
-                tipCode.hidden = !code; if (code) tipCode.href = code;
+                tipCode.hidden = !(SHOW_CODE && code); if (code) tipCode.href = code;
                 if (!tipOn) { tipOn = true; tip.classList.add('is-on'); if (!tipRaf) placeTip(); }
             } else {
                 tipHide = setTimeout(() => { if (overTip) return; tipOn = false; tip.classList.remove('is-on'); }, 260);
