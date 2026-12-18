@@ -160,22 +160,23 @@
             return [a, b];
         });
 
-        // 5. utwór w tle – dwa odtwarzacze na zmianę (przenikanie w pętli); plik w całości (Blob),
-        //    żeby przewijanie do początku działało także na prostym serwerze bez zapytań Range
+        // 5. utwór w tle – dwa odtwarzacze na zmianę (przenikanie w pętli). Tworzone od razu, w chwili
+        //    kliknięcia (build() woła start() z gestu): iPhone pozwala uruchomić odtwarzanie tylko w geście,
+        //    więc odtwarzacze "odblokowujemy" tu (play), a nie po pobraniu pliku, jak wcześniej.
         music = ctx.createGain(); music.gain.value = SOLO_LASER ? 0 : MUSIC_GAIN;
         music.connect(master);
-        fetch(TRACK).then((r) => (r.ok ? r.blob() : Promise.reject(r.status))).then((b) => {
-            const url = URL.createObjectURL(b);
-            players = [0, 1].map(() => {
-                const el = new Audio(url);
-                el.preload = 'auto';
-                const g = ctx.createGain(); g.gain.value = 0;
-                ctx.createMediaElementSource(el).connect(g).connect(music);
-                return { el, g };
-            });
-            if (!SOLO_LASER) pad.gain.setTargetAtTime(PAD_WITH_MUSIC, ctx.currentTime, 2);   // akord tła ustępuje utworowi
-            if (on) playMusic();
-        }).catch(() => {});                                                  // bez utworu gra samo tło
+        players = [0, 1].map(() => {
+            const el = new Audio(TRACK);
+            el.preload = 'auto';
+            el.playsInline = true;
+            const g = ctx.createGain(); g.gain.value = 0;
+            ctx.createMediaElementSource(el).connect(g).connect(music);
+            return { el, g };
+        });
+        // drugi odtwarzacz (do przenikania w pętli) też odblokowany w geście – zagra i od razu się zatrzyma
+        const p2 = players[1].el.play();
+        if (p2 && p2.then) p2.then(() => players[1].el.pause()).catch(() => {});
+        if (!SOLO_LASER) pad.gain.setTargetAtTime(PAD_WITH_MUSIC, ctx.currentTime, 2);   // akord tła ustępuje utworowi
 
         // 6. wiązka lasera – charakter niestabilnego miecza świetlnego (synteza od zera, bez nagrań z filmu):
         //    niski, "dwusilnikowy" szum: dwie piły ok. E1 (41 Hz, centrum tonacji utworu) lekko rozstrojone – wolne pulsowanie
@@ -313,8 +314,16 @@
 
     /* ---------- włączanie ---------- */
     function start() {
+        // iPhone: bez tego przełącznik wyciszenia z boku telefonu wycisza dźwięk strony (Web Audio);
+        // tryb "playback" gra jak odtwarzacz muzyki – mimo przełącznika (Safari 16.4+ / iOS 17+)
+        try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
         if (!ctx) build();
         if (ctx.state === 'suspended') ctx.resume();
+        // iPhone: krótki, cichy bufor zagrany w geście odblokowuje wyjście Web Audio
+        try {
+            const b = ctx.createBuffer(1, 1, 22050), src = ctx.createBufferSource();
+            src.buffer = b; src.connect(ctx.destination); src.start(0);
+        } catch (e) {}
         on = true;
         const t = ctx.currentTime;
         master.gain.cancelScheduledValues(t);
