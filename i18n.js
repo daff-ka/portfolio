@@ -32,7 +32,7 @@
                 '<span class="line"><span class="line__in">od pierwszych badań</span></span>' +
                 '<span class="line"><span class="line__in">po gotowy produkt.</span></span>',
             'v4.s1.label': 'Multidyscyplinarny projektant',
-            'v4.s1.title': '<span class="line"><span class="line__in">Design, motion, interakcje i&nbsp;wdrożenie – od pomysłu do działającej&nbsp;strony.</span></span>',
+            'v4.s1.title': '<span class="line"><span class="line__in">Design, motion, interakcje i&nbsp;wdrożenie – od pomysłu po działający&nbsp;produkt.</span></span>',
             'v4.toc': 'Sekcje',
             'v4.work.label': 'Projekty',
             'v4.work.visit': 'Odwiedź stronę',
@@ -128,7 +128,7 @@
                 '<span class="line"><span class="line__in">design, from research</span></span>' +
                 '<span class="line"><span class="line__in">to finished product.</span></span>',
             'v4.s1.label': 'Multidisciplinary designer',
-            'v4.s1.title': '<span class="line"><span class="line__in">Design, motion, interaction and development – from idea to&nbsp;launch.</span></span>',
+            'v4.s1.title': '<span class="line"><span class="line__in">Design, motion, interaction and development – from idea to working&nbsp;product.</span></span>',
             'v4.toc': 'Sections',
             'v4.work.label': 'Work',
             'v4.work.visit': 'Visit site',
