@@ -171,7 +171,7 @@
             'v4.form.close': 'Close form',
             'v4.form.note': 'Sending opens your email app with the message ready.',
             'v4.talk.status': 'Always happy to talk about a good idea',
-            'v4.talk.claim': 'Let’s build <span class="talk__soft">together.</span>',
+            'v4.talk.claim': 'Ready when <span class="talk__soft">you are.</span>',
             'v4.talk.rights': 'All rights reserved',
             'v4.talk.privacy': 'Privacy policy',
             'v4.talk.cookies': 'Cookie settings',
