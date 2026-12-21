@@ -324,6 +324,7 @@
             const b = ctx.createBuffer(1, 1, 22050), src = ctx.createBufferSource();
             src.buffer = b; src.connect(ctx.destination); src.start(0);
         } catch (e) {}
+        away = false; clearTimeout(awayTimer);
         on = true;
         const t = ctx.currentTime;
         master.gain.cancelScheduledValues(t);
@@ -376,11 +377,37 @@
         for (const t of GESTURES) addEventListener(t, first, true);
     }
 
-    // karta w tle: cisza
-    document.addEventListener('visibilitychange', () => {
+    // karta w tle / zminimalizowana aplikacja: cisza.
+    // Nagłe ctx.suspend() ucina falę w połowie (trzask), a iPhone potrafi jeszcze chwilę grać
+    // zamrożoną stronę (zacinanie). Dlatego: najpierw szybkie wyciszenie na wątku audio, potem pauza.
+    let away = false, awayTimer = 0;
+    function goAway() {
+        if (away || !ctx || !on) return;
+        away = true;
+        const t = ctx.currentTime;
+        master.gain.cancelScheduledValues(t);
+        master.gain.setValueAtTime(master.gain.value, t);
+        master.gain.linearRampToValueAtTime(0, t + 0.08);
+        clearTimeout(awayTimer);
+        awayTimer = setTimeout(() => { if (away) { pauseMusic(); ctx.suspend(); } }, 120);
+    }
+    function comeBack() {
+        if (!away) return;
+        away = false;
+        clearTimeout(awayTimer);
         if (!ctx || !on) return;
-        if (document.hidden) { pauseMusic(); ctx.suspend(); } else { ctx.resume(); playMusic(); }
-    });
+        try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+        ctx.resume().catch(() => {});   // iPhone: po powrocie kontekst bywa "interrupted"
+        const t = ctx.currentTime;
+        master.gain.cancelScheduledValues(t);
+        master.gain.setValueAtTime(0, t);
+        master.gain.linearRampToValueAtTime(1, t + 1.2);
+        playMusic();
+    }
+    document.addEventListener('visibilitychange', () => { if (document.hidden) goAway(); else comeBack(); });
+    addEventListener('pagehide', goAway);
+    addEventListener('pageshow', () => { if (!document.hidden) comeBack(); });
+    addEventListener('blur', () => { if (document.hidden) goAway(); });
 
     /* ---------- podpięcie pod stronę ---------- */
     new MutationObserver(() => {
