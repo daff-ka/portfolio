@@ -1824,7 +1824,44 @@
 }
 
 .drawer__send:hover { background: rgba(var(--line-rgb), 0.82); }
-.drawer__send:disabled { opacity: 0.6; cursor: progress; }
+.drawer__send[aria-disabled="true"] { opacity: 0.6; cursor: progress; }
+
+/* stan po wysłaniu: pola znikają, zostaje nagłówek szuflady i potwierdzenie */
+.drawer__panel.is-sent > :not(.drawer__head):not(.drawer__done) { display: none; }
+.drawer__done {
+    display: grid;
+    justify-items: start;
+    gap: 10px;
+    padding: 6px 0 2px;
+    outline: none;
+}
+.drawer__done[hidden] { display: none; }
+.drawer__done:focus, .drawer__done:focus-visible { outline: none; box-shadow: none; }   /* fokus tylko dla czytnika – blok nie jest klikalny */
+.drawer__done-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(var(--line-rgb), 0.1);
+}
+.drawer__done-icon svg { width: 20px; height: 20px; fill: none; stroke: var(--paper); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.drawer__done-title { margin: 4px 0 0; font: 400 22px/1.2 var(--font-text); letter-spacing: -0.02em; color: var(--paper); }
+.drawer__done-text { margin: 0; font-size: 14px; line-height: 1.5; color: rgba(var(--line-rgb), 0.7); overflow-wrap: anywhere; }
+.drawer__done-actions { display: grid; gap: 8px; width: 100%; margin-top: 8px; }
+.drawer__done-actions .drawer__send { justify-content: center; }
+.drawer__again {
+    height: 40px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: rgba(var(--line-rgb), 0.7);
+    font: 400 14px/1 var(--font-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.drawer__again:hover { color: var(--paper); }
+.drawer__done-actions button:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
 
 /* pułapka na boty: pole niewidoczne dla ludzi */
 .drawer__trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }

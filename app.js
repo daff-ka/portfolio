@@ -777,7 +777,8 @@ if (V.ocean) {
     const isle3 = createIsland({ radius: 10, height: 9, seed: 11, top: 0x2a2420, side: 0x0d0b0a, grassClear: 3, debris: 110, stone: 0x5a524a, grass: Math.round(8000 * GRASS_K), crystals: 0, accent: true });
     // kolory projektów na wyspie (końcówki włókien, zarodniki, poświata) – w kolejności listy
     // ZAŚLEPKI: BrandShelter i Keygen FM – podać właściwe kolory marek
-    const WORK_ACCENTS = [0x8f6bff /* Heuristika – fiolet ikon */, 0x3d8bff /* BrandShelter */, 0xd5ff00 /* Kortownia – piłka */, 0xff8a3d /* Keygen FM */];
+    // BrandShelter UKRYTY do czasu nagrania – przy powrocie: kolor 0x3d8bff na 2. miejscu (tu i w liście ekranu, i wiersz w index.html)
+    const WORK_ACCENTS = [0x8f6bff /* Heuristika – fiolet ikon */, 0xd5ff00 /* Kortownia – piłka */, 0xff8a3d /* Keygen FM */];
     isle3.setAccent(WORK_ACCENTS[0]);
     isle3.group.position.set(T3.x, T3.y - 5.2, T3.z);
     islands.push(isle3);
@@ -785,7 +786,7 @@ if (V.ocean) {
     glow3.position.set(T3.x - 2, T3.y + 1, T3.z + 3);
     workScreen = createWorkScreen([
         { title: 'Heuristika', video: 'img/screens/heuristika-work.mp4?v=4' },   // mockup nagrany ze strony (1600×1000),
-        { title: 'BrandShelter' },
+        // { title: 'BrandShelter', video: 'img/screens/brandshelter-work.mp4' },   // ukryty do czasu nagrania
         { title: 'Kortownia', video: 'img/screens/kortownia-work.mp4?v=4' },
         { title: 'Keygen FM', video: 'img/screens/keygen-work.mp4?v=3' },
     ]); // ZAŚLEPKI: BrandShelter na razie bez nagrania – dodać video: 'img/screens/….mp4'

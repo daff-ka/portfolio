@@ -42,8 +42,8 @@
         drawer.classList.toggle('is-open', on);
         drawer.setAttribute('aria-hidden', String(!on));
         root.classList.toggle('drawer-open', on);
-        if (on) setTimeout(() => form.querySelector('input[name="name"]').focus(), 350);
-        else cta.focus();
+        if (on) setTimeout(() => (form.classList.contains('is-sent') ? done : form.querySelector('input[name="name"]')).focus(), 350);
+        else { cta.focus(); if (form.classList.contains('is-sent')) setTimeout(resetDone, 400); }
     };
     cta.addEventListener('click', (e) => { e.preventDefault(); open(!drawer.classList.contains('is-open')); });
     drawer.querySelector('.drawer__close').addEventListener('click', () => open(false));
@@ -54,13 +54,33 @@
     const WEB3FORMS_KEY = 'dc6235d3-0316-41e2-9da1-6fe722562171'; // klucz z web3forms.com (publiczny z założenia; wiadomości idą na alias dawidkulaga.pl+formularz@gmail.com)
     const MAIL = 'dawidkulaga.pl@gmail.com';
     const t = (k) => (window.I18N ? window.I18N.t(k) : k);
-    const send = form.querySelector('.drawer__send');
+    const send = form.querySelector('button[type="submit"]');
+    let busy = false;
     const sendLabel = send.querySelector('[data-i18n]');
     const status = form.querySelector('.drawer__status');
     const note = form.querySelector('.drawer__note');
     if (WEB3FORMS_KEY && note) { note.dataset.i18n = 'v4.form.noteDirect'; note.textContent = t('v4.form.noteDirect'); }
+    // po wysłaniu: zamiast pól formularza potwierdzenie (fokus na nim – czytnik ekranu odczyta nagłówek)
+    const done = form.querySelector('.drawer__done');
+    const showDone = (email) => {
+        done.querySelector('.drawer__done-text').textContent = t('v4.form.doneText').replace('{email}', email);
+        form.classList.add('is-sent');
+        done.hidden = false;
+        done.focus();
+    };
+    function resetDone() {
+        form.classList.remove('is-sent');
+        done.hidden = true;
+    }
+    done.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-done]');
+        if (!b) return;
+        if (b.dataset.done === 'close') open(false);
+        else { resetDone(); form.querySelector('input[name="name"]').focus(); }
+    });
     const setStatus = (kind, html) => {
         status.hidden = !kind;
+        status.setAttribute('role', kind === 'error' ? 'alert' : 'status');   // błąd ogłaszany od razu
         status.className = 'drawer__status' + (kind ? ' is-' + kind : '');
         status.innerHTML = html || '';
     };
@@ -81,8 +101,9 @@
             location.href = `mailto:${MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
             return;
         }
-        if (f.get('botcheck')) return;                      // pułapka na boty (ukryte pole)
-        send.disabled = true;
+        if (f.get('botcheck') || busy) return;              // pułapka na boty (ukryte pole) / wysyłka w toku
+        busy = true;
+        send.setAttribute('aria-disabled', 'true');   // nie disabled – fokus zostaje na przycisku
         sendLabel.textContent = t('v4.form.sending');
         setStatus(null);
         try {
@@ -101,12 +122,14 @@
             });
             const data = await res.json().catch(() => ({}));
             if (!res.ok || !data.success) throw new Error(data.message || res.status);
+            const email = f.get('email');
             form.reset();
-            setStatus('ok', t('v4.form.sent'));
+            showDone(email);
         } catch (err) {
             setStatus('error', t('v4.form.error').replace('{mail}', `<a href="mailto:${MAIL}">${MAIL}</a>`));
         } finally {
-            send.disabled = false;
+            busy = false;
+            send.removeAttribute('aria-disabled');
             sendLabel.textContent = t('v4.form.send');
         }
     });

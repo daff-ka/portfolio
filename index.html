@@ -4,7 +4,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dawid Kułaga – projektowanie UI/UX (v4)</title>
+    <title>Dawid Kułaga – projektowanie UI/UX</title>
+    <meta name="description" content="Dawid Kułaga – projektant UI/UX. Projektuję i rozwijam produkty cyfrowe: interfejsy, motion, interakcje, dostępność i audyty UX.">
+    <link rel="canonical" href="https://daff-ka.github.io/portfolio/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://daff-ka.github.io/portfolio/">
+    <meta property="og:title" content="Dawid Kułaga – projektowanie UI/UX">
+    <meta property="og:description" content="Projektuję i rozwijam produkty cyfrowe – interfejsy, motion, interakcje i dostępność.">
+    <meta property="og:image" content="https://daff-ka.github.io/portfolio/img/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Laptop na unoszącej się wyspie w kosmosie i hasło: Projektuję i rozwijam produkty cyfrowe.">
+    <meta property="og:locale" content="pl_PL">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +38,7 @@
         })();
     </script>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="v4.css?v=102">
+    <link rel="stylesheet" href="v4.css?v=103">
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 
     <script type="importmap">
@@ -139,7 +152,8 @@
             <div class="work-window">
             <ol class="work-list">
                 <li><a class="work-row is-active" href="https://daff-ka.github.io/heuristika/" target="_blank" rel="noopener" data-github="https://github.com/daff-ka/heuristika"><span class="work-row__name">Heuristika</span><span class="work-row__meta" data-i18n="v4.work.m1">Biblioteka wiedzy · UX, UI, wdrożenie</span><span class="work-row__go" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8"/></svg></span></a></li>
-                <li><a class="work-row" href="#brandshelter"><span class="work-row__name">BrandShelter</span><span class="work-row__meta" data-i18n="v4.work.m2">Platforma do zarządzania domenami · UI/UX</span><span class="work-row__go" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8"/></svg></span></a></li>
+                <!-- BrandShelter ukryty do czasu nagrania (wrócić razem z video w app.js):
+                <li><a class="work-row" href="#brandshelter"><span class="work-row__name">BrandShelter</span><span class="work-row__meta" data-i18n="v4.work.m2">Platforma do zarządzania domenami · UI/UX</span><span class="work-row__go" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8"/></svg></span></a></li> -->
                 <li><a class="work-row" href="https://daff-ka.github.io/kortownia/" target="_blank" rel="noopener" data-github="https://github.com/daff-ka/kortownia"><span class="work-row__name">Kortownia</span><span class="work-row__meta" data-i18n="v4.work.m3">Strona szkoły tenisa · UI, wdrożenie</span><span class="work-row__go" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8"/></svg></span></a></li>
                 <li><a class="work-row" href="https://daff-ka.github.io/keygen.fm/" target="_blank" rel="noopener" data-github="https://github.com/daff-ka/keygen.fm"><span class="work-row__name">Keygen FM</span><span class="work-row__meta" data-i18n="v4.work.m4">Aplikacja webowa · UI, wdrożenie</span><span class="work-row__go" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8"/></svg></span></a></li>
             </ol>
@@ -216,6 +230,15 @@
             <div class="drawer__head">
                 <h2 id="drawer-title" data-i18n="v4.form.title">Napisz do mnie</h2>
                 <button class="drawer__close" type="button" data-i18n-attr="aria-label:v4.form.close" aria-label="Zamknij formularz">×</button>
+            </div>
+            <div class="drawer__done" tabindex="-1" aria-labelledby="drawer-done-title" hidden>
+                <span class="drawer__done-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                <h3 class="drawer__done-title" id="drawer-done-title" data-i18n="v4.form.doneTitle">Wiadomość wysłana</h3>
+                <p class="drawer__done-text"></p>
+                <div class="drawer__done-actions">
+                    <button type="button" class="drawer__send" data-done="close"><span data-i18n="v4.form.doneClose">Zamknij</span></button>
+                    <button type="button" class="drawer__again" data-done="again" data-i18n="v4.form.doneAgain">Napisz kolejną wiadomość</button>
+                </div>
             </div>
             <p class="drawer__lead" data-i18n="v4.form.lead">Opowiedz krótko o projekcie – odpiszę w ciągu 1–2&nbsp;dni.</p>
             <fieldset class="drawer__topics">
@@ -452,12 +475,12 @@
             update();
         }
     </script>
-    <script src="ui.js?v=3"></script>
-    <script src="i18n.js?v=62"></script>
+    <script src="ui.js?v=4"></script>
+    <script src="i18n.js?v=63"></script>
     <script src="sound.js?v=18" defer></script>
     <script src="loader.js?v=5" defer></script>
     <script src="consent.js?v=3" defer></script>
-    <script type="module" src="app.js?v=v4-158"></script>
+    <script type="module" src="app.js?v=v4-159"></script>
 </body>
 
 </html>

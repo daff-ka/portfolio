@@ -17,7 +17,7 @@
     </script>
     <!-- wspólny wygląd portfolio (pasek, CTA, formularz, kursor, dźwięk), potem układ strony do czytania -->
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="v4.css?v=102">
+    <link rel="stylesheet" href="v4.css?v=103">
     <link rel="stylesheet" href="polityka.css?v=2">
 </head>
 
@@ -61,6 +61,15 @@
                 <h2 id="drawer-title" data-i18n="v4.form.title">Napisz do mnie</h2>
                 <button class="drawer__close" type="button" data-i18n-attr="aria-label:v4.form.close" aria-label="Zamknij formularz">×</button>
             </div>
+            <div class="drawer__done" tabindex="-1" aria-labelledby="drawer-done-title" hidden>
+                <span class="drawer__done-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                <h3 class="drawer__done-title" id="drawer-done-title" data-i18n="v4.form.doneTitle">Wiadomość wysłana</h3>
+                <p class="drawer__done-text"></p>
+                <div class="drawer__done-actions">
+                    <button type="button" class="drawer__send" data-done="close"><span data-i18n="v4.form.doneClose">Zamknij</span></button>
+                    <button type="button" class="drawer__again" data-done="again" data-i18n="v4.form.doneAgain">Napisz kolejną wiadomość</button>
+                </div>
+            </div>
             <p class="drawer__lead" data-i18n="v4.form.lead">Opowiedz krótko o projekcie – odpiszę w ciągu 1–2&nbsp;dni.</p>
             <fieldset class="drawer__topics">
                 <legend data-i18n="v4.form.topic">Czego dotyczy</legend>
@@ -85,7 +94,6 @@
                 <p class="legal__eyebrow">Obowiązuje od 21 grudnia 2026</p>
                 <h1 class="legal__title">Polityka prywatności</h1>
                 <p class="legal__lead">Wyjaśniam, jakie dane trafiają do mnie przez tę stronę, po co i jak długo je przechowuję.</p>
-                <p class="legal__legend"><mark class="todo">Na czerwono</mark> – do uzupełnienia albo potwierdzenia przed publikacją.</p>
             </header>
             <div class="legal__body">
                 <nav class="legal__toc" aria-labelledby="toc-pl">
@@ -125,7 +133,7 @@
 
                     <section id="okres">
                         <h2>Jak długo przechowuję dane</h2>
-                        <p>Korespondencję przechowuję tak długo, jak trwa rozmowa, a potem <mark class="todo">do 2 lat od ostatniej wiadomości</mark>. Jeśli zaczniemy współpracę, dane potrzebne do jej prowadzenia i rozliczeń przechowuję tak długo, jak wymagają tego przepisy podatkowe.</p>
+                        <p>Korespondencję przechowuję tak długo, jak trwa rozmowa, a potem do 2 lat od ostatniej wiadomości. Jeśli zaczniemy współpracę, dane potrzebne do jej prowadzenia i rozliczeń przechowuję tak długo, jak wymagają tego przepisy podatkowe.</p>
                     </section>
 
                     <section id="odbiorcy">
@@ -175,7 +183,6 @@
                 <p class="legal__eyebrow">Effective from 21 December 2026</p>
                 <h1 class="legal__title">Privacy policy</h1>
                 <p class="legal__lead">What data reaches me through this website, why, and how long I keep it.</p>
-                <p class="legal__legend"><mark class="todo">In red</mark> – to be filled in or confirmed before publishing.</p>
             </header>
             <div class="legal__body">
                 <nav class="legal__toc" aria-labelledby="toc-en">
@@ -215,7 +222,7 @@
 
                     <section id="retention">
                         <h2>How long I keep it</h2>
-                        <p>I keep our correspondence while we’re talking and then <mark class="todo">for up to 2 years after the last message</mark>. If we start working together, I keep the data needed to run and invoice the work for as long as tax law requires.</p>
+                        <p>I keep our correspondence while we’re talking and then for up to 2 years after the last message. If we start working together, I keep the data needed to run and invoice the work for as long as tax law requires.</p>
                     </section>
 
                     <section id="recipients">
@@ -265,7 +272,7 @@
         <button type="button" data-consent-open data-i18n="v4.talk.cookies">Ustawienia cookies</button>
     </footer>
 
-    <script src="i18n.js?v=62"></script>
+    <script src="i18n.js?v=63"></script>
     <script>
         // i18n.js ustawia tytuł portfolio – tu tytuł polityki w bieżącym języku
         (function () {
@@ -274,7 +281,7 @@
             document.addEventListener('langchange', set);
         })();
     </script>
-    <script src="ui.js?v=3"></script>
+    <script src="ui.js?v=4"></script>
     <script src="sound.js?v=18" defer></script>
     <script src="consent.js?v=3" defer></script>
     <script src="polityka.js?v=1" defer></script>
