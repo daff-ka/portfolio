@@ -51,7 +51,7 @@
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) open(false); });
     // Wysyłka: Web3Forms (wiadomość trafia prosto na skrzynkę, bez wychodzenia ze strony).
     // Bez klucza – dawny sposób: gotowa wiadomość w programie pocztowym (mailto).
-    const WEB3FORMS_KEY = ''; // ZAŚLEPKA: klucz z web3forms.com (przychodzi mailem na dawidkulaga.pl@gmail.com)
+    const WEB3FORMS_KEY = 'dc6235d3-0316-41e2-9da1-6fe722562171'; // klucz z web3forms.com (publiczny z założenia; wiadomości idą na alias dawidkulaga.pl+formularz@gmail.com)
     const MAIL = 'dawidkulaga.pl@gmail.com';
     const t = (k) => (window.I18N ? window.I18N.t(k) : k);
     const send = form.querySelector('.drawer__send');

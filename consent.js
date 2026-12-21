@@ -12,14 +12,14 @@ const CONSENT_KEY = 'consent';
         pl: {
             label: 'Pliki cookies',
             //   wiąże jednoliterowe słowa z następnym i półpauzę z poprzednim (polska typografia)
-            text: 'Za Twoją zgodą używam plików cookies do statystyk – żeby sprawdzić, jak korzystasz ze strony i co mogę w niej poprawić. Treści formularza nie widzę ani nie zapisuję. Szczegóły w',
+            text: 'Za Twoją zgodą używam plików cookies do statystyk – żeby sprawdzić, jak korzystasz ze strony i co mogę w niej poprawić. Statystyki nie zapisują tego, co wpisujesz w formularzu. Szczegóły w',
             link: 'polityce prywatności',
             accept: 'Akceptuję',
             decline: 'Odrzucam',
         },
         en: {
             label: 'Cookies',
-            text: 'With your consent I use cookies for analytics – to see how you use the site and what I can improve. I never see or store what you type in the form. Details in the',
+            text: 'With your consent I use cookies for analytics – to see how you use the site and what I can improve. Analytics never record what you type in the form. Details in the',
             link: 'privacy policy',
             accept: 'Accept',
             decline: 'Decline',
