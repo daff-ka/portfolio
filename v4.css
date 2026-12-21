@@ -28,7 +28,7 @@
 /* nagłówek sekcji 1 — jedno zdanie:
    26–52 px, odmiana 300, interlinia 1.08, rozstrzelenie -0.03em, do 19 znaków w linii */
 .font-geist .hero__heading {
-    max-width: 21ch;     /* hasło PL w 2 liniach na komputerze */
+    max-width: 19ch;
     margin-top: 14px;
     font-size: clamp(26px, 3.3vw, 52px);
     font-weight: 300;
