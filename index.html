@@ -138,10 +138,10 @@
             <p class="chapter__label" id="work-label"><span class="chapter__num">03</span><span class="chapter__rule" aria-hidden="true"></span><span data-i18n="v4.work.label">Projekty</span></p>
             <div class="work-window">
             <ol class="work-list">
-                <li><a class="work-row is-active" href="https://daff-ka.github.io/heuristika/" target="_blank" rel="noopener" data-github="https://github.com/daff-ka/heuristika"><span class="work-row__name">Heuristika</span><span class="work-row__meta" data-i18n="v4.work.m1">Biblioteka wiedzy · UX, UI, kod</span><span class="work-row__go" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8"/></svg></span></a></li>
+                <li><a class="work-row is-active" href="https://daff-ka.github.io/heuristika/" target="_blank" rel="noopener" data-github="https://github.com/daff-ka/heuristika"><span class="work-row__name">Heuristika</span><span class="work-row__meta" data-i18n="v4.work.m1">Biblioteka wiedzy · UX, UI, wdrożenie</span><span class="work-row__go" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8"/></svg></span></a></li>
                 <li><a class="work-row" href="#brandshelter"><span class="work-row__name">BrandShelter</span><span class="work-row__meta" data-i18n="v4.work.m2">Platforma do zarządzania domenami · UI/UX</span><span class="work-row__go" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8"/></svg></span></a></li>
-                <li><a class="work-row" href="https://daff-ka.github.io/kortownia/" target="_blank" rel="noopener" data-github="https://github.com/daff-ka/kortownia"><span class="work-row__name">Kortownia</span><span class="work-row__meta" data-i18n="v4.work.m3">Strona szkoły tenisa · UI, kod</span><span class="work-row__go" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8"/></svg></span></a></li>
-                <li><a class="work-row" href="https://daff-ka.github.io/keygen.fm/" target="_blank" rel="noopener" data-github="https://github.com/daff-ka/keygen.fm"><span class="work-row__name">Keygen FM</span><span class="work-row__meta" data-i18n="v4.work.m4">Aplikacja webowa · UI, kod</span><span class="work-row__go" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8"/></svg></span></a></li>
+                <li><a class="work-row" href="https://daff-ka.github.io/kortownia/" target="_blank" rel="noopener" data-github="https://github.com/daff-ka/kortownia"><span class="work-row__name">Kortownia</span><span class="work-row__meta" data-i18n="v4.work.m3">Strona szkoły tenisa · UI, wdrożenie</span><span class="work-row__go" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8"/></svg></span></a></li>
+                <li><a class="work-row" href="https://daff-ka.github.io/keygen.fm/" target="_blank" rel="noopener" data-github="https://github.com/daff-ka/keygen.fm"><span class="work-row__name">Keygen FM</span><span class="work-row__meta" data-i18n="v4.work.m4">Aplikacja webowa · UI, wdrożenie</span><span class="work-row__go" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8"/></svg></span></a></li>
             </ol>
             </div>
             <p class="work-partners"><span data-i18n="v4.work.partners">Współpracowałem też z</span> <span class="work-partners__names">ABB · Codewise · Parking Crew · Voluum · Team Internet · Reseller · Admind · OnlyDomains</span></p>
@@ -375,11 +375,12 @@
                 rows.forEach((r, i) => r.classList.toggle('is-active', i === idx));
                 document.dispatchEvent(new CustomEvent('workactive', { detail: idx }));
             };
-            const isStrip = () => workList.scrollWidth > workList.clientWidth + 2; // telefon: poziomy pasek kart
+            // telefon: poziomy pasek kart. Nie po scrollWidth – na komputerze przesunięta strzałka aktywnego wiersza
+            // też go zwiększa, przez co lista udawała pasek kart
+            const isStrip = () => getComputedStyle(workList).overflowX !== 'visible';
             rows.forEach((r, i) => {
                 // tylko prawdziwa mysz i klawiatura – stuknięcie palcem udaje najechanie i fokus, co aktywowało kartę
                 // jeszcze przed kliknięciem, więc karta przy krawędzi od razu otwierała link zamiast przyjechać
-                r.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') setActive(i); });
                 r.addEventListener('focus', () => { if (r.matches(':focus-visible')) setActive(i); });
                 // pasek kart: stuknięcie w kartę, która nie jest wybrana, przewija ją na miejsce; wybrana otwiera projekt
                 r.addEventListener('click', (e) => {
@@ -391,23 +392,37 @@
                     setActive(i);
                 });
             });
-            let swipeRaf = 0;
-            workList.addEventListener('scroll', () => {
-                if (swipeRaf) return;
-                swipeRaf = requestAnimationFrame(() => {
-                    swipeRaf = 0;
-                    const mid = workList.scrollLeft + workList.clientWidth / 2;
-                    let best = 0, bestD = Infinity;
-                    rows.forEach((r, i) => {
-                        const li = r.parentElement;
-                        const d = Math.abs(li.offsetLeft + li.offsetWidth / 2 - mid);
-                        if (d < bestD) { bestD = d; best = i; }
-                    });
-                    // ostatnia karta nie dojeżdża do środka – przy końcu paska wybierz ostatnią
-                    if (workList.scrollLeft + workList.clientWidth >= workList.scrollWidth - 4) best = rows.length - 1;
-                    setActive(best);
+            // komputer: aktywny projekt = wiersz pod kursorem. Na ruchu myszy, a nie tylko na wejściu w wiersz:
+            // sekcja przyjmuje wskaźnik dopiero, gdy jest widoczna, więc kursor, który już stał nad wierszem,
+            // nie dostawał "wejścia" i projekt się nie przełączał
+            const hoverRow = (e) => {
+                if (e.pointerType !== 'mouse' || isStrip()) return;
+                const r = e.target.closest && e.target.closest('.work-row');
+                if (r) setActive(rows.indexOf(r));
+            };
+            workList.addEventListener('pointermove', hoverRow, { passive: true });
+            workList.addEventListener('pointerover', hoverRow, { passive: true });
+            // telefon: wybrana karta = ta, która stoi (albo najbliżej stanie) przy lewej krawędzi paska –
+            // tak samo, jak przyciąga przewijanie (scroll-snap: start). Wcześniej liczony był środek,
+            // przez co przy krótkim przesunięciu wybór "nie łapał" albo przeskakiwał na złą kartę.
+            const nearest = () => {
+                const pad = parseFloat(getComputedStyle(workList).paddingLeft) || 0;
+                if (workList.scrollLeft + workList.clientWidth >= workList.scrollWidth - 4) return rows.length - 1;
+                let best = 0, bestD = Infinity;
+                rows.forEach((r, i) => {
+                    const d = Math.abs(r.parentElement.offsetLeft - pad - workList.scrollLeft);
+                    if (d < bestD) { bestD = d; best = i; }
                 });
+                return best;
+            };
+            let swipeRaf = 0, settle = 0;
+            workList.addEventListener('scroll', () => {
+                clearTimeout(settle);
+                settle = setTimeout(() => setActive(nearest()), 140); // zapas, gdy brak zdarzenia scrollend (Safari)
+                if (swipeRaf) return;
+                swipeRaf = requestAnimationFrame(() => { swipeRaf = 0; setActive(nearest()); });
             }, { passive: true });
+            workList.addEventListener('scrollend', () => setActive(nearest()), { passive: true });
             addEventListener('resize', () => { layoutRail(); fillRail(); });
             layoutRail();
             addEventListener('scroll', update, { passive: true });
@@ -416,7 +431,7 @@
         }
     </script>
     <script src="ui.js?v=1"></script>
-    <script src="i18n.js?v=45"></script>
+    <script src="i18n.js?v=46"></script>
     <script src="sound.js?v=18" defer></script>
     <script src="loader.js?v=5" defer></script>
     <script src="consent.js?v=2" defer></script>
