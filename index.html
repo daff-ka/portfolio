@@ -319,6 +319,26 @@
             document.addEventListener('click', (e) => { if (!nav.contains(e.target)) setOpen(false); });
             addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
             links.forEach((a) => a.addEventListener('click', () => setOpen(false)));
+            // skok do sekcji: Próbnik i Kontakt zaczynają się dojazdem kamery (1,5 ekranu), a ich tekst i scena
+            // pojawiają się dopiero pod koniec. Zwykła kotwica zatrzymywała się na początku dojazdu – widać było
+            // już kryształ, a tekst był jeszcze z poprzedniej sekcji. Teraz skok kończy się tam, gdzie kamera dojeżdża.
+            const ARRIVE = { '#probnik': 0.5, '#kontakt': 0.5 };
+            const jumpY = (hash) => {
+                const el = document.querySelector(hash);
+                return el ? el.offsetTop + (ARRIVE[hash] || 0) * innerHeight : null;
+            };
+            document.addEventListener('click', (e) => {
+                const a = e.target.closest && e.target.closest('a[href^="#"]');
+                if (!a) return;
+                const hash = a.getAttribute('href');
+                if (!(hash in ARRIVE)) return;
+                const y = jumpY(hash);
+                if (y === null) return;
+                e.preventDefault();
+                scrollTo({ top: y, behavior: 'instant' });
+                history.replaceState(null, '', hash);
+            });
+            if (location.hash in ARRIVE) addEventListener('load', () => { const y = jumpY(location.hash); if (y !== null) scrollTo({ top: y, behavior: 'instant' }); });
             // szyna: kreska na każdą sekcję w miejscu jej kotwicy na torze przewijania
             const rail = document.querySelector('.rail');
             const ticks = links.map((a) => {
