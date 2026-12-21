@@ -49,7 +49,23 @@
     drawer.querySelector('.drawer__close').addEventListener('click', () => open(false));
     drawer.addEventListener('click', (e) => { if (e.target === drawer) open(false); });
     addEventListener('keydown', (e) => { if (e.key === 'Escape' && drawer.classList.contains('is-open')) open(false); });
-    form.addEventListener('submit', (e) => {
+    // Wysyłka: Web3Forms (wiadomość trafia prosto na skrzynkę, bez wychodzenia ze strony).
+    // Bez klucza – dawny sposób: gotowa wiadomość w programie pocztowym (mailto).
+    const WEB3FORMS_KEY = ''; // ZAŚLEPKA: klucz z web3forms.com (przychodzi mailem na dawidkulaga.pl@gmail.com)
+    const MAIL = 'dawidkulaga.pl@gmail.com';
+    const t = (k) => (window.I18N ? window.I18N.t(k) : k);
+    const send = form.querySelector('.drawer__send');
+    const sendLabel = send.querySelector('[data-i18n]');
+    const status = form.querySelector('.drawer__status');
+    const note = form.querySelector('.drawer__note');
+    if (WEB3FORMS_KEY && note) { note.dataset.i18n = 'v4.form.noteDirect'; note.textContent = t('v4.form.noteDirect'); }
+    const setStatus = (kind, html) => {
+        status.hidden = !kind;
+        status.className = 'drawer__status' + (kind ? ' is-' + kind : '');
+        status.innerHTML = html || '';
+    };
+    form.addEventListener('input', () => { if (!status.hidden && status.classList.contains('is-error')) setStatus(null); });
+    form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const f = new FormData(form);
         let ok = true;
@@ -60,7 +76,38 @@
         });
         if (!ok) { form.querySelector('.is-invalid input, .is-invalid textarea').focus(); return; }
         const subject = `${f.get('topic')} – ${f.get('name')}`;
-        const body = `${f.get('msg')}\n\n—\n${f.get('name')}\n${f.get('email')}`;
-        location.href = `mailto:dawidkulaga.pl@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        if (!WEB3FORMS_KEY) {
+            const body = `${f.get('msg')}\n\n–\n${f.get('name')}\n${f.get('email')}`;
+            location.href = `mailto:${MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            return;
+        }
+        if (f.get('botcheck')) return;                      // pułapka na boty (ukryte pole)
+        send.disabled = true;
+        sendLabel.textContent = t('v4.form.sending');
+        setStatus(null);
+        try {
+            const res = await fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                body: JSON.stringify({
+                    access_key: WEB3FORMS_KEY,
+                    subject: 'Portfolio: ' + subject,
+                    from_name: f.get('name'),
+                    name: f.get('name'),
+                    email: f.get('email'),
+                    topic: f.get('topic'),
+                    message: f.get('msg'),
+                }),
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.success) throw new Error(data.message || res.status);
+            form.reset();
+            setStatus('ok', t('v4.form.sent'));
+        } catch (err) {
+            setStatus('error', t('v4.form.error').replace('{mail}', `<a href="mailto:${MAIL}">${MAIL}</a>`));
+        } finally {
+            send.disabled = false;
+            sendLabel.textContent = t('v4.form.send');
+        }
     });
 })();

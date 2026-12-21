@@ -1824,6 +1824,22 @@
 }
 
 .drawer__send:hover { background: rgba(var(--line-rgb), 0.82); }
+.drawer__send:disabled { opacity: 0.6; cursor: progress; }
+
+/* pułapka na boty: pole niewidoczne dla ludzi */
+.drawer__trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+/* wynik wysyłki pod przyciskiem */
+.drawer__status {
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.45;
+}
+.drawer__status.is-ok { background: rgba(var(--line-rgb), 0.08); color: var(--paper); }
+.drawer__status.is-error { background: rgba(255, 58, 38, 0.12); color: #ff8a7a; }
+.drawer__status a { color: inherit; }
 
 @media (max-width: 720px) {
     .drawer__panel {
