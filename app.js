@@ -573,6 +573,7 @@ const PLAYGROUND_IMAGES = [
     'img/playground/08.jpg',
     { image: 'img/playground/21.jpg', video: 'img/playground/21.mp4' },
     'img/playground/17.jpg',
+    'img/playground/26.jpg',
     { image: 'img/playground/19.jpg', video: 'img/playground/19.mp4' },
     'img/playground/18.jpg',
     'img/playground/24.jpg',
