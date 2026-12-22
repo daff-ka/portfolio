@@ -560,15 +560,20 @@ const tourOnly4 = []; // obiekty sceny 4 (Próbnik)
 // Próbnik: lista obrazów z img/playground/ (np. 'img/playground/01.jpg'); puste = zaślepki
 const PLAYGROUND_IMAGES = [
     'img/playground/02.jpg',
-    'img/playground/11.jpg',
-    { image: 'img/playground/03.jpg', video: 'img/playground/03.mp4' }, // miniatura na walcu, nagranie w podglądzie
-    'img/playground/04.jpg',
+    'img/playground/14.jpg',
     'img/playground/12.jpg',
-    { image: 'img/playground/07.jpg', video: 'img/playground/07.mp4' },
-    'img/playground/08.jpg',
-    'img/playground/13.jpg',
     'img/playground/09.jpg',
+    { image: 'img/playground/20.jpg', video: 'img/playground/20.mp4' }, // miniatura na walcu, nagranie w podglądzie
+    'img/playground/16.jpg',
     'img/playground/10.jpg',
+    { image: 'img/playground/07.jpg', video: 'img/playground/07.mp4' },
+    'img/playground/15.jpg',
+    'img/playground/08.jpg',
+    { image: 'img/playground/21.jpg', video: 'img/playground/21.mp4' },
+    'img/playground/17.jpg',
+    { image: 'img/playground/19.jpg', video: 'img/playground/19.mp4' },
+    'img/playground/18.jpg',
+    { image: 'img/playground/22.jpg', video: 'img/playground/22.mp4' },
 ]; // oryginały w img/shots; kolejne prace: plik 4:5 (np. 1200×1500 jpg, nagranie 1080×1350 mp4 + miniatura) dopisać tutaj
 const tourOnly3 = []; // obiekty sceny 3 – widoczne w drugim nurkowaniu i w sekcji 3
 let stars = null;
@@ -948,13 +953,22 @@ if (V.ocean) {
             box.classList.add('is-open');
             box.setAttribute('aria-hidden', 'false');
             gallery.setHover(-1);
+            hoverIdx = -1;
+            document.documentElement.classList.remove('cursor-link');
         });
         box.querySelector('.lightbox__close').addEventListener('click', close);
         box.querySelector('.lightbox__nav--prev').addEventListener('click', () => show(open - 1));
         box.querySelector('.lightbox__nav--next').addEventListener('click', () => show(open + 1));
         box.addEventListener('click', (e) => { if (e.target === box) close(); });
+        // przy otwartym podglądzie strona pod nim stoi: przewijanie obracało walec i przesuwało kamerę
+        // (w tle widać było przeskok). Blokada zdarzeń zamiast overflow: hidden – bez znikania paska
+        // przewijania i przesunięcia układu.
+        const hold = (e) => { if (open >= 0) e.preventDefault(); };
+        addEventListener('wheel', hold, { passive: false });
+        addEventListener('touchmove', hold, { passive: false });
         addEventListener('keydown', (e) => {
             if (open < 0) return;
+            if ([' ', 'PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown'].includes(e.key) && !e.target.closest('input, textarea, button')) e.preventDefault();
             if (e.key === 'Escape') close();
             if (e.key === 'ArrowLeft') show(open - 1);
             if (e.key === 'ArrowRight') show(open + 1);
