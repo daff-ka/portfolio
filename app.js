@@ -567,7 +567,7 @@ const PLAYGROUND_IMAGES = [
     'img/playground/09.jpg',
     { image: 'img/playground/20.jpg', video: 'img/playground/20.mp4' }, // miniatura na walcu, nagranie w podglądzie
     'img/playground/16.jpg',
-    { image: 'img/playground/34.jpg', video: 'img/playground/34.mp4' },
+    'img/playground/35.jpg',
     'img/playground/10.jpg',
     'img/playground/29.jpg',
     'img/playground/23.jpg',
