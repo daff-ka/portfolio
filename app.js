@@ -575,6 +575,7 @@ const PLAYGROUND_IMAGES = [
     'img/playground/17.jpg',
     'img/playground/26.jpg',
     { image: 'img/playground/19.jpg', video: 'img/playground/19.mp4' },
+    'img/playground/27.jpg',
     'img/playground/18.jpg',
     { image: 'img/playground/22.jpg', video: 'img/playground/22.mp4' },
 ]; // oryginały w img/shots; kolejne prace: plik 4:5 (np. 1200×1500 jpg, nagranie 1080×1350 mp4 + miniatura) dopisać tutaj
