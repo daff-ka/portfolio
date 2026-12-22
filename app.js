@@ -563,6 +563,9 @@ const PLAYGROUND_IMAGES = [
     { image: 'img/playground/03.jpg', video: 'img/playground/03.mp4' }, // miniatura na walcu, nagranie w podglądzie
     'img/playground/04.jpg',
     { image: 'img/playground/07.jpg', video: 'img/playground/07.mp4' },
+    'img/playground/08.jpg',
+    'img/playground/09.jpg',
+    'img/playground/10.jpg',
 ]; // oryginały w img/shots; kolejne prace: plik 4:5 (np. 1200×1500 jpg, nagranie 1080×1350 mp4 + miniatura) dopisać tutaj
 const tourOnly3 = []; // obiekty sceny 3 – widoczne w drugim nurkowaniu i w sekcji 3
 let stars = null;
