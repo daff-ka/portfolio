@@ -813,7 +813,7 @@ if (V.ocean) {
     tourOnly3.push(isle3.group, glow3, workScreen.group);
     addOccluder(workScreen.group);
     // sekcja 4: walec z obrazów (gallery.js). ZAŚLEPKI: podać listę plików z img/playground/
-    gallery = createGallery({ images: PLAYGROUND_IMAGES, count: 24, rows: 2, radius: 9 }); // rows: 3 – wcześniejszy, gęstszy układ (do ewentualnego powrotu)
+    gallery = createGallery({ images: PLAYGROUND_IMAGES, count: 20, rows: 2, radius: 7.5 }); // 20 kafli: promień 7.5 zachowuje odstępy z układu 24 × r 9; rows: 3 – wcześniejszy, gęstszy układ (do ewentualnego powrotu)
     gallery.group.position.copy(TOUR.target4);
     if (liquidBack) gallery.keepColors();
     const glow4 = new THREE.PointLight(0xff2a1a, 50, 40, 2);
