@@ -1427,7 +1427,10 @@ function tourStep(now) {
         const spinGoal = Math.max(0, (window.scrollY - (P + H * 0.5)) / H);
         const prevSpin = labSpin;
         labSpin = reduceMotion ? spinGoal : labSpin + (spinGoal - labSpin) * (1 - Math.exp(-dt * 4));
-        labVel = dt > 0 ? (labSpin - prevSpin) / dt : 0;
+        // prędkość wygładzona: surowa pochodna skacze przy każdym kroku kółka/gładzika i przy nierównym
+        // czasie klatek, a od niej zależy wygięcie kafli – bez wygładzenia walec drżał przy przewijaniu
+        const rawVel = dt > 0.004 ? (labSpin - prevSpin) / dt : labVel;
+        labVel += (rawVel - labVel) * (1 - Math.exp(-dt * 5));
         if (tour4 > 0.0005) {
             const e4 = ease.inOutCubic(tour4);
             const T4 = TOUR.target4;
