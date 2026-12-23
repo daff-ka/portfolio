@@ -14,6 +14,10 @@ import { createWorkScreen } from './workscreen.js?v=5';
 import { createGallery } from './gallery.js?v=5';
 import { createCrystal, obsidianMaterial } from './crystal.js';
 
+// Przerwa dla przeglądarki między ciężkimi krokami budowy sceny: zamiast jednego długiego zadania
+// (słaby telefon "zamarzał" na ponad pół sekundy) kilka krótszych. Strona stoi wtedy pod loaderem.
+const yieldToMain = () => (globalThis.scheduler && scheduler.yield ? scheduler.yield() : new Promise((r) => setTimeout(r, 0)));
+
 /* ------------------------------------------------------------------ */
 /* Ustawienia                                                          */
 /* ------------------------------------------------------------------ */
@@ -606,29 +610,40 @@ let stars = null;
 /* Przygotowanie z góry: shadery wszystkich materiałów i tekstury (także obiektów ukrytych do czasu
    dopłynięcia – wyspy 2 i 3, znak, ekran z pracami). Bez tego przeglądarka robi to przy pierwszym
    pokazaniu obiektu i przy szybkim przewijaniu (także w tył) modele pojawiają się z opóźnieniem. */
-function prewarmScene() {
+async function prewarmScene() {
+    // na czas przygotowania pętla nie rysuje: ukryte obiekty są chwilowo widoczne (inaczej kompilacja
+    // by ich nie objęła), więc każda klatka rysowałaby cały świat naraz. Ekran zasłania loader.
+    prewarming = true;
     const hidden = [];
-    scene.traverse((o) => { if (!o.visible) { hidden.push(o); o.visible = true; } });
-    const done = () => { for (const o of hidden) o.visible = false; };
-    // tekstury: wysyłka do karty graficznej od razu
+    // tekstury: wysyłka do karty graficznej po kilka naraz, z przerwami (zamiast jednego długiego zadania)
     const seen = new Set();
+    const queue = [];
     scene.traverse((o) => {
         const mats = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
         for (const m of mats) {
             for (const k of ['map', 'bumpMap', 'roughnessMap', 'normalMap', 'emissiveMap', 'envMap']) {
                 const t = m[k];
-                if (t && t.isTexture && !seen.has(t)) { seen.add(t); renderer.initTexture(t); }
+                if (t && t.isTexture && !seen.has(t)) { seen.add(t); queue.push(t); }
             }
             for (const u of Object.values(m.uniforms || {})) {
                 const t = u && u.value;
-                if (t && t.isTexture && !t.isVideoTexture && !seen.has(t)) { seen.add(t); renderer.initTexture(t); }
+                if (t && t.isTexture && !t.isVideoTexture && !seen.has(t)) { seen.add(t); queue.push(t); }
             }
         }
     });
+    for (let i = 0; i < queue.length; i++) {
+        renderer.initTexture(queue[i]);
+        if (i % 3 === 2) await yieldToMain();
+    }
+    await yieldToMain();
+    scene.traverse((o) => { if (!o.visible) { hidden.push(o); o.visible = true; } });
     const jobs = [renderer.compileAsync(scene, camera), renderer.compileAsync(threadScene, camera)];
     if (front) jobs.push(front.renderer.compileAsync(front.scene, camera));
-    Promise.all(jobs).then(done, done);
+    await Promise.all(jobs).catch(() => {});
+    for (const o of hidden) o.visible = false;
+    prewarming = false;
 }
+let prewarming = false;
 
 /* Pokazuje albo ukrywa obiekt sceny. Światła w środku zostają włączone, tylko gasną do zera:
    stała liczba świateł oznacza, że shadery nie przebudowują się przy wejściu w kolejną sekcję
@@ -785,9 +800,11 @@ if (V.ocean) {
     // wyspa 1: kanciasta skała z płaskim szczytem pod laptopem, wokół odłamki
     // telefon: mniej włókien (mniej "trawy" w kadrze i lżejsza scena) – ok. 40% liczby z desktopu
     const GRASS_K = matchMedia('(max-width: 720px)').matches ? 0.4 : 1;
+    await yieldToMain();
     const isle1 = createIsland({ radius: 13, height: 11, seed: 3, top: 0x2a2420, side: 0x0d0b0a, debris: 110, stone: 0x5a524a, grassClear: 6.5, grass: Math.round(16000 * GRASS_K), grassHeight: 1.35, crystals: 0 }); // sekcja 1: gęściej i wyżej
     isle1.group.position.set(V.laptop.x, 0, V.laptop.z);
     // wyspa 2: niżej, w głębi, porośnięta trawą; znak unosi się nad nią
+    await yieldToMain();
     const isle2 = createIsland({ radius: 9, height: 8, seed: 7, top: 0x2a2420, side: 0x0d0b0a, grassClear: 2.6, debris: 110, stone: 0x5a524a, grass: Math.round(8000 * GRASS_K), crystals: 0 }); // te same ustawienia co wyspa 1
     isle2.group.position.set(TOUR.target.x, TOUR.target.y - 5.2, TOUR.target.z);
     // czerwona poświata nad wyspą 1 (laser); przy wyspie 2 światło daje znak (sygnet.js)
@@ -810,6 +827,7 @@ if (V.ocean) {
     tourOnly.push(isle2.group, sygnet.group);
     // sekcja 3: osobna wyspa z ramą z pracami (workscreen.js) – kolejne miejsce w głębi
     const T3 = TOUR.target3;
+    await yieldToMain();
     const isle3 = createIsland({ radius: 10, height: 9, seed: 11, top: 0x2a2420, side: 0x0d0b0a, grassClear: 3, debris: 110, stone: 0x5a524a, grass: Math.round(8000 * GRASS_K), crystals: 0, accent: true });
     // kolory projektów na wyspie (końcówki włókien, zarodniki, poświata) – w kolejności listy
     // ZAŚLEPKI: BrandShelter i Keygen FM – podać właściwe kolory marek
@@ -838,6 +856,7 @@ if (V.ocean) {
     tourOnly3.push(isle3.group, glow3, workScreen.group);
     addOccluder(workScreen.group);
     // sekcja 4: walec z obrazów (gallery.js). ZAŚLEPKI: podać listę plików z img/playground/
+    await yieldToMain();
     gallery = createGallery({ images: PLAYGROUND_IMAGES, count: 24, rows: 2, radius: 9 }); // rows: 3 – wcześniejszy, gęstszy układ (do ewentualnego powrotu)
     gallery.group.position.copy(TOUR.target4);
     if (liquidBack) gallery.keepColors();
@@ -847,6 +866,7 @@ if (V.ocean) {
     rig.add(gallery.group, glow4);
     tourOnly4.push(gallery.group, glow4);
     // sekcja 5: kryształ (crystal.js) i owinięta wokół niego osobna nić lasera, obracana razem z nim
+    await yieldToMain();
     crystal = createCrystal({ envMap: scene.environment, renderer });
     crystal.group.position.copy(TOUR.target5);
     rig.add(crystal.group);
@@ -1740,7 +1760,7 @@ let visible = true;
 let rafId = null;
 
 function frame() {
-    if (sceneFrozen) { rafId = visible ? requestAnimationFrame(frame) : null; lastFrame = performance.now(); return; }
+    if (sceneFrozen || prewarming) { rafId = visible ? requestAnimationFrame(frame) : null; lastFrame = performance.now(); return; }
     // pierwsza klatka narysowana — pokaż scenę (podłoże, światło), zanim wczyta się laptop
     if (hero.dataset.state === 'loading') hero.dataset.state = 'scene';
     update(performance.now()); // ta sama baza czasu co introStart
@@ -1814,9 +1834,9 @@ window.addEventListener('resize', layout);
 layout();
 
 loadLaptop()
-    .then(() => {
+    .then(async () => {
+        if (V.ocean) await prewarmScene(); // loader kończy dopiero po przygotowaniu sceny
         hero.dataset.state = 'ready';
-        if (V.ocean) prewarmScene();
         // z loaderem: wejście (laser, klapa laptopa) startuje dopiero, gdy użytkownik wejdzie na stronę
         if (document.documentElement.classList.contains('is-loading')) {
             document.addEventListener('siteenter', () => { introStart = performance.now(); }, { once: true });
