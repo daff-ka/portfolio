@@ -554,6 +554,9 @@ const islands = [];
 const tourOnly = []; // obiekty widoczne tylko w drodze do sekcji 2 i w niej
 let workScreen = null;
 let gallery = null;
+// otwarty podgląd z Próbnika: scena pod rozmytym tłem stoi (backdrop-filter na animowanym WebGL
+// potrafił migać, a rozmytego tła i tak nie widać w ruchu)
+let sceneFrozen = false;
 // obrazy Próbnika wczytujemy dopiero, gdy czytelnik zbliża się do sekcji z pracami –
 // start strony nie czeka na ~2 MB grafik
 let galleryWanted = false;
@@ -948,12 +951,29 @@ if (V.ocean) {
                     document.documentElement.classList.toggle('cursor-link', i >= 0);
             }
         }, { passive: true });
+        let seq = 0, freezeTimer = 0;
+        // zwraca obietnicę: obraz jest już zdekodowany, więc podmiana nie pokazuje pustej ramki
+        // ani przez chwilę poprzedniej pracy
         const show = (i) => {
             open = (i + gallery.count) % gallery.count;
             const isVid = gallery.isVideo(open);
-            img.hidden = isVid;
-            vid.hidden = !isVid;
-            if (isVid) {
+            const token = ++seq;
+            count.textContent = String(open + 1).padStart(2, '0') + ' / ' + String(gallery.count).padStart(2, '0');
+            if (!isVid) {
+                vid.pause();
+                const url = gallery.imageUrl(open);
+                const pre = new Image();
+                pre.src = url;
+                return pre.decode().catch(() => {}).then(() => {
+                    if (token !== seq) return;
+                    img.src = url;
+                    img.hidden = false;
+                    vid.hidden = true;
+                });
+            }
+            img.hidden = true;
+            vid.hidden = false;
+            {
                 const url = gallery.videoUrl(open);
                 if (vid.dataset.src !== url) {
                     vid.dataset.src = url;
@@ -961,20 +981,26 @@ if (V.ocean) {
                     vid.src = url;
                 }
                 vid.play().catch(() => {});
-            } else {
-                vid.pause();
-                img.src = gallery.imageUrl(open);
             }
-            count.textContent = String(open + 1).padStart(2, '0') + ' / ' + String(gallery.count).padStart(2, '0');
+            return Promise.resolve();
         };
-        const close = () => { vid.pause(); open = -1; box.classList.remove('is-open'); box.setAttribute('aria-hidden', 'true'); };
+        const close = () => {
+            vid.pause(); open = -1; seq++;
+            clearTimeout(freezeTimer); sceneFrozen = false;
+            box.classList.remove('is-open'); box.setAttribute('aria-hidden', 'true');
+        };
         addEventListener('click', (e) => {
             if (open >= 0 || e.target.closest('a, button')) return;
             const i = pick(e.clientX, e.clientY);
             if (i < 0) return;
-            show(i);
-            box.classList.add('is-open');
-            box.setAttribute('aria-hidden', 'false');
+            show(i).then(() => {
+                if (open < 0) return; // zamknięty, zanim obraz się wczytał
+                box.classList.add('is-open');
+                box.setAttribute('aria-hidden', 'false');
+                // scena staje po wejściu podglądu (450 ms – czas przejścia tła)
+                clearTimeout(freezeTimer);
+                freezeTimer = setTimeout(() => { if (open >= 0) sceneFrozen = true; }, 500);
+            });
             gallery.setHover(-1);
             hoverIdx = -1;
             document.documentElement.classList.remove('cursor-link');
@@ -983,6 +1009,17 @@ if (V.ocean) {
         box.querySelector('.lightbox__nav--prev').addEventListener('click', () => show(open - 1));
         box.querySelector('.lightbox__nav--next').addEventListener('click', () => show(open + 1));
         box.addEventListener('click', (e) => { if (e.target === box) close(); });
+        // telefon: przesunięcie palcem w bok przełącza prace (strzałki zostają)
+        let tx = 0, ty = 0, tt = 0;
+        box.addEventListener('touchstart', (e) => {
+            const t = e.changedTouches[0]; tx = t.clientX; ty = t.clientY; tt = performance.now();
+        }, { passive: true });
+        box.addEventListener('touchend', (e) => {
+            if (open < 0) return;
+            const t = e.changedTouches[0], dx = t.clientX - tx, dy = t.clientY - ty;
+            if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.2 || performance.now() - tt > 800) return;
+            show(open + (dx < 0 ? 1 : -1));
+        }, { passive: true });
         // przy otwartym podglądzie strona pod nim stoi: przewijanie obracało walec i przesuwało kamerę
         // (w tle widać było przeskok). Blokada zdarzeń zamiast overflow: hidden – bez znikania paska
         // przewijania i przesunięcia układu.
@@ -1703,6 +1740,7 @@ let visible = true;
 let rafId = null;
 
 function frame() {
+    if (sceneFrozen) { rafId = visible ? requestAnimationFrame(frame) : null; lastFrame = performance.now(); return; }
     // pierwsza klatka narysowana — pokaż scenę (podłoże, światło), zanim wczyta się laptop
     if (hero.dataset.state === 'loading') hero.dataset.state = 'scene';
     update(performance.now()); // ta sama baza czasu co introStart
