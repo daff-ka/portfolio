@@ -1,3 +1,9 @@
 .DS_Store
 # oryginał utworu z Artlist – licencja nie pozwala udostępniać surowego pliku
 audio/source/
+
+# stare wersje strony (v1–v3) i ich zaślepkowe logotypy – tylko lokalnie
+v1.html
+v2.html
+v3.html
+img/clients/
