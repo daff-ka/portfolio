@@ -94,7 +94,22 @@ export function createGallery({ images = [], count = 24, rows = 3, radius = 9, t
     const tiles = [];
     const loader = new THREE.TextureLoader();
     const bitmapLoader = typeof createImageBitmap === 'function' ? new THREE.ImageBitmapLoader() : null;
-    if (bitmapLoader) bitmapLoader.setOptions({ imageOrientation: 'flipY' });
+    // telefon: kafle w połowie rozdzielczości (600×750) – 4× mniej pamięci; pełne 1200×1500 ×24
+    // (z mipmapami ~230 MB na karcie) potrafiło przy szybkim przewijaniu zamknąć kartę w Safari na iOS
+    const SMALL = matchMedia('(pointer: coarse), (max-width: 720px)').matches;
+    if (bitmapLoader) bitmapLoader.setOptions(SMALL
+        ? { imageOrientation: 'flipY', resizeWidth: 600, resizeHeight: 750, resizeQuality: 'high' }
+        : { imageOrientation: 'flipY' });
+    // dekodowanie najwyżej dwóch obrazów naraz (wcześniej 24 jednocześnie = skok pamięci)
+    const decodes = [];
+    let decoding = 0;
+    const nextDecode = () => {
+        while (decoding < 2 && decodes.length) {
+            decoding++;
+            decodes.shift()(() => { decoding--; nextDecode(); });
+        }
+    };
+    const queueDecode = (job) => { decodes.push(job); nextDecode(); };
     // kolejka wysyłek do karty graficznej: jedna na wolną chwilę (requestIdleCallback),
     // najpóźniej po 2 s czekania; bez tej funkcji (Safari) co 60 ms
     const uploads = [];
@@ -179,12 +194,15 @@ export function createGallery({ images = [], count = 24, rows = 3, radius = 9, t
                     };
                     if (bitmapLoader) {
                         // dekodowanie poza głównym wątkiem; obraz odwrócony już przy dekodowaniu (flipY)
-                        bitmapLoader.load(tile.src, (bmp) => {
+                        queueDecode((done) => bitmapLoader.load(tile.src, (bmp) => {
                             const t = new THREE.Texture(bmp);
                             t.flipY = false;
                             t.needsUpdate = true;
+                            // po wysłaniu na kartę zdekodowany obraz nie jest już potrzebny – zwolnij pamięć
+                            t.onUpdate = () => { if (bmp.close) bmp.close(); };
                             apply(t);
-                        }, undefined, () => loader.load(tile.src, apply));
+                            done();
+                        }, undefined, () => { loader.load(tile.src, apply); done(); }));
                     } else {
                         loader.load(tile.src, apply);
                     }

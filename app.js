@@ -10,7 +10,7 @@ import { createOcean } from './ocean.js';
 import { createSygnet } from './sygnet.js?v=2';
 import { createIsland } from './terrain.js?v=6';
 import { createWorkScreen } from './workscreen.js?v=5';
-import { createGallery } from './gallery.js?v=7';
+import { createGallery } from './gallery.js?v=8';
 import { createCrystal, obsidianMaterial } from './crystal.js';
 
 // Przerwa dla przeglądarki między ciężkimi krokami budowy sceny: zamiast jednego długiego zadania

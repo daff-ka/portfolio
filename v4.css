@@ -1820,10 +1820,11 @@
     background: var(--paper);
     color: var(--stone);
     font: 450 14px/1 var(--font-text);
-    transition: background 250ms var(--ease-out);
+    transition: background 250ms var(--ease-out), transform 150ms var(--ease-out);
 }
 
 .drawer__send:hover { background: rgba(var(--line-rgb), 0.82); }
+.drawer__send:active { transform: scale(0.98); }
 .drawer__send[aria-disabled="true"] { opacity: 0.6; cursor: progress; }
 
 /* stan po wysłaniu: pola znikają, zostaje nagłówek szuflady i potwierdzenie */
@@ -2121,8 +2122,10 @@
     font-weight: 450;
     color: var(--paper);
     cursor: pointer;
-    transition: background 250ms var(--ease-out), box-shadow 250ms var(--ease-out);
+    transition: background 250ms var(--ease-out), box-shadow 250ms var(--ease-out), transform 150ms var(--ease-out);
 }
+
+.consent__btn:active { transform: scale(0.96); }
 
 .consent__btn:hover,
 .consent__btn:focus-visible {
@@ -2136,10 +2139,15 @@
     color: #0c0a0a;
 }
 
-.consent__btn--main:hover,
-.consent__btn--main:focus-visible {
-    background: #fff;
+/* główny przycisk jak "Wyślij wiadomość" w formularzu: przy najechaniu lekko przygasa */
+.consent__btn--main:hover {
+    background: rgba(var(--line-rgb), 0.82);
     box-shadow: none;
+}
+
+.consent__btn--main:focus-visible {
+    outline: 2px solid var(--paper);
+    outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2204,6 +2212,10 @@ html.is-loading.font-geist .hero__statement {
 .loader.is-leaving .loader__inner {
     transform: scale(1.04);
 }
+
+/* napis czeka na Archivo (z polskim "Ł"), żeby nie przeskakiwał z fontu zapasowego;
+   klasę fonts-ok dodaje skrypt w <head> po wczytaniu fontu albo najpóźniej po 1,5 s */
+html:not(.fonts-ok) .loader__name { visibility: hidden; }
 
 .loader__name {
     --p: 0%;

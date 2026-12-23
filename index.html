@@ -21,7 +21,9 @@
 
     <link rel="preload" href="fonts/archivo-normal-100-900-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/geist-normal-100-900-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="fonts.css?v=1">
+    <link rel="preload" href="fonts/archivo-normal-100-900-pl.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/geist-normal-100-900-pl.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="fonts.css?v=2">
 
     <!-- motyw ustawiany przed wyświetleniem (bez mignięcia): zapisany wybór albo ustawienie systemu -->
     <script>
@@ -33,12 +35,16 @@
             document.documentElement.dataset.theme = t;
             document.documentElement.classList.add('font-geist');
             document.documentElement.classList.add('is-loading'); // loader (loader.js) zdejmuje po wejściu
+            // napis w loaderze pokazuje się dopiero z gotowym fontem (bez przeskoku L → Ł)
+            var root = document.documentElement, ok = function () { root.classList.add('fonts-ok'); };
+            setTimeout(ok, 1500);
+            if (document.fonts) document.fonts.ready.then(ok, ok); else ok();
             // animacje wejścia tylko z działającym JS i gdy użytkownik nie ogranicza ruchu
             if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
         })();
     </script>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="v4.css?v=104">
+    <link rel="stylesheet" href="v4.css?v=106">
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
@@ -519,7 +525,7 @@
     <script src="sound.js?v=18" defer></script>
     <script src="loader.js?v=5" defer></script>
     <script src="consent.js?v=3" defer></script>
-    <script type="module" src="app.js?v=v4-187"></script>
+    <script type="module" src="app.js?v=v4-188"></script>
 </body>
 
 </html>
