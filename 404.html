@@ -5,79 +5,123 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nie ma takiej strony – Dawid Kułaga</title>
     <meta name="robots" content="noindex">
+    <!-- GitHub Pages pokazuje 404 pod dowolnym błędnym adresem: wszystkie ścieżki liczone od /portfolio/ -->
+    <base href="./">
     <!-- 404 tymczasowa (do porządnego zaprojektowania później), w stylu portfolio: tło z gwiazdami,
          pasek jak na stronie, na środku duże "404" owinięte laserem jak kryształ w sekcji kontaktu.
-         GitHub Pages pokazuje ją pod dowolnym błędnym adresem, więc ścieżki są bezwzględne (/portfolio/…). -->
-    <link rel="preload" href="/portfolio/fonts/archivo-normal-100-900-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/portfolio/fonts/geist-normal-100-900-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/portfolio/fonts.css?v=1">
-    <link rel="icon" href="/portfolio/img/favicon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/portfolio/img/apple-touch-icon.png">
+         Pasek, formularz, kursor i spis sekcji – te same co na reszcie strony. -->
+    <link rel="preload" href="fonts/archivo-normal-100-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/geist-normal-100-900-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="fonts.css?v=1">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
     <meta name="theme-color" content="#000000">
     <script>
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
         document.documentElement.dataset.theme = 'dark';
     </script>
-    <link rel="stylesheet" href="/portfolio/style.css">
-    <link rel="stylesheet" href="/portfolio/v4.css?v=104">
-    <link rel="stylesheet" href="/portfolio/polityka.css?v=2">
+    <!-- integrity: sumy kontrolne bibliotek z CDN (wersja przypięta) – podmieniony plik nie zostanie wykonany.
+         Przy zmianie wersji Three.js albo nowym module z three/addons trzeba dopisać / przeliczyć sumę. -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        },
+        "integrity": {
+            "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js": "sha384-IDC7sAMAIMB/TZ6dgKKPPAKZ2bXXXP8+FBMBC8cU319eBhKITx+PaalhfDkDNH28",
+            "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js": "sha384-Lq1Wl94so5JCKGDvezrdVMJhdeKQkwb8iwRo59QrPPd61CnrCJZLxYmFlQ8ZuOKR",
+            "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/DRACOLoader.js": "sha384-JXQZO/R0iwDZEGdxk3JbWoAzs35LfUvP7bmWw71AII5McToVZHJhsRVwOzYs54th",
+            "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js": "sha384-9ItPPH2vgKbkvgrqTKq7ptGYe+WuAnqlZtlqleJW4/CJjnM5R7C+efD6iS7ADPJ9",
+            "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/geometries/RoundedBoxGeometry.js": "sha384-S52/WAm3DaIIFna675h5dmavqea/akLlPFtPdnzgWWhnz+/nMqR6PPsSXPOd8Gpw",
+            "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/utils/BufferGeometryUtils.js": "sha384-wOjwauvHlJO7K6APr7FmMGH2nupQa3Ndzas9bJZhsAMOK055efJud8ns4aYmASKv",
+            "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/geometries/ConvexGeometry.js": "sha384-Rwoj++oZgOyhvvuNKOoJ3/S4dIyavin3+mqC9TqersxwIuSr3qnooQ0oHwhci8RN",
+            "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/modifiers/TessellateModifier.js": "sha384-5V3HBa/t8nqpFVW6Y2LRWnyllPMvtphig1/F+M1bIbhvJ4tT4bzw11+c9O1AYgsT",
+            "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/math/ConvexHull.js": "sha384-XgyJyta94KWI7lZhmHx5tVSnRPNxypE/N3sLoba4Rf0lsIu+G8r0T48ohgz3zm+x"
+        }
+    }
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="v4.css?v=104">
+    <link rel="stylesheet" href="polityka.css?v=2">
     <style>
         html, body { height: 100%; }
         body { overflow: hidden; }
 
-        /* laser: dwie warstwy – część spirali za cyframi i część przed nimi */
-        .nf-coil {
+        /* płótno sceny pod całą stroną (pasek, spis, tekst i formularz nad nim) */
+        .nf-stage {
             position: fixed;
             inset: 0;
+            z-index: 0;
             width: 100%;
             height: 100%;
-            pointer-events: none;
-            filter: drop-shadow(0 0 4px rgba(255, 58, 38, 0.9)) drop-shadow(0 0 16px rgba(255, 58, 38, 0.55));
+            display: block;
         }
-        .nf-coil--back { z-index: 1; }
-        .nf-coil--front { z-index: 3; }
+        .space-veil { z-index: 1; }
+        .nf { z-index: 2; }
+        /* gdy scena działa, cyfry rysuje WebGL (laser chowa się za nimi); nagłówek zostaje dla
+           czytników ekranu i jako miarka położenia – tylko niewidoczny */
+        .nf-3d .nf__num { background: none; color: transparent; }
 
-        .nf {
-            position: fixed;
-            inset: 0;
-            z-index: 2;
-            display: grid;
-            place-items: center;
-            align-content: center;
-            gap: 0;
-            padding: 120px var(--gutter) 40px;
-            text-align: center;
-        }
+        /* logo jak na stronie głównej: Archivo (polityka.css daje stronie Geist) */
+        .hero__brand-name { font-family: 'Archivo', system-ui, sans-serif; }
+
+        /* układ jak pierwszy ekran strony głównej: scena (tu "404" z laserem) w środku,
+           tekst w lewym dolnym rogu */
+        .nf { position: relative; z-index: 2; }
         .nf__num {
+            position: fixed;
+            left: 50%;
+            top: 46%;
+            transform: translate(-50%, -50%);
             margin: 0;
             font-family: 'Archivo', sans-serif;
             font-weight: 900;
             font-stretch: 125%;
-            font-size: clamp(120px, 26vw, 340px);
+            font-size: clamp(110px, 21vw, 300px);
             line-height: 0.85;
             letter-spacing: -0.02em;
-            /* cyfry jak bryła: jasny środek, lekko przygaszone brzegi */
+            white-space: nowrap;
+            pointer-events: none;
+            /* bez WebGL: cyfry jako tekst, jasna góra, przygaszony dół */
             background: linear-gradient(180deg, #f2f0ec 0%, #f2f0ec 55%, #b9b5ae 100%);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
         }
-        .nf__lang { display: none; }
+        .nf__lang {
+            display: none;
+            position: fixed;
+            left: var(--gutter);
+            right: var(--gutter);
+            bottom: var(--gutter);
+            font-family: var(--font-text);
+        }
         html[lang="pl"] .nf__lang[lang="pl"],
-        html[lang="en"] .nf__lang[lang="en"] { display: grid; justify-items: center; }
-        .nf__lang { margin-top: clamp(64px, 11vh, 120px); }
-        .nf .chapter__label { justify-content: center; }
+        html[lang="en"] .nf__lang[lang="en"] { display: block; }
         .nf .chapter__num { color: var(--red); }
-        .nf .chapter__line { margin-top: 14px; max-width: 40ch; }
+        /* zdanie jak nagłówek pierwszego ekranu: 26–52 px, odmiana 300 */
+        .nf__title {
+            max-width: 19ch;
+            margin: 14px 0 0;
+            font-size: clamp(26px, 3.3vw, 52px);
+            font-weight: 300;
+            letter-spacing: -0.03em;
+            line-height: 1.08;
+        }
         .nf__cta { margin: 28px 0 0; }
 
-        /* telefon: style strony chowają przycisk z paska – tu ma zostać */
         @media (max-width: 720px) {
+            /* telefon: tekst pod paskiem, "404" pod tekstem (jak laptop na stronie głównej) */
+            .nf__lang { top: calc(var(--top-gap) + 46px + 32px); bottom: auto; }
+            .nf__title { font-size: 28px; }
+            .nf__num { top: 62%; font-size: 30vw; }
+            /* style strony chowają przycisk z paska – tu ma zostać */
             .font-geist .nf__cta .hero__talk { display: inline-flex; height: 44px; padding: 0 18px; font-size: 15px; }
         }
 
         /* wejście: cyfry i tekst z lekkiego uniesienia, laser się rozjaśnia */
-        .motion .nf__num,
+        .motion .nf__num { opacity: 0; transition: opacity 1s var(--ease-out); }
         .motion .nf__lang > * {
             opacity: 0;
             transform: translateY(12px);
@@ -86,39 +130,95 @@
         .motion .nf__lang > :nth-child(1) { transition-delay: 250ms; }
         .motion .nf__lang > :nth-child(2) { transition-delay: 350ms; }
         .motion .nf__lang > :nth-child(3) { transition-delay: 450ms; }
-        .motion.is-in .nf__num,
+        .motion.is-in .nf__num { opacity: 1; }
         .motion.is-in .nf__lang > * { opacity: 1; transform: none; }
-        .motion .nf-coil { opacity: 0; transition: opacity 1.4s var(--ease-out) 200ms; }
-        .motion.is-in .nf-coil { opacity: 1; }
     </style>
 </head>
 <body>
-    <canvas class="space" aria-hidden="true"></canvas>
+    <!-- scena 3D: tło, gwiazdy, "404" i laser ze strony głównej (thread.js) -->
+    <canvas class="nf-stage" aria-hidden="true"></canvas>
     <div class="space-veil" aria-hidden="true"></div>
-    <canvas class="nf-coil nf-coil--back" aria-hidden="true"></canvas>
-    <canvas class="nf-coil nf-coil--front" aria-hidden="true"></canvas>
 
+    <!-- pasek jak w portfolio: logo, PL / EN, dźwięk, "Napisz do mnie" (formularz w szufladzie) -->
     <div class="hero__bar legal-bar">
-        <a class="hero__brand" href="/portfolio/" aria-label="Dawid Kułaga – strona główna" data-i18n-attr="aria-label:nav.home">
-            <img class="hero__avatar" src="/portfolio/img/avatar.jpg?v=10" alt="" width="52" height="52" decoding="async">
-            <span class="hero__brand-name" aria-hidden="true">Dawid<br>Kułaga</span>
-        </a>
-        <div class="hero__bar-right">
+            <a class="hero__brand" href="index.html" aria-label="Dawid Kułaga – strona główna" data-i18n-attr="aria-label:nav.home">
+                <img class="hero__avatar" src="img/avatar.jpg?v=10" alt="" width="52" height="52" decoding="async">
+                <span class="hero__brand-name" aria-hidden="true">Dawid<br>Kułaga</span>
+            </a>
+            <div class="hero__bar-right">
+            <!-- PL / EN: cichy tekst obok CTA – nie konkuruje z przyciskiem -->
             <div class="lang-toggle lang-quiet" role="group" aria-label="Język strony" data-i18n-attr="aria-label:lang.label">
                 <button type="button" data-lang="pl" lang="pl" aria-pressed="true">PL</button>
                 <span aria-hidden="true">/</span>
                 <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
             </div>
-        </div>
+            <!-- dźwięk (sound.js): kreski falują, gdy gra; płaska linia, gdy wyciszone -->
+            <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Włącz dźwięk">
+                <span class="sound-toggle__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                <span class="sound-toggle__tip" aria-hidden="true">Włącz dźwięk</span>
+            </button>
+            <a class="hero__talk" href="#kontakt">
+                <span data-i18n="cta">Napisz do mnie</span>
+                <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5" /></svg>
+            </a>
+            </div>
     </div>
 
+    <div class="cursor" aria-hidden="true"><span class="cursor__ring"></span><span class="cursor__dot"></span></div>
+
+    <div class="drawer" aria-hidden="true">
+        <form class="drawer__panel" data-clarity-mask="true" role="dialog" aria-modal="true" aria-labelledby="drawer-title" novalidate>
+            <div class="drawer__head">
+                <h2 id="drawer-title" data-i18n="v4.form.title">Napisz do mnie</h2>
+                <button class="drawer__close" type="button" data-i18n-attr="aria-label:v4.form.close" aria-label="Zamknij formularz">×</button>
+            </div>
+            <div class="drawer__done" tabindex="-1" aria-labelledby="drawer-done-title" hidden>
+                <span class="drawer__done-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+                <h3 class="drawer__done-title" id="drawer-done-title" data-i18n="v4.form.doneTitle">Wiadomość wysłana</h3>
+                <p class="drawer__done-text"></p>
+                <div class="drawer__done-actions">
+                    <button type="button" class="drawer__send" data-done="close"><span data-i18n="v4.form.doneClose">Zamknij</span></button>
+                    <button type="button" class="drawer__again" data-done="again" data-i18n="v4.form.doneAgain">Napisz kolejną wiadomość</button>
+                </div>
+            </div>
+            <p class="drawer__lead" data-i18n="v4.form.lead">Opowiedz krótko o projekcie – odpiszę w ciągu 1–2&nbsp;dni.</p>
+            <fieldset class="drawer__topics">
+                <legend data-i18n="v4.form.topic">Czego dotyczy</legend>
+                <label><input type="radio" name="topic" value="Nowy projekt" checked><span data-i18n="v4.form.t1">Nowy projekt</span></label>
+                <label><input type="radio" name="topic" value="Współpraca"><span data-i18n="v4.form.t2">Współpraca</span></label>
+                <label><input type="radio" name="topic" value="Coś innego"><span data-i18n="v4.form.t3">Coś innego</span></label>
+            </fieldset>
+            <label class="drawer__field"><span data-i18n="v4.form.name">Imię</span><input name="name" type="text" autocomplete="name" required></label>
+            <label class="drawer__field"><span data-i18n="v4.form.email">E-mail</span><input name="email" type="email" autocomplete="email" required></label>
+            <label class="drawer__field"><span data-i18n="v4.form.msg">Wiadomość</span><textarea name="msg" rows="5" required></textarea></label>
+            <input class="drawer__trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="drawer__send" type="submit"><span data-i18n="v4.form.send">Wyślij wiadomość</span> <span aria-hidden="true">→</span></button>
+            <p class="drawer__status" role="status" aria-live="polite" hidden></p>
+            <p class="drawer__note" data-i18n="v4.form.note">Wysyłka otworzy Twój program pocztowy z gotową wiadomością.</p>
+        </form>
+    </div>
+
+    <div class="sec-nav">
+        <button class="sec-counter" type="button" aria-expanded="false" aria-controls="toc" data-i18n-attr="aria-label:v4.toc" aria-label="Sekcje">
+            <span class="sec-counter__cur">01</span><span class="sec-counter__sep">/</span><span class="sec-counter__total">05</span>
+        </button>
+        <nav class="toc" id="toc" aria-label="Sekcje" data-i18n-attr="aria-label:v4.toc">
+            <ol>
+                <li><a href="#intro"><small>01</small><span data-i18n="v4.toc.1">Wstęp</span></a></li>
+                <li><a href="#o-mnie"><small>02</small><span data-i18n="v4.ch.label">O mnie</span></a></li>
+                <li><a href="#prace"><small>03</small><span data-i18n="v4.work.label">Projekty</span></a></li>
+                <li><a href="#probnik"><small>04</small><span data-i18n="v4.lab.label">Próbnik</span></a></li>
+                <li><a href="#kontakt"><small>05</small><span data-i18n="v4.talk.label">Porozmawiajmy</span></a></li>
+            </ol>
+        </nav>
+    </div>
     <main class="nf">
         <h1 class="nf__num"><span class="nf__digits">404</span></h1>
         <div class="nf__lang" lang="pl">
             <p class="chapter__label"><span class="chapter__num">404</span><span class="chapter__rule" aria-hidden="true"></span><span>Nie ma takiej strony</span></p>
-            <p class="chapter__line">Adres mógł się zmienić albo zawiera literówkę.</p>
+            <p class="nf__title">Adres mógł się zmienić albo zawiera literówkę.</p>
             <p class="nf__cta">
-                <a class="hero__talk" href="/portfolio/">
+                <a class="hero__talk" href="./">
                     <span>Wróć na stronę główną</span>
                     <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5" /></svg>
                 </a>
@@ -126,9 +226,9 @@
         </div>
         <div class="nf__lang" lang="en">
             <p class="chapter__label"><span class="chapter__num">404</span><span class="chapter__rule" aria-hidden="true"></span><span>Page not found</span></p>
-            <p class="chapter__line">The address may have changed or contain a typo.</p>
+            <p class="nf__title">The address may have changed or contain a typo.</p>
             <p class="nf__cta">
-                <a class="hero__talk" href="/portfolio/">
+                <a class="hero__talk" href="./">
                     <span>Back to the homepage</span>
                     <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5" /></svg>
                 </a>
@@ -136,7 +236,7 @@
         </div>
     </main>
 
-    <script src="/portfolio/i18n.js?v=64"></script>
+    <script src="i18n.js?v=64"></script>
     <script>
         // i18n.js ustawia tytuł portfolio – tu tytuł 404 w bieżącym języku
         (function () {
@@ -146,91 +246,164 @@
         })();
     </script>
     <script>
-        /* Laser owinięty wokół "404" – spirala jak wokół kryształu w sekcji kontaktu.
-           Punkty spirali w 3D (oś pionowa, lekko pochylona), rzutowane na ekran; odcinki z tyłu
-           (z < 0) rysowane na płótnie za cyframi, z przodu – na płótnie nad nimi. Przód jaśniejszy,
-           końce spirali gasną. Obrót powolny; przy ograniczonym ruchu spirala stoi. */
+        // telefon: licznik sekcji rozwija i zwija spis (jak na stronie głównej)
         (function () {
-            var back = document.querySelector('.nf-coil--back');
-            var front = document.querySelector('.nf-coil--front');
-            var digits = document.querySelector('.nf__digits');
-            if (!back || !front || !digits) return;
-            var gb = back.getContext('2d'), gf = front.getContext('2d');
-            var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-            var W = 0, H = 0, dpr = 1, box = null;
-            var TURNS = 3, STEPS = 480, TILT = -0.14;
-
-            function size() {
-                dpr = Math.min(window.devicePixelRatio || 1, 2);
-                W = innerWidth; H = innerHeight;
-                [back, front].forEach(function (c) { c.width = W * dpr; c.height = H * dpr; });
-                box = digits.getBoundingClientRect();
-            }
-
-            function draw(phase) {
-                box = digits.getBoundingClientRect();
-                [gb, gf].forEach(function (g) {
-                    g.setTransform(dpr, 0, 0, dpr, 0, 0);
-                    g.clearRect(0, 0, W, H);
-                    g.lineCap = 'round'; g.lineJoin = 'round';
-                });
-                var cx = box.left + box.width / 2, cy = box.top + box.height / 2;
-                var R = box.width * 0.57;             // promień spirali – trochę szerzej niż cyfry
-                var ry = R * 0.11;                     // spłaszczenie (patrzymy lekko z góry)
-                var span = box.height * 0.9;           // wysokość spirali – w obrębie cyfr
-                var cosT = Math.cos(TILT), sinT = Math.sin(TILT);
-                // punkty spirali; kolejne odcinki o tej samej warstwie i podobnej głębi łączone
-                // w jedną linię – bez "koralików" na stykach
-                var pts = [];
-                for (var i = 0; i <= STEPS; i++) {
-                    var t = i / STEPS;
-                    var a = t * TURNS * Math.PI * 2 + phase;
-                    var z = Math.cos(a);               // 1 = najbliżej widza
-                    var x0 = Math.sin(a) * R;
-                    var y0 = (t - 0.5) * span + z * ry;
-                    var fade = Math.min(1, t / 0.12, (1 - t) / 0.12);   // końce gasną
-                    pts.push({ x: cx + x0 * cosT - y0 * sinT, y: cy + x0 * sinT + y0 * cosT, z: z, f: fade });
-                }
-                var LEVELS = 14;
-                var key = function (k) {
-                    var m = (pts[k].z + pts[k + 1].z) / 2, f = (pts[k].f + pts[k + 1].f) / 2;
-                    return (m >= 0 ? 'f' : 'b') + Math.round(((m + 1) / 2) * LEVELS) + ':' + Math.round(f * 6);
-                };
-                var run = [0];
-                var flush = function (k0, k1) {
-                    var mid = Math.floor((k0 + k1) / 2);
-                    var m = (pts[mid].z + pts[mid + 1].z) / 2;
-                    var g = m >= 0 ? gf : gb;
-                    var depth = (m + 1) / 2;           // 0 tył … 1 przód
-                    var alpha = pts[mid].f * (0.22 + 0.78 * depth);
-                    var path = function () { g.beginPath(); g.moveTo(pts[k0].x, pts[k0].y); for (var j = k0 + 1; j <= k1 + 1; j++) g.lineTo(pts[j].x, pts[j].y); };
-                    g.globalAlpha = alpha * 0.3; g.strokeStyle = '#ff3a26'; g.lineWidth = 2 + 5 * depth; path(); g.stroke();
-                    g.globalAlpha = alpha; g.strokeStyle = depth > 0.8 ? '#ffd8cf' : '#ff5a40'; g.lineWidth = 0.8 + 1.5 * depth; path(); g.stroke();
-                };
-                var k0 = 0, cur = key(0);
-                for (var k = 1; k < STEPS; k++) {
-                    var kk = key(k);
-                    if (kk !== cur) { flush(k0, k - 1); k0 = k; cur = kk; }
-                }
-                flush(k0, STEPS - 1);
-                gb.globalAlpha = gf.globalAlpha = 1;
-            }
-
-            var phase = 0.6, last = 0;
-            function frame(now) {
-                if (last) phase += Math.min(0.05, (now - last) / 1000) * 0.35;
-                last = now;
-                draw(phase);
-                requestAnimationFrame(frame);
-            }
-
-            size();
-            addEventListener('resize', function () { size(); if (still) draw(phase); });
-            var start = function () { size(); if (still) draw(phase); else requestAnimationFrame(frame); };
-            if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
+            var nav = document.querySelector('.sec-nav'), counter = document.querySelector('.sec-counter');
+            if (!nav || !counter) return;
+            var setOpen = function (on) { nav.classList.toggle('is-open', on); counter.setAttribute('aria-expanded', String(on)); };
+            counter.addEventListener('click', function (e) { e.stopPropagation(); setOpen(!nav.classList.contains('is-open')); });
+            document.addEventListener('click', function (e) { if (!nav.contains(e.target)) setOpen(false); });
+            addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
         })();
     </script>
-    <script src="/portfolio/polityka.js?v=1" defer></script>
+    <script type="module">
+        /* Scena 404: to samo co w sekcji kontaktu na stronie głównej – laserowa nić (thread.js)
+           owinięta spiralą, tu wokół "404". Cyfry są płaszczyzną w scenie (zapisują głębię), więc
+           laser naprawdę chowa się za nimi. Tło (czerń z czerwoną poświatą) i gwiazdy też w scenie:
+           płótno nieprzezroczyste, jak na stronie głównej. Położenie i skala z nagłówka h1. */
+        import * as THREE from 'three';
+        import { createThread } from './thread.js';
+
+        const canvas = document.querySelector('.nf-stage');
+        const h1 = document.querySelector('.nf__digits');
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let renderer;
+        try {
+            renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+        } catch (e) { renderer = null; }
+        if (renderer) {
+            renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+            renderer.outputColorSpace = THREE.SRGBColorSpace;
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 400);
+
+            // tło: czerń z ciemnoczerwoną poświatą (jak tło głębi w scenie)
+            const bg = document.createElement('canvas');
+            bg.width = bg.height = 512;
+            const bx = bg.getContext('2d');
+            const grad = bx.createRadialGradient(256, 236, 0, 256, 256, 330);
+            grad.addColorStop(0, '#3a0705'); grad.addColorStop(0.45, '#160302'); grad.addColorStop(1, '#010101');
+            bx.fillStyle = grad; bx.fillRect(0, 0, 512, 512);
+            const bgTex = new THREE.CanvasTexture(bg);
+            bgTex.colorSpace = THREE.SRGBColorSpace;
+            scene.background = bgTex;
+
+            // gwiazdy: daleka warstwa punktów, migoczą; co któraś czerwona
+            const N = 1600, pos = new Float32Array(N * 3), col = new Float32Array(N * 3), ph = new Float32Array(N), sz = new Float32Array(N);
+            let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+            for (let i = 0; i < N; i++) {
+                pos[i * 3] = (rnd() - 0.5) * 260; pos[i * 3 + 1] = (rnd() - 0.5) * 170; pos[i * 3 + 2] = -60 - rnd() * 80;
+                const red = rnd() < 0.06;
+                col[i * 3] = red ? 1 : 0.95; col[i * 3 + 1] = red ? 0.35 : 0.94; col[i * 3 + 2] = red ? 0.25 : 0.92;
+                ph[i] = rnd() * 6.283; sz[i] = 0.6 + rnd() * rnd() * 2.2;
+            }
+            const sg = new THREE.BufferGeometry();
+            sg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+            sg.setAttribute('color', new THREE.BufferAttribute(col, 3));
+            sg.setAttribute('aPh', new THREE.BufferAttribute(ph, 1));
+            sg.setAttribute('aSize', new THREE.BufferAttribute(sz, 1));
+            const starMat = new THREE.ShaderMaterial({
+                uniforms: { uTime: { value: 0 }, uPx: { value: renderer.getPixelRatio() } },
+                vertexShader: `attribute float aPh; attribute float aSize; attribute vec3 color; uniform float uTime, uPx; varying vec3 vC; varying float vA;
+                    void main() { vC = color; vA = 0.55 + 0.45 * sin(uTime * (0.6 + fract(aPh) * 1.4) + aPh);
+                    gl_PointSize = aSize * uPx; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+                fragmentShader: `varying vec3 vC; varying float vA;
+                    void main() { float d = length(gl_PointCoord - 0.5); if (d > 0.5) discard; gl_FragColor = vec4(vC * vA * smoothstep(0.5, 0.1, d), 1.0);
+                    #include <colorspace_fragment>
+                    }`,
+                transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+            });
+            const stars = new THREE.Points(sg, starMat);
+            stars.frustumCulled = false;
+            scene.add(stars);
+
+            // "404": płaszczyzna z cyframi (Archivo jak w logo), jasna u góry, przygaszona u dołu
+            const TEXT_W = 9;                                  // szerokość cyfr w jednostkach sceny
+            const tc = document.createElement('canvas');
+            const textTex = new THREE.CanvasTexture(tc);
+            textTex.colorSpace = THREE.SRGBColorSpace;
+            textTex.anisotropy = 8;
+            const textMat = new THREE.MeshBasicMaterial({ map: textTex, transparent: true, alphaTest: 0.5, toneMapped: false });
+            const textMesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), textMat);
+            scene.add(textMesh);
+            function paintText() {
+                const fs = 600;
+                const x = tc.getContext('2d');
+                x.font = `900 ${fs}px Archivo`;
+                // font-stretch przez canvas: fontStretch tam, gdzie jest (Chrome); inaczej zwykła szerokość
+                if ('fontStretch' in x) x.fontStretch = 'expanded';
+                const m = x.measureText('404');
+                const w = Math.ceil(m.width + 40), h = Math.ceil(fs * 0.86 + 40);
+                tc.width = w; tc.height = h;
+                x.font = `900 ${fs}px Archivo`;
+                if ('fontStretch' in x) x.fontStretch = 'expanded';
+                x.textBaseline = 'alphabetic';
+                const g = x.createLinearGradient(0, 0, 0, h);
+                g.addColorStop(0, '#f2f0ec'); g.addColorStop(0.55, '#f2f0ec'); g.addColorStop(1, '#b9b5ae');
+                x.fillStyle = g;
+                x.fillText('404', 20, h - 20 - fs * 0.02);
+                textTex.needsUpdate = true;
+                textMesh.scale.set(TEXT_W, TEXT_W * h / w, 1);
+            }
+
+            // laser: ta sama spirala co wokół kryształu (app.js), spłaszczona do wysokości cyfr
+            const coil = [];
+            for (let i = 0; i <= 28; i++) {
+                const a = (i / 28) * Math.PI * 5, r = 5.4 + Math.sin(i * 0.7) * 0.4;
+                coil.push(new THREE.Vector3(Math.sin(a) * r, 2.4 - (i / 28) * 4.8, Math.cos(a) * r));
+            }
+            const thread = createThread(coil);
+            thread.group.rotation.x = 0.12;
+            scene.add(thread.group);
+
+            // kamera: lekko z góry; odległość i przesunięcie kadru tak, żeby cyfry pokryły się z h1
+            const ELEV = 0.16;
+            function layout() {
+                const w = innerWidth, h = innerHeight;
+                renderer.setSize(w, h, false);
+                const r = h1.getBoundingClientRect();
+                const tanH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+                const dist = TEXT_W * h / (2 * tanH * Math.max(r.width, 1));
+                camera.aspect = w / h;
+                camera.position.set(0, Math.sin(ELEV) * dist, Math.cos(ELEV) * dist);
+                camera.lookAt(0, 0, 0);
+                const cy = r.top + r.height / 2, cx = r.left + r.width / 2;
+                camera.setViewOffset(w, h, w / 2 - cx, h / 2 - cy, w, h);
+                camera.updateProjectionMatrix();
+            }
+
+            // kursor: jak na stronie głównej – laser się odsuwa i drga
+            const pointer = { x: 0.5, y: 0.5 };
+            let live = false;
+            addEventListener('pointermove', (e) => { pointer.x = e.clientX / innerWidth; pointer.y = 1 - e.clientY / innerHeight; live = true; }, { passive: true });
+
+            let t0 = performance.now(), last = t0;
+            function frame(now) {
+                const dt = Math.min(0.05, (now - last) / 1000); last = now;
+                const t = (now - t0) / 1000;
+                const draw = reduce ? 1 : Math.min(1, Math.max(0, (t - 0.3) / 2.6));
+                thread.group.rotation.y = reduce ? 0.6 : 0.6 + t * 0.35;
+                thread.update(t, draw, camera, live ? pointer : null, dt);
+                starMat.uniforms.uTime.value = t;
+                stars.rotation.y += ((pointer.x - 0.5) * 0.04 - stars.rotation.y) * Math.min(1, dt * 2);
+                stars.rotation.x += ((0.5 - pointer.y) * 0.03 - stars.rotation.x) * Math.min(1, dt * 2);
+                renderer.render(scene, camera);
+                if (!reduce || draw < 1) requestAnimationFrame(frame);
+            }
+
+            const start = () => {
+                paintText();
+                layout();
+                document.documentElement.classList.add('nf-3d');
+                requestAnimationFrame(frame);
+            };
+            addEventListener('resize', () => { layout(); if (reduce) renderer.render(scene, camera); });
+            (document.fonts ? document.fonts.load('900 100px Archivo').then(() => document.fonts.ready) : Promise.resolve()).then(start, start);
+        }
+    </script>
+    <script src="ui.js?v=4"></script>
+    <script src="sound.js?v=18" defer></script>
+    <script src="consent.js?v=3" defer></script>
 </body>
 
 </html>
