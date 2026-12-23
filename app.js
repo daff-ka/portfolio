@@ -11,7 +11,7 @@ import { createSygnet } from './sygnet.js?v=2';
 import { createBust } from './bust.js';
 import { createIsland } from './terrain.js?v=6';
 import { createWorkScreen } from './workscreen.js?v=5';
-import { createGallery } from './gallery.js?v=6';
+import { createGallery } from './gallery.js?v=7';
 import { createCrystal, obsidianMaterial } from './crystal.js';
 
 // Przerwa dla przeglądarki między ciężkimi krokami budowy sceny: zamiast jednego długiego zadania

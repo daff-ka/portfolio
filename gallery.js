@@ -93,6 +93,23 @@ export function createGallery({ images = [], count = 24, rows = 3, radius = 9, t
     const shared = { uVel: { value: 0 }, uTime: { value: 0 }, uRadius: { value: radius }, uAlpha: { value: 1 } };
     const tiles = [];
     const loader = new THREE.TextureLoader();
+    const bitmapLoader = typeof createImageBitmap === 'function' ? new THREE.ImageBitmapLoader() : null;
+    if (bitmapLoader) bitmapLoader.setOptions({ imageOrientation: 'flipY' });
+    // kolejka wysyłek do karty graficznej: jedna na wolną chwilę (requestIdleCallback),
+    // najpóźniej po 2 s czekania; bez tej funkcji (Safari) co 60 ms
+    const uploads = [];
+    let pumping = false;
+    const idle = window.requestIdleCallback
+        ? (cb) => requestIdleCallback(cb, { timeout: 2000 })
+        : (cb) => setTimeout(() => cb({ timeRemaining: () => 10, didTimeout: false }), 60);
+    const pump = () => {
+        if (!uploads.length) { pumping = false; return; }
+        idle((dl) => {
+            if (dl.didTimeout || dl.timeRemaining() >= 8) uploads.shift()();
+            pump();
+        });
+    };
+    const queueUpload = (job) => { uploads.push(job); if (!pumping) { pumping = true; pump(); } };
     let hovered = -1;
 
     for (let i = 0; i < count; i++) {
@@ -149,15 +166,28 @@ export function createGallery({ images = [], count = 24, rows = 3, radius = 9, t
                     const v = tile.video, src = tile.src;
                     fetch(src).then((r) => r.blob()).then((b) => { v.src = URL.createObjectURL(b); }).catch(() => { v.src = src; });
                 } else {
-                    loader.load(tile.src, (t) => {
+                    const apply = (t) => {
                         t.colorSpace = THREE.SRGBColorSpace;
-                        // od razu do karty graficznej, pojedynczo – inaczej wszystkie 24 obrazy szły
-                        // naraz przy pierwszym pokazaniu walca i przejście do sekcji stawało na pół sekundy
-                        if (onTexture) onTexture(t);
-                        const old = tile.mat.uniforms.tMap.value;
-                        tile.mat.uniforms.tMap.value = t;
-                        old.dispose();
-                    });
+                        // do karty graficznej pojedynczo i tylko w wolnej chwili przeglądarki – inaczej
+                        // 24 obrazy szły naraz i przewijanie gubiło klatki
+                        queueUpload(() => {
+                            if (onTexture) onTexture(t);
+                            const old = tile.mat.uniforms.tMap.value;
+                            tile.mat.uniforms.tMap.value = t;
+                            old.dispose();
+                        });
+                    };
+                    if (bitmapLoader) {
+                        // dekodowanie poza głównym wątkiem; obraz odwrócony już przy dekodowaniu (flipY)
+                        bitmapLoader.load(tile.src, (bmp) => {
+                            const t = new THREE.Texture(bmp);
+                            t.flipY = false;
+                            t.needsUpdate = true;
+                            apply(t);
+                        }, undefined, () => loader.load(tile.src, apply));
+                    } else {
+                        loader.load(tile.src, apply);
+                    }
                 }
             }
         },
