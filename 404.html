@@ -6,8 +6,9 @@
     <title>Nie ma takiej strony – Dawid Kułaga</title>
     <meta name="robots" content="noindex">
     <!-- 404 tymczasowa (do porządnego zaprojektowania później), w stylu portfolio: tło z gwiazdami,
-         pasek jak na stronie, etykieta i tytuł jak w rozdziałach. GitHub Pages pokazuje ją pod dowolnym
-         błędnym adresem, więc wszystkie ścieżki są bezwzględne (/portfolio/…). -->
+         pasek jak na stronie, na środku duże "404" owinięte laserem jak kryształ w sekcji kontaktu.
+         GitHub Pages pokazuje ją pod dowolnym błędnym adresem, więc ścieżki są bezwzględne (/portfolio/…). -->
+    <link rel="preload" href="/portfolio/fonts/archivo-normal-100-900-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/portfolio/fonts/geist-normal-100-900-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/portfolio/fonts.css?v=1">
     <link rel="icon" href="/portfolio/img/favicon.svg" type="image/svg+xml">
@@ -24,81 +25,78 @@
         html, body { height: 100%; }
         body { overflow: hidden; }
 
-        /* treść w lewym dolnym rogu – jak blok sekcji na stronie głównej */
-        .nf {
-            position: fixed;
-            z-index: 2;
-            left: var(--gutter);
-            right: var(--gutter);
-            bottom: clamp(40px, 9vh, 96px);
-            max-width: 760px;
-        }
-        .nf__lang { display: none; }
-        html[lang="pl"] .nf__lang[lang="pl"],
-        html[lang="en"] .nf__lang[lang="en"] { display: block; }
-        .nf .chapter__num { color: var(--red); }
-        .nf__cta { margin-top: 36px; }
-
-        /* laser: ta sama czerwona nić co w scenie, tu jako jeden łuk przez kadr */
-        .nf-laser {
+        /* laser: dwie warstwy – część spirali za cyframi i część przed nimi */
+        .nf-coil {
             position: fixed;
             inset: 0;
-            z-index: 1;
             width: 100%;
             height: 100%;
             pointer-events: none;
+            filter: drop-shadow(0 0 4px rgba(255, 58, 38, 0.9)) drop-shadow(0 0 16px rgba(255, 58, 38, 0.55));
         }
-        .nf-laser path {
-            fill: none;
-            stroke: var(--red);
-            stroke-width: 1.4;
-            stroke-linecap: round;
-            filter: drop-shadow(0 0 6px rgba(255, 58, 38, 0.8)) drop-shadow(0 0 18px rgba(255, 58, 38, 0.45));
+        .nf-coil--back { z-index: 1; }
+        .nf-coil--front { z-index: 3; }
+
+        .nf {
+            position: fixed;
+            inset: 0;
+            z-index: 2;
+            display: grid;
+            place-items: center;
+            align-content: center;
+            gap: 0;
+            padding: 120px var(--gutter) 40px;
+            text-align: center;
+        }
+        .nf__num {
+            margin: 0;
+            font-family: 'Archivo', sans-serif;
+            font-weight: 900;
+            font-stretch: 125%;
+            font-size: clamp(120px, 26vw, 340px);
+            line-height: 0.85;
+            letter-spacing: -0.02em;
+            /* cyfry jak bryła: jasny środek, lekko przygaszone brzegi */
+            background: linear-gradient(180deg, #f2f0ec 0%, #f2f0ec 55%, #b9b5ae 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .nf__lang { display: none; }
+        html[lang="pl"] .nf__lang[lang="pl"],
+        html[lang="en"] .nf__lang[lang="en"] { display: grid; justify-items: center; }
+        .nf__lang { margin-top: clamp(64px, 11vh, 120px); }
+        .nf .chapter__label { justify-content: center; }
+        .nf .chapter__num { color: var(--red); }
+        .nf .chapter__line { margin-top: 14px; max-width: 40ch; }
+        .nf__cta { margin: 28px 0 0; }
+
+        /* telefon: style strony chowają przycisk z paska – tu ma zostać */
+        @media (max-width: 720px) {
+            .font-geist .nf__cta .hero__talk { display: inline-flex; height: 44px; padding: 0 18px; font-size: 15px; }
         }
 
-        /* wejście: jak w rozdziałach – z lekkiego uniesienia; laser rysuje się od lewej */
-        .motion .nf .chapter__label,
-        .motion .nf .chapter__title,
-        .motion .nf .chapter__line,
-        .motion .nf__cta {
+        /* wejście: cyfry i tekst z lekkiego uniesienia, laser się rozjaśnia */
+        .motion .nf__num,
+        .motion .nf__lang > * {
             opacity: 0;
             transform: translateY(12px);
             transition: opacity 1s var(--ease-out), transform 1s var(--ease-out);
         }
-        .motion .nf .chapter__title { transition-delay: 90ms; }
-        .motion .nf .chapter__line { transition-delay: 250ms; }
-        .motion .nf__cta { transition-delay: 400ms; }
-        .motion.is-in .nf .chapter__label,
-        .motion.is-in .nf .chapter__title,
-        .motion.is-in .nf .chapter__line,
-        .motion.is-in .nf__cta { opacity: 1; transform: none; }
-        .motion .nf-laser path {
-            stroke-dasharray: 1;
-            stroke-dashoffset: 1;
-            transition: stroke-dashoffset 2.2s var(--ease-out) 200ms;
-        }
-        .motion.is-in .nf-laser path { stroke-dashoffset: 0; }
-
-        /* telefon: style strony chowają przycisk z paska – tu ma zostać, w pełnym rozmiarze */
-        @media (max-width: 720px) {
-            .font-geist .nf__cta .hero__talk { display: inline-flex; height: 44px; padding: 0 18px; font-size: 15px; }
-            .nf-laser--wide { display: none; }
-        }
-        @media (min-width: 721px) {
-            .nf-laser--narrow { display: none; }
-        }
+        .motion .nf__lang > :nth-child(1) { transition-delay: 250ms; }
+        .motion .nf__lang > :nth-child(2) { transition-delay: 350ms; }
+        .motion .nf__lang > :nth-child(3) { transition-delay: 450ms; }
+        .motion.is-in .nf__num,
+        .motion.is-in .nf__lang > * { opacity: 1; transform: none; }
+        .motion .nf-coil { opacity: 0; transition: opacity 1.4s var(--ease-out) 200ms; }
+        .motion.is-in .nf-coil { opacity: 1; }
     </style>
 </head>
 <body>
     <canvas class="space" aria-hidden="true"></canvas>
     <div class="space-veil" aria-hidden="true"></div>
-    <!-- łuk omija tekst w lewym dolnym rogu; osobny kształt na wąski ekran -->
-    <svg class="nf-laser nf-laser--wide" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
-        <path pathLength="1" d="M-40 470 C 260 420, 520 150, 860 215 S 1290 470, 1500 70" />
-    </svg>
-    <svg class="nf-laser nf-laser--narrow" viewBox="0 0 390 844" preserveAspectRatio="none" aria-hidden="true">
-        <path pathLength="1" d="M-20 520 C 80 470, 160 250, 250 280 S 360 420, 410 180" />
-    </svg>
+    <canvas class="nf-coil nf-coil--back" aria-hidden="true"></canvas>
+    <canvas class="nf-coil nf-coil--front" aria-hidden="true"></canvas>
 
     <div class="hero__bar legal-bar">
         <a class="hero__brand" href="/portfolio/" aria-label="Dawid Kułaga – strona główna" data-i18n-attr="aria-label:nav.home">
@@ -115,9 +113,9 @@
     </div>
 
     <main class="nf">
+        <h1 class="nf__num"><span class="nf__digits">404</span></h1>
         <div class="nf__lang" lang="pl">
-            <p class="chapter__label"><span class="chapter__num">404</span><span class="chapter__rule" aria-hidden="true"></span><span>Błędny adres</span></p>
-            <h1 class="chapter__title">Nie ma takiej strony.</h1>
+            <p class="chapter__label"><span class="chapter__num">404</span><span class="chapter__rule" aria-hidden="true"></span><span>Nie ma takiej strony</span></p>
             <p class="chapter__line">Adres mógł się zmienić albo zawiera literówkę.</p>
             <p class="nf__cta">
                 <a class="hero__talk" href="/portfolio/">
@@ -127,8 +125,7 @@
             </p>
         </div>
         <div class="nf__lang" lang="en">
-            <p class="chapter__label"><span class="chapter__num">404</span><span class="chapter__rule" aria-hidden="true"></span><span>Wrong address</span></p>
-            <h1 class="chapter__title">This page doesn’t exist.</h1>
+            <p class="chapter__label"><span class="chapter__num">404</span><span class="chapter__rule" aria-hidden="true"></span><span>Page not found</span></p>
             <p class="chapter__line">The address may have changed or contain a typo.</p>
             <p class="nf__cta">
                 <a class="hero__talk" href="/portfolio/">
@@ -146,6 +143,91 @@
             var set = function () { document.title = document.documentElement.lang === 'en' ? 'Page not found – Dawid Kułaga' : 'Nie ma takiej strony – Dawid Kułaga'; };
             set();
             document.addEventListener('langchange', set);
+        })();
+    </script>
+    <script>
+        /* Laser owinięty wokół "404" – spirala jak wokół kryształu w sekcji kontaktu.
+           Punkty spirali w 3D (oś pionowa, lekko pochylona), rzutowane na ekran; odcinki z tyłu
+           (z < 0) rysowane na płótnie za cyframi, z przodu – na płótnie nad nimi. Przód jaśniejszy,
+           końce spirali gasną. Obrót powolny; przy ograniczonym ruchu spirala stoi. */
+        (function () {
+            var back = document.querySelector('.nf-coil--back');
+            var front = document.querySelector('.nf-coil--front');
+            var digits = document.querySelector('.nf__digits');
+            if (!back || !front || !digits) return;
+            var gb = back.getContext('2d'), gf = front.getContext('2d');
+            var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var W = 0, H = 0, dpr = 1, box = null;
+            var TURNS = 3, STEPS = 480, TILT = -0.14;
+
+            function size() {
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                W = innerWidth; H = innerHeight;
+                [back, front].forEach(function (c) { c.width = W * dpr; c.height = H * dpr; });
+                box = digits.getBoundingClientRect();
+            }
+
+            function draw(phase) {
+                box = digits.getBoundingClientRect();
+                [gb, gf].forEach(function (g) {
+                    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+                    g.clearRect(0, 0, W, H);
+                    g.lineCap = 'round'; g.lineJoin = 'round';
+                });
+                var cx = box.left + box.width / 2, cy = box.top + box.height / 2;
+                var R = box.width * 0.57;             // promień spirali – trochę szerzej niż cyfry
+                var ry = R * 0.11;                     // spłaszczenie (patrzymy lekko z góry)
+                var span = box.height * 0.9;           // wysokość spirali – w obrębie cyfr
+                var cosT = Math.cos(TILT), sinT = Math.sin(TILT);
+                // punkty spirali; kolejne odcinki o tej samej warstwie i podobnej głębi łączone
+                // w jedną linię – bez "koralików" na stykach
+                var pts = [];
+                for (var i = 0; i <= STEPS; i++) {
+                    var t = i / STEPS;
+                    var a = t * TURNS * Math.PI * 2 + phase;
+                    var z = Math.cos(a);               // 1 = najbliżej widza
+                    var x0 = Math.sin(a) * R;
+                    var y0 = (t - 0.5) * span + z * ry;
+                    var fade = Math.min(1, t / 0.12, (1 - t) / 0.12);   // końce gasną
+                    pts.push({ x: cx + x0 * cosT - y0 * sinT, y: cy + x0 * sinT + y0 * cosT, z: z, f: fade });
+                }
+                var LEVELS = 14;
+                var key = function (k) {
+                    var m = (pts[k].z + pts[k + 1].z) / 2, f = (pts[k].f + pts[k + 1].f) / 2;
+                    return (m >= 0 ? 'f' : 'b') + Math.round(((m + 1) / 2) * LEVELS) + ':' + Math.round(f * 6);
+                };
+                var run = [0];
+                var flush = function (k0, k1) {
+                    var mid = Math.floor((k0 + k1) / 2);
+                    var m = (pts[mid].z + pts[mid + 1].z) / 2;
+                    var g = m >= 0 ? gf : gb;
+                    var depth = (m + 1) / 2;           // 0 tył … 1 przód
+                    var alpha = pts[mid].f * (0.22 + 0.78 * depth);
+                    var path = function () { g.beginPath(); g.moveTo(pts[k0].x, pts[k0].y); for (var j = k0 + 1; j <= k1 + 1; j++) g.lineTo(pts[j].x, pts[j].y); };
+                    g.globalAlpha = alpha * 0.3; g.strokeStyle = '#ff3a26'; g.lineWidth = 2 + 5 * depth; path(); g.stroke();
+                    g.globalAlpha = alpha; g.strokeStyle = depth > 0.8 ? '#ffd8cf' : '#ff5a40'; g.lineWidth = 0.8 + 1.5 * depth; path(); g.stroke();
+                };
+                var k0 = 0, cur = key(0);
+                for (var k = 1; k < STEPS; k++) {
+                    var kk = key(k);
+                    if (kk !== cur) { flush(k0, k - 1); k0 = k; cur = kk; }
+                }
+                flush(k0, STEPS - 1);
+                gb.globalAlpha = gf.globalAlpha = 1;
+            }
+
+            var phase = 0.6, last = 0;
+            function frame(now) {
+                if (last) phase += Math.min(0.05, (now - last) / 1000) * 0.35;
+                last = now;
+                draw(phase);
+                requestAnimationFrame(frame);
+            }
+
+            size();
+            addEventListener('resize', function () { size(); if (still) draw(phase); });
+            var start = function () { size(); if (still) draw(phase); else requestAnimationFrame(frame); };
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else start();
         })();
     </script>
     <script src="/portfolio/polityka.js?v=1" defer></script>
