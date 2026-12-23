@@ -114,10 +114,12 @@
         .nf__cta { margin: 28px 0 0; }
 
         @media (max-width: 720px) {
-            /* telefon: tekst pod paskiem, "404" pod tekstem (jak laptop na stronie głównej) */
-            .nf__lang { top: calc(var(--top-gap) + 46px + 32px); bottom: auto; }
+            /* telefon: tekst przy dolnej krawędzi jak na stronie głównej, "404" nad nim */
+            .nf__lang { bottom: calc(var(--gutter) + 40px); }
+            /* licznik sekcji niepotrzebny na 404 */
+            .sec-nav { display: none; }
             .nf__title { font-size: 28px; }
-            .nf__num { top: 62%; font-size: 30vw; }
+            .nf__num { top: 40%; font-size: 30vw; }
             /* style strony chowają przycisk z paska – tu ma zostać */
             .font-geist .nf__cta .hero__talk { display: inline-flex; height: 44px; padding: 0 18px; font-size: 15px; }
         }
@@ -201,16 +203,13 @@
     </div>
 
     <div class="sec-nav">
-        <button class="sec-counter" type="button" aria-expanded="false" aria-controls="toc" data-i18n-attr="aria-label:v4.toc" aria-label="Sekcje">
-            <span class="sec-counter__cur">01</span><span class="sec-counter__sep">/</span><span class="sec-counter__total">05</span>
-        </button>
         <nav class="toc" id="toc" aria-label="Sekcje" data-i18n-attr="aria-label:v4.toc">
             <ol>
-                <li><a href="#intro"><small>01</small><span data-i18n="v4.toc.1">Wstęp</span></a></li>
-                <li><a href="#o-mnie"><small>02</small><span data-i18n="v4.ch.label">O mnie</span></a></li>
-                <li><a href="#prace"><small>03</small><span data-i18n="v4.work.label">Projekty</span></a></li>
-                <li><a href="#probnik"><small>04</small><span data-i18n="v4.lab.label">Próbnik</span></a></li>
-                <li><a href="#kontakt"><small>05</small><span data-i18n="v4.talk.label">Porozmawiajmy</span></a></li>
+                <li><a href="#intro"><span data-i18n="v4.toc.1">Wstęp</span></a></li>
+                <li><a href="#o-mnie"><span data-i18n="v4.ch.label">O mnie</span></a></li>
+                <li><a href="#prace"><span data-i18n="v4.work.label">Projekty</span></a></li>
+                <li><a href="#probnik"><span data-i18n="v4.lab.label">Próbnik</span></a></li>
+                <li><a href="#kontakt"><span data-i18n="v4.talk.label">Porozmawiajmy</span></a></li>
             </ol>
         </nav>
     </div>
@@ -245,17 +244,6 @@
             var set = function () { document.title = document.documentElement.lang === 'en' ? 'Page not found – Dawid Kułaga' : 'Nie ma takiej strony – Dawid Kułaga'; };
             set();
             document.addEventListener('langchange', set);
-        })();
-    </script>
-    <script>
-        // telefon: licznik sekcji rozwija i zwija spis (jak na stronie głównej)
-        (function () {
-            var nav = document.querySelector('.sec-nav'), counter = document.querySelector('.sec-counter');
-            if (!nav || !counter) return;
-            var setOpen = function (on) { nav.classList.toggle('is-open', on); counter.setAttribute('aria-expanded', String(on)); };
-            counter.addEventListener('click', function (e) { e.stopPropagation(); setOpen(!nav.classList.contains('is-open')); });
-            document.addEventListener('click', function (e) { if (!nav.contains(e.target)) setOpen(false); });
-            addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
         })();
     </script>
     <script type="module">
