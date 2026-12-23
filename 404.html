@@ -58,6 +58,8 @@
             display: block;
         }
         .space-veil { z-index: 1; }
+        /* bez przyciemnienia pod paskiem (polityka.css) – strona główna go nie ma */
+        .legal-bar::before { display: none; }
         .nf { z-index: 2; }
         /* gdy scena działa, cyfry rysuje WebGL (laser chowa się za nimi); nagłówek zostaje dla
            czytników ekranu i jako miarka położenia – tylko niewidoczny */
@@ -215,8 +217,8 @@
     <main class="nf">
         <h1 class="nf__num"><span class="nf__digits">404</span></h1>
         <div class="nf__lang" lang="pl">
-            <p class="chapter__label"><span class="chapter__num">404</span><span class="chapter__rule" aria-hidden="true"></span><span>Nie ma takiej strony</span></p>
-            <p class="nf__title">Pod tym adresem nic nie ma.</p>
+            <p class="chapter__label"><span class="chapter__num">404</span><span class="chapter__rule" aria-hidden="true"></span><span>Nie znaleziono</span></p>
+            <p class="nf__title">Tej strony tu nie ma.</p>
             <p class="nf__cta">
                 <a class="hero__talk" href="./">
                     <span>Wróć na stronę główną</span>
@@ -225,8 +227,8 @@
             </p>
         </div>
         <div class="nf__lang" lang="en">
-            <p class="chapter__label"><span class="chapter__num">404</span><span class="chapter__rule" aria-hidden="true"></span><span>Page not found</span></p>
-            <p class="nf__title">There’s nothing at this address.</p>
+            <p class="chapter__label"><span class="chapter__num">404</span><span class="chapter__rule" aria-hidden="true"></span><span>Not found</span></p>
+            <p class="nf__title">This page isn’t here.</p>
             <p class="nf__cta">
                 <a class="hero__talk" href="./">
                     <span>Back to the homepage</span>
@@ -262,7 +264,8 @@
            laser naprawdę chowa się za nimi. Tło (czerń z czerwoną poświatą) i gwiazdy też w scenie:
            płótno nieprzezroczyste, jak na stronie głównej. Położenie i skala z nagłówka h1. */
         import * as THREE from 'three';
-        import { createThread } from './thread.js';
+        import { createThread, THREAD } from './thread.js';
+        import { createLiquid, createPointer } from './liquid.js?v=2';
 
         const canvas = document.querySelector('.nf-stage');
         const h1 = document.querySelector('.nf__digits');
@@ -282,7 +285,7 @@
             bg.width = bg.height = 512;
             const bx = bg.getContext('2d');
             const grad = bx.createRadialGradient(256, 236, 0, 256, 256, 330);
-            grad.addColorStop(0, '#3a0705'); grad.addColorStop(0.45, '#160302'); grad.addColorStop(1, '#010101');
+            grad.addColorStop(0, '#0c0202'); grad.addColorStop(0.5, '#040101'); grad.addColorStop(1, '#000000');
             bx.fillStyle = grad; bx.fillRect(0, 0, 512, 512);
             const bgTex = new THREE.CanvasTexture(bg);
             bgTex.colorSpace = THREE.SRGBColorSpace;
@@ -344,6 +347,7 @@
                 x.fillText('404', 20, h - 20 - fs * 0.02);
                 textTex.needsUpdate = true;
                 textMesh.scale.set(TEXT_W, TEXT_W * h / w, 1);
+                occluder.scale.copy(textMesh.scale);
             }
 
             // laser: ta sama spirala co wokół kryształu (app.js), spłaszczona do wysokości cyfr
@@ -352,15 +356,23 @@
                 const a = (i / 28) * Math.PI * 5, r = 5.4 + Math.sin(i * 0.7) * 0.4;
                 coil.push(new THREE.Vector3(Math.sin(a) * r, 2.4 - (i / 28) * 4.8, Math.cos(a) * r));
             }
+            THREAD.haloGain = 0.45; // słabsza poświata: laser blisko kamery, na jasnych cyfrach halo robiło białą plamę
             const thread = createThread(coil);
             thread.group.rotation.x = 0.12;
-            scene.add(thread.group);
+            // laser w osobnej scenie rysowanej po cieczy (jak na stronie głównej: ciecz go nie wygina)
+            const threadScene = new THREE.Scene();
+            threadScene.add(thread.group);
+            // kopia cyfr tylko do bufora głębi (kształt liter z alphaTest) – laser chowa się za nimi
+            const occluder = new THREE.Mesh(textMesh.geometry, new THREE.MeshBasicMaterial({ map: textTex, alphaTest: 0.5, colorWrite: false }));
+            occluder.renderOrder = -1;
+            threadScene.add(occluder);
 
             // kamera: lekko z góry; odległość i przesunięcie kadru tak, żeby cyfry pokryły się z h1
             const ELEV = 0.16;
             function layout() {
                 const w = innerWidth, h = innerHeight;
                 renderer.setSize(w, h, false);
+                if (liquid) liquid.setSize(w, h);
                 const r = h1.getBoundingClientRect();
                 const tanH = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
                 const dist = TEXT_W * h / (2 * tanH * Math.max(r.width, 1));
@@ -373,21 +385,30 @@
             }
 
             // kursor: jak na stronie głównej – laser się odsuwa i drga
-            const pointer = { x: 0.5, y: 0.5 };
-            let live = false;
-            addEventListener('pointermove', (e) => { pointer.x = e.clientX / innerWidth; pointer.y = 1 - e.clientY / innerHeight; live = true; }, { passive: true });
+            // kursor: ciecz wygina obraz jak na stronie głównej (liquid.js); laser na kursor nie reaguje,
+            // tak jak w sekcji kontaktu
+            const pointer = createPointer(canvas);
+            const liquid = reduce ? null : createLiquid(renderer, { ca: 0.014 });
 
+            function draw3d(dt = 0) {
+                if (liquid) liquid.render(scene, camera, pointer, dt || 1 / 60);
+                else renderer.render(scene, camera);
+                renderer.autoClear = false;
+                renderer.clearDepth();
+                renderer.render(threadScene, camera);
+                renderer.autoClear = true;
+            }
             let t0 = performance.now(), last = t0;
             function frame(now) {
                 const dt = Math.min(0.05, (now - last) / 1000); last = now;
                 const t = (now - t0) / 1000;
                 const draw = reduce ? 1 : Math.min(1, Math.max(0, (t - 0.3) / 2.6));
                 thread.group.rotation.y = reduce ? 0.6 : 0.6 + t * 0.35;
-                thread.update(t, draw, camera, live ? pointer : null, dt);
+                thread.update(t, draw, camera, null, dt);
                 starMat.uniforms.uTime.value = t;
                 stars.rotation.y += ((pointer.x - 0.5) * 0.04 - stars.rotation.y) * Math.min(1, dt * 2);
                 stars.rotation.x += ((0.5 - pointer.y) * 0.03 - stars.rotation.x) * Math.min(1, dt * 2);
-                renderer.render(scene, camera);
+                draw3d(dt);
                 if (!reduce || draw < 1) requestAnimationFrame(frame);
             }
 
@@ -397,7 +418,7 @@
                 document.documentElement.classList.add('nf-3d');
                 requestAnimationFrame(frame);
             };
-            addEventListener('resize', () => { layout(); if (reduce) renderer.render(scene, camera); });
+            addEventListener('resize', () => { layout(); if (reduce) draw3d(); });
             (document.fonts ? document.fonts.load('900 100px Archivo').then(() => document.fonts.ready) : Promise.resolve()).then(start, start);
         }
     </script>
