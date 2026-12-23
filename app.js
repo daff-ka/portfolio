@@ -11,7 +11,7 @@ import { createSygnet } from './sygnet.js?v=2';
 import { createBust } from './bust.js';
 import { createIsland } from './terrain.js?v=6';
 import { createWorkScreen } from './workscreen.js?v=5';
-import { createGallery } from './gallery.js?v=5';
+import { createGallery } from './gallery.js?v=6';
 import { createCrystal, obsidianMaterial } from './crystal.js';
 
 // Przerwa dla przeglądarki między ciężkimi krokami budowy sceny: zamiast jednego długiego zadania
@@ -857,7 +857,7 @@ if (V.ocean) {
     addOccluder(workScreen.group);
     // sekcja 4: walec z obrazów (gallery.js). ZAŚLEPKI: podać listę plików z img/playground/
     await yieldToMain();
-    gallery = createGallery({ images: PLAYGROUND_IMAGES, count: 24, rows: 2, radius: 9 }); // rows: 3 – wcześniejszy, gęstszy układ (do ewentualnego powrotu)
+    gallery = createGallery({ images: PLAYGROUND_IMAGES, count: 24, rows: 2, radius: 9, onTexture: (t) => renderer.initTexture(t) }); // rows: 3 – wcześniejszy, gęstszy układ (do ewentualnego powrotu)
     gallery.group.position.copy(TOUR.target4);
     if (liquidBack) gallery.keepColors();
     if (galleryWanted) gallery.load();

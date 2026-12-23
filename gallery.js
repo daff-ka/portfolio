@@ -83,7 +83,7 @@ function blankTexture() {
     return t;
 }
 
-export function createGallery({ images = [], count = 24, rows = 3, radius = 9, tileW = 3.3, gapY = 0.5 } = {}) {
+export function createGallery({ images = [], count = 24, rows = 3, radius = 9, tileW = 3.3, gapY = 0.5, onTexture = null } = {}) {
     const group = new THREE.Group();
     const spinner = new THREE.Group();
     group.add(spinner);
@@ -151,6 +151,9 @@ export function createGallery({ images = [], count = 24, rows = 3, radius = 9, t
                 } else {
                     loader.load(tile.src, (t) => {
                         t.colorSpace = THREE.SRGBColorSpace;
+                        // od razu do karty graficznej, pojedynczo – inaczej wszystkie 24 obrazy szły
+                        // naraz przy pierwszym pokazaniu walca i przejście do sekcji stawało na pół sekundy
+                        if (onTexture) onTexture(t);
                         const old = tile.mat.uniforms.tMap.value;
                         tile.mat.uniforms.tMap.value = t;
                         old.dispose();
