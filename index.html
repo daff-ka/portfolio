@@ -38,7 +38,7 @@
         })();
     </script>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="v4.css?v=103">
+    <link rel="stylesheet" href="v4.css?v=104">
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 
     <script type="importmap">
@@ -50,16 +50,30 @@
     }
     </script>
 
-    <!-- wczesne pobieranie (musi stać PO mapie importów): wszystko, czego potrzebuje scena 3D, rusza równolegle od razu,
-         zamiast czekać w kolejce (biblioteka → loader → model → dekoder) -->
+    <!-- wczesne pobieranie: wszystko, czego potrzebuje scena 3D, rusza równolegle (biblioteka, loadery, model,
+         dekoder), zamiast czekać w kolejce. Startuje tuż PO pierwszej klatce – tytuł w hero nie konkuruje
+         o łącze z ~1 MB sceny (to ciągnęło w dół LCP w Lighthouse), a scena traci na tym ułamek sekundy. -->
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js">
-    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js">
-    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/DRACOLoader.js">
-    <link rel="preload" href="models/macbook-pro-m3-16.glb" as="fetch" crossorigin>
-    <link rel="preload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/draco_wasm_wrapper.js" as="fetch" crossorigin>
-    <link rel="preload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/gltf/draco_decoder.wasm" as="fetch" crossorigin>
-    <link rel="preload" href="img/screens/heuristika.jpg?v=2" as="image">
+    <script>
+        requestAnimationFrame(() => setTimeout(() => {
+            const T = 'https://cdn.jsdelivr.net/npm/three@0.170.0/';
+            [
+                ['modulepreload', T + 'build/three.module.min.js'],
+                ['modulepreload', T + 'examples/jsm/loaders/GLTFLoader.js'],
+                ['modulepreload', T + 'examples/jsm/loaders/DRACOLoader.js'],
+                ['preload', 'models/macbook-pro-m3-16.glb', 'fetch'],
+                ['preload', T + 'examples/jsm/libs/draco/gltf/draco_wasm_wrapper.js', 'fetch'],
+                ['preload', T + 'examples/jsm/libs/draco/gltf/draco_decoder.wasm', 'fetch'],
+                ['preload', 'img/screens/heuristika.jpg?v=2', 'image'],
+            ].forEach(([rel, href, as]) => {
+                const l = document.createElement('link');
+                l.rel = rel; l.href = href;
+                if (as) l.as = as;
+                if (as === 'fetch' || rel === 'modulepreload') l.crossOrigin = 'anonymous';
+                document.head.appendChild(l);
+            });
+        }, 0));
+    </script>
 </head>
 
 <body>
@@ -480,7 +494,7 @@
     <script src="sound.js?v=18" defer></script>
     <script src="loader.js?v=5" defer></script>
     <script src="consent.js?v=3" defer></script>
-    <script type="module" src="app.js?v=v4-181"></script>
+    <script type="module" src="app.js?v=v4-182"></script>
 </body>
 
 </html>

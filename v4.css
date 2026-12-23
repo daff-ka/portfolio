@@ -2159,6 +2159,18 @@ html.is-loading .hero__status {
     display: none;
 }
 
+/* Pod loaderem tytuł hero stoi od razu na miejscu (i tak go zasłania czarne tło), zamiast
+   wjeżdżać animacją, której nikt nie widzi (dotyczy też całego bloku z etykietą, który
+   inaczej startuje z krycia 0). Przeglądarka maluje go przy pierwszej klatce,
+   więc LCP nie czeka na fonty i skrypty. Po wejściu nic się nie zmienia – jak dotąd. */
+html.is-loading .hero__heading .line__in,
+html.is-loading .font-geist .hero__statement,
+html.is-loading.font-geist .hero__statement {
+    opacity: 1;
+    transform: none;
+    transition: none;
+}
+
 .loader {
     position: fixed;
     inset: 0;
