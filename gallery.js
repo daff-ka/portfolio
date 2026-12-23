@@ -77,6 +77,12 @@ void main() {
     #include <colorspace_fragment>
 }`;
 
+function blankTexture() {
+    const t = new THREE.DataTexture(new Uint8Array([20, 20, 22, 255]), 1, 1);
+    t.needsUpdate = true;
+    return t;
+}
+
 export function createGallery({ images = [], count = 24, rows = 3, radius = 9, tileW = 3.3, gapY = 0.5 } = {}) {
     const group = new THREE.Group();
     const spinner = new THREE.Group();
@@ -110,12 +116,12 @@ export function createGallery({ images = [], count = 24, rows = 3, radius = 9, t
             // plik w całości (Blob) – pętla działa także na prostym serwerze bez zapytań Range
             video = document.createElement('video');
             video.muted = true; video.loop = true; video.playsInline = true;
-            fetch(src).then((r) => r.blob()).then((b) => { video.src = URL.createObjectURL(b); }).catch(() => { video.src = src; });
             tex = new THREE.VideoTexture(video);
             tex.generateMipmaps = true;
             tex.minFilter = THREE.LinearMipmapLinearFilter;
         } else {
-            tex = src ? loader.load(src) : new THREE.CanvasTexture(placeholderShot(i));
+            // obraz doczytywany dopiero przed sekcją (load()); do tego czasu ciemny kafel 1×1
+            tex = src ? blankTexture() : new THREE.CanvasTexture(placeholderShot(i));
         }
         tex.colorSpace = THREE.SRGBColorSpace;
         const mat = new THREE.ShaderMaterial({
@@ -129,8 +135,29 @@ export function createGallery({ images = [], count = 24, rows = 3, radius = 9, t
         tiles.push({ mesh, mat, src, clip, video, hover: 0, dim: 0, canvas: src ? null : tex.image });
     }
 
+    let loaded = false;
     return {
         group,
+        /* wczytuje obrazy i nagrania kafli – wołane, gdy sekcja zbliża się do ekranu,
+           żeby nie obciążały startu strony */
+        load() {
+            if (loaded) return;
+            loaded = true;
+            for (const tile of tiles) {
+                if (!tile.src) continue;
+                if (tile.video) {
+                    const v = tile.video, src = tile.src;
+                    fetch(src).then((r) => r.blob()).then((b) => { v.src = URL.createObjectURL(b); }).catch(() => { v.src = src; });
+                } else {
+                    loader.load(tile.src, (t) => {
+                        t.colorSpace = THREE.SRGBColorSpace;
+                        const old = tile.mat.uniforms.tMap.value;
+                        tile.mat.uniforms.tMap.value = t;
+                        old.dispose();
+                    });
+                }
+            }
+        },
         meshes: tiles.map((t) => t.mesh),
         count,
         /* adres obrazu do podglądu (prawdziwy plik albo zaślepka jako data URL) */

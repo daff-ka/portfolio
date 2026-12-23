@@ -7,11 +7,11 @@ import { setupSmoke } from './fluid.js';
 import { createLiquid, createPointer } from './liquid.js?v=2';
 import { createThread, THREAD } from './thread.js';
 import { createOcean } from './ocean.js';
-import { createSygnet } from './sygnet.js';
+import { createSygnet } from './sygnet.js?v=2';
 import { createBust } from './bust.js';
 import { createIsland } from './terrain.js?v=6';
 import { createWorkScreen } from './workscreen.js?v=5';
-import { createGallery } from './gallery.js?v=4';
+import { createGallery } from './gallery.js?v=5';
 import { createCrystal, obsidianMaterial } from './crystal.js';
 
 /* ------------------------------------------------------------------ */
@@ -554,35 +554,48 @@ const islands = [];
 const tourOnly = []; // obiekty widoczne tylko w drodze do sekcji 2 i w niej
 let workScreen = null;
 let gallery = null;
+// obrazy Próbnika wczytujemy dopiero, gdy czytelnik zbliża się do sekcji z pracami –
+// start strony nie czeka na ~2 MB grafik
+let galleryWanted = false;
+{
+    const near = document.getElementById('prace');
+    const want = () => { galleryWanted = true; if (gallery) gallery.load(); };
+    if (near && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver((es) => {
+            if (es.some((e) => e.isIntersecting)) { io.disconnect(); want(); }
+        }, { rootMargin: '150% 0px 150% 0px' });
+        io.observe(near);
+    } else want();
+}
 let crystal = null, crystalThread = null;
 const tourOnly5 = []; // obiekty sceny 5 (kontakt)
 const tourOnly4 = []; // obiekty sceny 4 (Próbnik)
-// Próbnik: lista obrazów z img/playground/ (np. 'img/playground/01.jpg'); puste = zaślepki
+// Próbnik: lista obrazów z img/playground/ (np. 'img/playground/01.webp'); puste = zaślepki
 const PLAYGROUND_IMAGES = [
-    'img/playground/02.jpg',
-    'img/playground/14.jpg',
-    'img/playground/12.jpg',
-    'img/playground/31.jpg',
-    'img/playground/25.jpg',
-    'img/playground/09.jpg',
-    { image: 'img/playground/20.jpg', video: 'img/playground/20.mp4' }, // miniatura na walcu, nagranie w podglądzie
-    'img/playground/16.jpg',
-    'img/playground/35.jpg',
-    'img/playground/10.jpg',
-    'img/playground/29.jpg',
-    'img/playground/23.jpg',
-    { image: 'img/playground/07.jpg', video: 'img/playground/07.mp4' },
-    'img/playground/30.jpg',
-    'img/playground/08.jpg',
-    'img/playground/33.jpg',
-    { image: 'img/playground/21.jpg', video: 'img/playground/21.mp4' },
-    'img/playground/17.jpg',
-    { image: 'img/playground/39.jpg', video: 'img/playground/36.mp4' },
-    'img/playground/26.jpg',
-    { image: 'img/playground/19.jpg', video: 'img/playground/19.mp4' },
-    'img/playground/27.jpg',
-    'img/playground/18.jpg',
-    { image: 'img/playground/22.jpg', video: 'img/playground/22.mp4' },
+    'img/playground/02.webp',
+    'img/playground/14.webp',
+    'img/playground/12.webp',
+    'img/playground/31.webp',
+    'img/playground/25.webp',
+    'img/playground/09.webp',
+    { image: 'img/playground/20.webp', video: 'img/playground/20.mp4' }, // miniatura na walcu, nagranie w podglądzie
+    'img/playground/16.webp',
+    'img/playground/35.webp',
+    'img/playground/10.webp',
+    'img/playground/29.webp',
+    'img/playground/23.webp',
+    { image: 'img/playground/07.webp', video: 'img/playground/07.mp4' },
+    'img/playground/30.webp',
+    'img/playground/08.webp',
+    'img/playground/33.webp',
+    { image: 'img/playground/21.webp', video: 'img/playground/21.mp4' },
+    'img/playground/17.webp',
+    { image: 'img/playground/39.webp', video: 'img/playground/36.mp4' },
+    'img/playground/26.webp',
+    { image: 'img/playground/19.webp', video: 'img/playground/19.mp4' },
+    'img/playground/27.webp',
+    'img/playground/18.webp',
+    { image: 'img/playground/22.webp', video: 'img/playground/22.mp4' },
 ]; // oryginały w img/shots; kolejne prace: plik 4:5 (np. 1200×1500 jpg, nagranie 1080×1350 mp4 + miniatura) dopisać tutaj
 const tourOnly3 = []; // obiekty sceny 3 – widoczne w drugim nurkowaniu i w sekcji 3
 let stars = null;
@@ -825,6 +838,7 @@ if (V.ocean) {
     gallery = createGallery({ images: PLAYGROUND_IMAGES, count: 24, rows: 2, radius: 9 }); // rows: 3 – wcześniejszy, gęstszy układ (do ewentualnego powrotu)
     gallery.group.position.copy(TOUR.target4);
     if (liquidBack) gallery.keepColors();
+    if (galleryWanted) gallery.load();
     const glow4 = new THREE.PointLight(0xff2a1a, 50, 40, 2);
     glow4.position.copy(TOUR.target4);
     rig.add(gallery.group, glow4);
@@ -1159,15 +1173,25 @@ async function loadLaptop() {
 // prefers-reduced-motion) zostaje zrzut ekranu.
 let screenVideo = null;
 
+function afterPageLoad(fn) {
+    const go = () => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 200));
+    if (document.readyState === 'complete') go();
+    else window.addEventListener('load', go, { once: true });
+}
+
 function setupScreenVideo() {
     if (!CONFIG.video || reduceMotion) return;
     const v = document.createElement('video');
     // Plik wczytany w całości (Blob) — pętla i start od zera działają na każdym serwerze,
     // także na prostym lokalnym bez obsługi zapytań HTTP Range.
-    fetch(CONFIG.video)
-        .then((r) => (r.ok ? r.blob() : Promise.reject(r.status)))
-        .then((blob) => { v.src = URL.createObjectURL(blob); })
-        .catch(() => { v.src = CONFIG.video; });
+    // Pobieranie rusza dopiero po wczytaniu strony – nie konkuruje z tym, co potrzebne na start.
+    // Do tego czasu ekran pokazuje statyczny zrzut (startScreenVideo czeka na src).
+    afterPageLoad(() => {
+        fetch(CONFIG.video)
+            .then((r) => (r.ok ? r.blob() : Promise.reject(r.status)))
+            .then((blob) => { v.src = URL.createObjectURL(blob); })
+            .catch(() => { v.src = CONFIG.video; });
+    });
     v.muted = true;
     v.loop = true;
     v.playsInline = true;
