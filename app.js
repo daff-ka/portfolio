@@ -8,7 +8,6 @@ import { createLiquid, createPointer } from './liquid.js?v=2';
 import { createThread, THREAD } from './thread.js';
 import { createOcean } from './ocean.js';
 import { createSygnet } from './sygnet.js?v=2';
-import { createBust } from './bust.js';
 import { createIsland } from './terrain.js?v=6';
 import { createWorkScreen } from './workscreen.js?v=5';
 import { createGallery } from './gallery.js?v=7';
@@ -761,7 +760,6 @@ function makeStars(count = 2600, radius = 190) {
 const TOUR = {
     target: new THREE.Vector3(-6, -58, -112), // środek znaku – daleko w głąb i w dół
     scroll: 2,                                 // nurkowanie trwa dwa ekrany przewijania
-    bustYaw: 0,                                // obrót popiersia, żeby patrzyło w stronę kamery
     elevation: 0.24,                          // kamera niżej niż w sekcji 1 – patrzy prawie na wprost
     azimuth: 0.5,                             // i z prawej strony – tam, gdzie schodzi laser
     dist: 36,
@@ -786,7 +784,7 @@ const TOUR = {
 if (V.ocean) {
     ocean = createOcean({ center: new THREE.Vector3(V.laptop.x, 0, V.laptop.z), unit: 2.2, theme: document.documentElement.dataset.theme, seabed: false });
     rig.add(ocean.group);
-    // sekcja 2: szklany znak (sygnet.js) unosi się nad wyspą 2; popiersie (bust.js) czeka w zapasie
+    // sekcja 2: szklany znak (sygnet.js) unosi się nad wyspą 2
     sygnet = createSygnet({ size: 7 });
     sygnet.group.position.copy(TOUR.target);
     // szkło potrzebuje czegoś do odbijania: własna mapa otoczenia (scena ma ją celowo przygaszoną)
@@ -850,7 +848,6 @@ if (V.ocean) {
     workScreen.group.scale.setScalar(1.6);
     workScreen.setAnisotropy(renderer.capabilities.getMaxAnisotropy());
     if (liquidBack) workScreen.keepColors();
-    if (location.search.includes('debug')) { window.__ws = workScreen; window.__cam = camera; } // TYMCZASOWE: diagnostyka
     workScreen.group.rotation.set(-0.04, TOUR.azimuth3 - 0.18, 0.03);
     rig.add(isle3.group, glow3, workScreen.group);
     tourOnly3.push(isle3.group, glow3, workScreen.group);

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://daff-ka.github.io/portfolio/sitemap.xml

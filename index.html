@@ -40,12 +40,28 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="v4.css?v=104">
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#000000">
 
+    <!-- integrity: sumy kontrolne bibliotek z CDN (wersja przypięta) – podmieniony plik nie zostanie wykonany.
+         Przy zmianie wersji Three.js albo nowym module z three/addons trzeba dopisać / przeliczyć sumę. -->
     <script type="importmap">
     {
         "imports": {
             "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
             "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        },
+        "integrity": {
+            "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js": "sha384-IDC7sAMAIMB/TZ6dgKKPPAKZ2bXXXP8+FBMBC8cU319eBhKITx+PaalhfDkDNH28",
+            "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js": "sha384-Lq1Wl94so5JCKGDvezrdVMJhdeKQkwb8iwRo59QrPPd61CnrCJZLxYmFlQ8ZuOKR",
+            "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/DRACOLoader.js": "sha384-JXQZO/R0iwDZEGdxk3JbWoAzs35LfUvP7bmWw71AII5McToVZHJhsRVwOzYs54th",
+            "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/environments/RoomEnvironment.js": "sha384-9ItPPH2vgKbkvgrqTKq7ptGYe+WuAnqlZtlqleJW4/CJjnM5R7C+efD6iS7ADPJ9",
+            "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/geometries/RoundedBoxGeometry.js": "sha384-S52/WAm3DaIIFna675h5dmavqea/akLlPFtPdnzgWWhnz+/nMqR6PPsSXPOd8Gpw",
+            "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/utils/BufferGeometryUtils.js": "sha384-wOjwauvHlJO7K6APr7FmMGH2nupQa3Ndzas9bJZhsAMOK055efJud8ns4aYmASKv",
+            "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/geometries/ConvexGeometry.js": "sha384-Rwoj++oZgOyhvvuNKOoJ3/S4dIyavin3+mqC9TqersxwIuSr3qnooQ0oHwhci8RN",
+            "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/modifiers/TessellateModifier.js": "sha384-5V3HBa/t8nqpFVW6Y2LRWnyllPMvtphig1/F+M1bIbhvJ4tT4bzw11+c9O1AYgsT",
+            "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/math/ConvexHull.js": "sha384-XgyJyta94KWI7lZhmHx5tVSnRPNxypE/N3sLoba4Rf0lsIu+G8r0T48ohgz3zm+x"
         }
     }
     </script>
@@ -74,9 +90,27 @@
             });
         }, 0));
     </script>
+    <!-- dane strukturalne: kim jest autor strony (dla wyszukiwarek) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Dawid Kułaga",
+        "jobTitle": "Projektant UI/UX",
+        "description": "Projektuję i rozwijam produkty cyfrowe – interfejsy, motion, interakcje i dostępność.",
+        "url": "https://daff-ka.github.io/portfolio/",
+        "image": "https://daff-ka.github.io/portfolio/img/avatar.jpg",
+        "sameAs": ["https://www.linkedin.com/in/dawidkulaga/"]
+    }
+    </script>
 </head>
 
 <body>
+    <!-- bez JavaScriptu: bez ekranu wejścia i sceny 3D, sama treść + krótka informacja -->
+    <noscript>
+        <style>.loader { display: none !important; } .noscript { position: fixed; z-index: 300; left: 16px; right: 16px; bottom: 16px; padding: 12px 16px; border-radius: 12px; background: #151515; color: #f2f0ec; font: 14px/1.4 system-ui, sans-serif; } .noscript a { color: inherit; }</style>
+        <p class="noscript">Ta strona korzysta z JavaScriptu (grafika 3D). Bez niego widzisz samą treść. Kontakt: <a href="https://www.linkedin.com/in/dawidkulaga/">LinkedIn</a>.</p>
+    </noscript>
     <!-- Loader (loader.js): czerwona linia postępu jak laser, potem wybór: z dźwiękiem albo bez.
          Kliknięcie to gest, którego przeglądarka wymaga do odtworzenia dźwięku. -->
     <div class="loader" role="dialog" aria-modal="true" aria-labelledby="loader-name" tabindex="-1">
@@ -330,12 +364,6 @@
             </button>
     </div>
 
-    <!-- roboczy przełącznik wersji – prawie niewidoczny, w prawym dolnym rogu; do usunięcia przed publikacją -->
-    <!-- przełącznik wersji (v1–v4, DS) – na razie ukryty; zostaje tylko v4 -->
-    <nav class="dev-switcher" hidden aria-label="Wersje hero" data-i18n-attr="aria-label:versions">
-        <a href="index.html" aria-current="page">v4</a>
-        <a href="design-system/motion.html" class="dev-switcher__ds">DS</a>
-    </nav>
 
     <script>
         // Sekcje przełączane przewijaniem: krok = numer ekranu.
@@ -491,7 +519,7 @@
     <script src="sound.js?v=18" defer></script>
     <script src="loader.js?v=5" defer></script>
     <script src="consent.js?v=3" defer></script>
-    <script type="module" src="app.js?v=v4-186"></script>
+    <script type="module" src="app.js?v=v4-187"></script>
 </body>
 
 </html>
