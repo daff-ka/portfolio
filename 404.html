@@ -1,55 +1,154 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="pl" class="font-geist">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nie ma takiej strony – Dawid Kułaga</title>
     <meta name="robots" content="noindex">
-    <meta name="theme-color" content="#000000">
-    <!-- 404 tymczasowa, ogólna – do porządnego zaprojektowania później.
-         GitHub Pages pokazuje ją pod dowolnym błędnym adresem, więc ścieżki są bezwzględne (/portfolio/…). -->
-    <link rel="icon" href="/portfolio/img/favicon.svg" type="image/svg+xml">
+    <!-- 404 tymczasowa (do porządnego zaprojektowania później), w stylu portfolio: tło z gwiazdami,
+         pasek jak na stronie, etykieta i tytuł jak w rozdziałach. GitHub Pages pokazuje ją pod dowolnym
+         błędnym adresem, więc wszystkie ścieżki są bezwzględne (/portfolio/…). -->
+    <link rel="preload" href="/portfolio/fonts/geist-normal-100-900-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/portfolio/fonts.css?v=1">
+    <link rel="icon" href="/portfolio/img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/portfolio/img/apple-touch-icon.png">
+    <meta name="theme-color" content="#000000">
+    <script>
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+        document.documentElement.dataset.theme = 'dark';
+    </script>
+    <link rel="stylesheet" href="/portfolio/style.css">
+    <link rel="stylesheet" href="/portfolio/v4.css?v=104">
+    <link rel="stylesheet" href="/portfolio/polityka.css?v=2">
     <style>
-        html, body { height: 100%; margin: 0; }
-        body {
-            display: grid;
-            place-items: center;
-            background: #000;
-            color: #f2f0ec;
-            font-family: 'Geist', system-ui, sans-serif;
-            text-align: center;
-            padding: 24px;
-            box-sizing: border-box;
+        html, body { height: 100%; }
+        body { overflow: hidden; }
+
+        /* treść w lewym dolnym rogu – jak blok sekcji na stronie głównej */
+        .nf {
+            position: fixed;
+            z-index: 2;
+            left: var(--gutter);
+            right: var(--gutter);
+            bottom: clamp(40px, 9vh, 96px);
+            max-width: 760px;
         }
-        .code {
-            margin: 0 0 24px;
-            font-family: 'Archivo', sans-serif;
-            font-weight: 900;
-            font-stretch: 125%;
-            font-size: clamp(72px, 18vw, 180px);
-            line-height: 0.9;
+        .nf__lang { display: none; }
+        html[lang="pl"] .nf__lang[lang="pl"],
+        html[lang="en"] .nf__lang[lang="en"] { display: block; }
+        .nf .chapter__num { color: var(--red); }
+        .nf__cta { margin-top: 36px; }
+
+        /* laser: ta sama czerwona nić co w scenie, tu jako jeden łuk przez kadr */
+        .nf-laser {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
         }
-        p { margin: 0 0 8px; font-size: 18px; }
-        .en { color: rgba(242, 240, 236, 0.5); font-size: 15px; }
-        a {
-            display: inline-block;
-            margin-top: 32px;
-            padding: 12px 20px;
-            border: 1px solid rgba(242, 240, 236, 0.3);
-            border-radius: 999px;
-            color: inherit;
-            text-decoration: none;
+        .nf-laser path {
+            fill: none;
+            stroke: var(--red);
+            stroke-width: 1.4;
+            stroke-linecap: round;
+            filter: drop-shadow(0 0 6px rgba(255, 58, 38, 0.8)) drop-shadow(0 0 18px rgba(255, 58, 38, 0.45));
         }
-        a:hover, a:focus-visible { border-color: #ff3a26; outline: none; }
+
+        /* wejście: jak w rozdziałach – z lekkiego uniesienia; laser rysuje się od lewej */
+        .motion .nf .chapter__label,
+        .motion .nf .chapter__title,
+        .motion .nf .chapter__line,
+        .motion .nf__cta {
+            opacity: 0;
+            transform: translateY(12px);
+            transition: opacity 1s var(--ease-out), transform 1s var(--ease-out);
+        }
+        .motion .nf .chapter__title { transition-delay: 90ms; }
+        .motion .nf .chapter__line { transition-delay: 250ms; }
+        .motion .nf__cta { transition-delay: 400ms; }
+        .motion.is-in .nf .chapter__label,
+        .motion.is-in .nf .chapter__title,
+        .motion.is-in .nf .chapter__line,
+        .motion.is-in .nf__cta { opacity: 1; transform: none; }
+        .motion .nf-laser path {
+            stroke-dasharray: 1;
+            stroke-dashoffset: 1;
+            transition: stroke-dashoffset 2.2s var(--ease-out) 200ms;
+        }
+        .motion.is-in .nf-laser path { stroke-dashoffset: 0; }
+
+        /* telefon: style strony chowają przycisk z paska – tu ma zostać, w pełnym rozmiarze */
+        @media (max-width: 720px) {
+            .font-geist .nf__cta .hero__talk { display: inline-flex; height: 44px; padding: 0 18px; font-size: 15px; }
+            .nf-laser--wide { display: none; }
+        }
+        @media (min-width: 721px) {
+            .nf-laser--narrow { display: none; }
+        }
     </style>
 </head>
 <body>
-    <main>
-        <h1 class="code">404</h1>
-        <p>Nie ma takiej strony.</p>
-        <p class="en" lang="en">Page not found.</p>
-        <a href="/portfolio/">Wróć na stronę główną</a>
+    <canvas class="space" aria-hidden="true"></canvas>
+    <div class="space-veil" aria-hidden="true"></div>
+    <!-- łuk omija tekst w lewym dolnym rogu; osobny kształt na wąski ekran -->
+    <svg class="nf-laser nf-laser--wide" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+        <path pathLength="1" d="M-40 470 C 260 420, 520 150, 860 215 S 1290 470, 1500 70" />
+    </svg>
+    <svg class="nf-laser nf-laser--narrow" viewBox="0 0 390 844" preserveAspectRatio="none" aria-hidden="true">
+        <path pathLength="1" d="M-20 520 C 80 470, 160 250, 250 280 S 360 420, 410 180" />
+    </svg>
+
+    <div class="hero__bar legal-bar">
+        <a class="hero__brand" href="/portfolio/" aria-label="Dawid Kułaga – strona główna" data-i18n-attr="aria-label:nav.home">
+            <img class="hero__avatar" src="/portfolio/img/avatar.jpg?v=10" alt="" width="52" height="52" decoding="async">
+            <span class="hero__brand-name" aria-hidden="true">Dawid<br>Kułaga</span>
+        </a>
+        <div class="hero__bar-right">
+            <div class="lang-toggle lang-quiet" role="group" aria-label="Język strony" data-i18n-attr="aria-label:lang.label">
+                <button type="button" data-lang="pl" lang="pl" aria-pressed="true">PL</button>
+                <span aria-hidden="true">/</span>
+                <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+            </div>
+        </div>
+    </div>
+
+    <main class="nf">
+        <div class="nf__lang" lang="pl">
+            <p class="chapter__label"><span class="chapter__num">404</span><span class="chapter__rule" aria-hidden="true"></span><span>Błędny adres</span></p>
+            <h1 class="chapter__title">Nie ma takiej strony.</h1>
+            <p class="chapter__line">Adres mógł się zmienić albo zawiera literówkę.</p>
+            <p class="nf__cta">
+                <a class="hero__talk" href="/portfolio/">
+                    <span>Wróć na stronę główną</span>
+                    <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5" /></svg>
+                </a>
+            </p>
+        </div>
+        <div class="nf__lang" lang="en">
+            <p class="chapter__label"><span class="chapter__num">404</span><span class="chapter__rule" aria-hidden="true"></span><span>Wrong address</span></p>
+            <h1 class="chapter__title">This page doesn’t exist.</h1>
+            <p class="chapter__line">The address may have changed or contain a typo.</p>
+            <p class="nf__cta">
+                <a class="hero__talk" href="/portfolio/">
+                    <span>Back to the homepage</span>
+                    <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 8 8 2M3.5 2H8v4.5" /></svg>
+                </a>
+            </p>
+        </div>
     </main>
+
+    <script src="/portfolio/i18n.js?v=64"></script>
+    <script>
+        // i18n.js ustawia tytuł portfolio – tu tytuł 404 w bieżącym języku
+        (function () {
+            var set = function () { document.title = document.documentElement.lang === 'en' ? 'Page not found – Dawid Kułaga' : 'Nie ma takiej strony – Dawid Kułaga'; };
+            set();
+            document.addEventListener('langchange', set);
+        })();
+    </script>
+    <script src="/portfolio/polityka.js?v=1" defer></script>
 </body>
+
 </html>
